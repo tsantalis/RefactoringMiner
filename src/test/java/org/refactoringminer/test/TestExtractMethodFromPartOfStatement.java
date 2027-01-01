@@ -110,6 +110,71 @@ public class TestExtractMethodFromPartOfStatement {
 				""");
 	}
 
+	//the list moved to the class of the extracted method, and the field of the caller has this class as type (TinkersConstruct 71820e57)
+	@Test
+	public void testReceiverMovedToTargetClass() {
+		assertExtracted("Modifier.java", """
+				class Modifier {
+					List<RecipeMatch> modifierItems = new ArrayList<>();
+					void addItem(Block block, int count) {
+						modifierItems.add(new Item(new ItemStack(block), count));
+					}
+				}
+				""", """
+				class Modifier {
+					Registry modifierItems = new Registry();
+					void addItem(Block block, int count) {
+						modifierItems.addItem(block, count);
+					}
+				}
+				class Registry {
+					List<RecipeMatch> items = new ArrayList<>();
+					void addItem(Block block, int amountMatched) {
+						items.add(new Item(new ItemStack(block), 1, amountMatched));
+					}
+				}
+				""", "addItem");
+	}
+
+	//two declarations are replaced with one of the same type, and the new method makes the first call (infinispan 8f446b6d)
+	@Test
+	public void testDeclarationsReplacedWithCall() {
+		assertExtracted("OperationsTest.java", DECLARATIONS.formatted("KernelServices"), SINGLE_DECLARATION.formatted(""), "buildKernelServices");
+	}
+
+	@Test
+	public void testDeclarationOfOtherType() {
+		assertNothingExtracted("OperationsTest.java", DECLARATIONS.formatted("Controller"), SINGLE_DECLARATION.formatted(""));
+	}
+
+	@Test
+	public void testCallStillInCaller() {
+		assertNothingExtracted("OperationsTest.java", DECLARATIONS.formatted("KernelServices"), SINGLE_DECLARATION.formatted("log(getSubsystemXml());"));
+	}
+
+	private static final String DECLARATIONS = """
+			class OperationsTest extends Base {
+				void testRead() {
+					String subsystemXml = getSubsystemXml();
+					%s servicesA = super.installInController(subsystemXml);
+					check(servicesA.execute(readOperation));
+				}
+			}
+			""";
+
+	private static final String SINGLE_DECLARATION = """
+			class OperationsTest extends Base {
+				void testRead() {
+					KernelServices services = buildKernelServices();
+					check(services.execute(readOperation));
+					%s
+				}
+				KernelServices buildKernelServices() {
+					return createKernelServicesBuilder(MANAGEMENT).setSubsystemXml(this.getSubsystemXml()).build();
+				}
+			}
+			""";
+
 	private static void assertExtracted(String file, String before, String after, String methodName) {
 		List<String> extracted = extractedMethods(file, before, after);
 		assertEquals(1, extracted.size(), extracted.toString());
@@ -126,7 +191,7 @@ public class TestExtractMethodFromPartOfStatement {
 			@Override
 			public void handle(String commitId, List<Refactoring> refactorings) {
 				for(Refactoring refactoring : refactorings) {
-					if(refactoring.getRefactoringType().equals(RefactoringType.EXTRACT_OPERATION)) {
+					if(refactoring.getRefactoringType().equals(RefactoringType.EXTRACT_OPERATION) || refactoring.getRefactoringType().equals(RefactoringType.EXTRACT_AND_MOVE_OPERATION)) {
 						extracted.add(refactoring.toString());
 					}
 				}

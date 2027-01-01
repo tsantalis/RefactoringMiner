@@ -14,7 +14,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|12759  | 13  | 201  | 0.999  | 0.984|
+|**Total**|12771  | 13  | 192  | 0.999  | 0.985|
 |Extract Method|1022  |  1  | 16  | 0.999  | 0.985|
 |Rename Class|56  |  0  |  2  | 1.000  | 0.966|
 |Move Attribute|260  |  0  |  8  | 1.000  | 0.970|
@@ -35,7 +35,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 |Extract Superclass|76  |  0  |  0  | 1.000  | 1.000|
 |Extract Subclass| 4  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|109  |  0  |  0  | 1.000  | 1.000|
-|Extract And Move Method|138  |  0  | 55  | 1.000  | 0.715|
+|Extract And Move Method|149  |  0  | 46  | 1.000  | 0.764|
 |Move And Inline Method|13  |  0  |  4  | 1.000  | 0.765|
 |Replace Anonymous With Class| 8  |  0  |  0  | 1.000  | 1.000|
 |Rename Package|16  |  0  |  0  | 1.000  | 1.000|
@@ -45,7 +45,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 |Inline Variable|148  |  0  |  0  | 1.000  | 1.000|
 |Inline Attribute| 9  |  0  |  0  | 1.000  | 1.000|
 |Rename Variable|349  |  2  | 11  | 0.994  | 0.969|
-|Rename Parameter|514  |  2  | 24  | 0.996  | 0.955|
+|Rename Parameter|515  |  2  | 24  | 0.996  | 0.955|
 |Rename Attribute|149  |  0  |  7  | 1.000  | 0.955|
 |Merge Variable| 6  |  0  |  0  | 1.000  | 1.000|
 |Merge Parameter|28  |  0  |  0  | 1.000  | 1.000|

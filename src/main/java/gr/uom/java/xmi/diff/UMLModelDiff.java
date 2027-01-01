@@ -9017,6 +9017,9 @@ public class UMLModelDiff {
 								int refactoringsBefore = refactorings.size();
 								UMLOperationBodyMapper operationBodyMapper = createMapperForExtractAndMove(addedOperation,
 										mapper, className, addedOperationInvocation, Optional.empty(), addedOperations, false);
+								if(operationBodyMapper.getMappings().isEmpty()) {
+									ExtractOperationDetection.mapRemovedCallWithinReturnedExpression(operationBodyMapper, mapper, addedOperation, addedOperationInvocation);
+								}
 								if(delegateCall == null && operationBodyMapper.getMappings().isEmpty() && operationBodyMapper.getChildMappers().isEmpty() && refactorings.size() == refactoringsBefore) {
 									argumentsWithoutMatches.add(arguments);
 								}
@@ -9431,7 +9434,7 @@ public class UMLModelDiff {
 			parameterToArgumentMap1.put(attribute.getName() + ".", "");
 			parameterToArgumentMap2.put(LANG2.THIS_DOT, "");
 		}
-		if(addedOperationInvocation.getExpression() != null) {
+		if(addedOperationInvocation.getExpression() != null && !fieldMovedToTargetClass(addedOperationInvocation.getExpression(), addedOperation, umlClassDiff, LANG2)) {
 			parameterToArgumentMap1.put(addedOperationInvocation.getExpression() + ".", "");
 			parameterToArgumentMap2.put(LANG2.THIS_DOT, "");
 		}
@@ -9464,6 +9467,27 @@ public class UMLModelDiff {
 			}
 		}
 		return operationBodyMapper;
+	}
+
+	//the receiver was a field of another type, which the class of the added operation holds now, i.e., List<RecipeMatch> modifierItems -> RecipeMatchRegistry modifierItems
+	//with the field List<RecipeMatch> items, so modifierItems.add(...) corresponds to items.add(...), and not to add(...) (TinkersConstruct 71820e57)
+	private boolean fieldMovedToTargetClass(String receiver, UMLOperation addedOperation, UMLClassBaseDiff callerClassDiff, Constants LANG) {
+		UMLAbstractClass targetClass = callerClassDiff != null ? findClassInChildModel(addedOperation.getClassName()) : null;
+		if(targetClass == null) {
+			return false;
+		}
+		String fieldName = receiver.startsWith(LANG.THIS_DOT) ? receiver.substring(LANG.THIS_DOT.length()) : receiver;
+		List<UMLAttribute> attributesOfTargetType = callerClassDiff.originalClassAttributesOfType(addedOperation.getClassName());
+		for(UMLAttribute attribute : callerClassDiff.getOriginalClass().getAttributes()) {
+			if(attribute.getName().equals(fieldName) && attribute.getType() != null && !attributesOfTargetType.contains(attribute)) {
+				for(UMLAttribute targetAttribute : targetClass.getAttributes()) {
+					if(attribute.getType().equals(targetAttribute.getType())) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
 	}
 
 	private boolean containsRefactoringWithIdenticalMappings(UMLOperationBodyMapper mapper) {

@@ -16,6 +16,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.refactoringminer.api.Refactoring;
 import org.refactoringminer.api.RefactoringMinerTimedOutException;
 
+import gr.uom.java.xmi.InferredType;
 import gr.uom.java.xmi.ModuleContainer;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.UMLParameter;
@@ -25,6 +26,7 @@ import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.UMLAbstractClass;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLClass;
+import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
@@ -391,6 +393,9 @@ public class ExtractOperationDetection {
 		}
 		if(operationBodyMapper != null && operationBodyMapper.getMappings().isEmpty()) {
 			mapReturnedExpressionReplacedWithCall(operationBodyMapper, addedOperation, addedOperationInvocation);
+			if(operationBodyMapper.getMappings().isEmpty()) {
+				mapRemovedCallWithinReturnedExpression(operationBodyMapper, mapper, addedOperation, addedOperationInvocation);
+			}
 		}
 		if(operationBodyMapper != null) {
 			removeUnrelatedCallsCopiedToOtherAddedOperation(operationBodyMapper, addedOperation);
@@ -509,6 +514,72 @@ public class ExtractOperationDetection {
 			}
 		}
 		return null;
+	}
+
+	//the declarations computing a value in steps are replaced with a single declaration of the same type calling the added operation, which returns the value computed from the same call,
+	//i.e., String subsystemXml = getSubsystemXml(); KernelServices servicesA = super.installInController(subsystemXml); -> KernelServices services = buildKernelServices();
+	//with return createKernelServicesBuilder(...).setSubsystemXml(this.getSubsystemXml()).build(); in buildKernelServices() (infinispan 8f446b6d)
+	static void mapRemovedCallWithinReturnedExpression(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper mapper, UMLOperation addedOperation, AbstractCall addedOperationInvocation) {
+		UMLType type = typeOfDeclarationInitializedWith(addedOperationInvocation, mapper);
+		if(type == null || addedOperation.getBody() == null) {
+			return;
+		}
+		List<AbstractCall> callerInvocations = mapper.getContainer2().getAllOperationInvocations();
+		for(AbstractCodeFragment leaf2 : addedOperation.getLeaves()) {
+			if(!leaf2.getString().startsWith(mapper.LANG2.RETURN_SPACE)) {
+				continue;
+			}
+			for(AbstractCodeFragment leaf1 : mapper.getNonMappedLeavesT1()) {
+				AbstractCall removedCall = leaf1.getVariableDeclarations().size() == 1 ? leaf1.invocationCoveringEntireFragment() : null;
+				if(removedCall == null || !usedInDeclarationOfType(leaf1.getVariableDeclarations().get(0), type, mapper) || containsSameCall(callerInvocations, removedCall, operationBodyMapper)) {
+					continue;
+				}
+				for(AbstractCall returnedCall : leaf2.getMethodInvocations()) {
+					if(sameCall(removedCall, returnedCall, operationBodyMapper)) {
+						operationBodyMapper.addMapping(new LeafMapping(removedCall.asLeafExpression(), returnedCall.asLeafExpression(), mapper.getContainer1(), addedOperation));
+						return;
+					}
+				}
+			}
+		}
+	}
+
+	//the written type of the variable, which stores the result of the call in a non-mapped statement
+	private static UMLType typeOfDeclarationInitializedWith(AbstractCall addedOperationInvocation, UMLOperationBodyMapper mapper) {
+		for(AbstractCodeFragment leaf2 : mapper.getNonMappedLeavesT2()) {
+			if(leaf2.getVariableDeclarations().size() == 1 && addedOperationInvocation.equals(leaf2.invocationCoveringEntireFragment())) {
+				UMLType type = leaf2.getVariableDeclarations().get(0).getType();
+				return type instanceof InferredType ? null : type;
+			}
+		}
+		return null;
+	}
+
+	private static boolean usedInDeclarationOfType(VariableDeclaration variable, UMLType type, UMLOperationBodyMapper mapper) {
+		for(AbstractCodeFragment leaf1 : mapper.getNonMappedLeavesT1()) {
+			if(leaf1.getVariableDeclarations().size() == 1 && type.equals(leaf1.getVariableDeclarations().get(0).getType())) {
+				VariableDeclaration declaration = leaf1.getVariableDeclarations().get(0);
+				if(!declaration.equals(variable) && leaf1.getVariables().stream().anyMatch(v -> v.getString().equals(variable.getVariableName()))) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean containsSameCall(List<AbstractCall> calls, AbstractCall call, UMLOperationBodyMapper operationBodyMapper) {
+		for(AbstractCall other : calls) {
+			if(sameCall(call, other, operationBodyMapper)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean sameCall(AbstractCall call1, AbstractCall call2, UMLOperationBodyMapper operationBodyMapper) {
+		String receiver2 = call2.getExpression() != null ? withArguments(call2.getExpression(), operationBodyMapper) : null;
+		return call1.identicalName(call2) && sameReceiver(call1.getExpression(), receiver2, operationBodyMapper.LANG1) &&
+				call1.arguments().equals(call2.arguments().stream().map(argument -> withArguments(argument, operationBodyMapper)).toList());
 	}
 
 	//the expression of the added operation with the arguments of its call in place of its parameters

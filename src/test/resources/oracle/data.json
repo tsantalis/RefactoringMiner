@@ -28673,6 +28673,13 @@
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter count : int to amountMatched : int in method public addItem(block Block, amountMatched int) : void from class tconstruct.library.mantle.RecipeMatchRegistry",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
         "type": "Extract Method",
         "description": "Extract Method public Item(template ItemStack, amountNeeded int, amountMatched int) extracted from public Item(template ItemStack, amountNeeded int) in class tconstruct.library.mantle.RecipeMatch.Item",
         "comment": null,
@@ -78678,6 +78685,20 @@
         "validation": "TP",
         "detectionTools": "RefDiff",
         "validators": "Matin, Davood, Automatic"
+    }, {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method protected buildKernelServices() : KernelServices extracted from public testProtocolPropertyReadWriteOperation() : void in class org.jboss.as.clustering.jgroups.subsystem.OperationsTestCase & moved to class org.infinispan.server.jgroups.subsystem.OperationTestCaseBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+    }, {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method protected buildKernelServices() : KernelServices extracted from public testTransportPropertyReadWriteOperation() : void in class org.jboss.as.clustering.jgroups.subsystem.OperationsTestCase & moved to class org.infinispan.server.jgroups.subsystem.OperationTestCaseBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
     }, {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method protected buildKernelServices() : KernelServices extracted from public testProtocolStackRemoveRemoveSequence() : void in class org.jboss.as.clustering.jgroups.subsystem.OperationSequencesTestCase & moved to class org.infinispan.server.jgroups.subsystem.OperationTestCaseBase",

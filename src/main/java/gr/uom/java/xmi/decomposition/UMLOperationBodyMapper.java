@@ -123,8 +123,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	private List<AbstractCodeFragment> nonMappedLeavesT2;
 	private List<CompositeStatementObject> nonMappedInnerNodesT1;
 	private List<CompositeStatementObject> nonMappedInnerNodesT2;
-	private Set<Integer> mappingHashcodesT1 = new HashSet<Integer>();
-	private Set<Integer> mappingHashcodesT2 = new HashSet<Integer>();
+	private Set<AbstractCodeFragment> mappedFragmentsT1 = new HashSet<AbstractCodeFragment>();
+	private Set<AbstractCodeFragment> mappedFragmentsT2 = new HashSet<AbstractCodeFragment>();
 	private Set<Refactoring> refactorings = new LinkedHashSet<Refactoring>();
 	Set<Pair<VariableDeclaration, VariableDeclaration>> matchedVariables = new LinkedHashSet<>();
 	private Set<CandidateAttributeRefactoring> candidateAttributeRenames = new LinkedHashSet<CandidateAttributeRefactoring>();
@@ -1215,7 +1215,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						!leaves2.contains(mapping.getFragment2())) {
 					leaves2.add(mapping.getFragment2());
 					//remove from hashCodes, so that it can be re-matched
-					mappingHashcodesT2.remove(mapping.getFragment2().hashCode());
+					mappedFragmentsT2.remove(mapping.getFragment2());
 				}
 			}
 			//the text of let layout = match value { … }; is that of its match, whose own expressions are matched as the ones of a composite
@@ -1380,8 +1380,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								LeafMapping leafMapping = (LeafMapping)mapping;
 								leaves1.add(leafMapping.getFragment1());
 								leaves2.add(leafMapping.getFragment2());
-								mappingHashcodesT1.remove(mapping.getFragment1().hashCode());
-								mappingHashcodesT2.remove(mapping.getFragment2().hashCode());
+								mappedFragmentsT1.remove(mapping.getFragment1());
+								mappedFragmentsT2.remove(mapping.getFragment2());
 							}
 							else if(mapping instanceof CompositeStatementObjectMapping) {
 								CompositeStatementObjectMapping compositeMapping = (CompositeStatementObjectMapping)mapping;
@@ -1424,8 +1424,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								LeafMapping leafMapping = (LeafMapping)mapping;
 								leaves1.add(leafMapping.getFragment1());
 								leaves2.add(leafMapping.getFragment2());
-								mappingHashcodesT1.remove(mapping.getFragment1().hashCode());
-								mappingHashcodesT2.remove(mapping.getFragment2().hashCode());
+								mappedFragmentsT1.remove(mapping.getFragment1());
+								mappedFragmentsT2.remove(mapping.getFragment2());
 							}
 						}
 					}
@@ -4951,7 +4951,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	}
 
 	private void mapTailExpressions(AbstractExpression tail1, AbstractExpression tail2, boolean isomorphic) {
-		if(extractedStatements.values().stream().noneMatch(fragments -> fragments.contains(tail1)) && !mappingHashcodesT1.contains(tail1.hashCode()) && !mappingHashcodesT2.contains(tail2.hashCode())) {
+		if(extractedStatements.values().stream().noneMatch(fragments -> fragments.contains(tail1)) && !mappedFragmentsT1.contains(tail1) && !mappedFragmentsT2.contains(tail2)) {
 			addMapping(createLeafMapping(tail1, tail2, new LinkedHashMap<String, String>(), false, isomorphic));
 			nonMappedLeavesT1.remove(tail1);
 			nonMappedLeavesT2.remove(tail2);
@@ -4962,7 +4962,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	//i.e., the body of useEffect(() => {...}) expanded because its nested lambdas changed
 	private void updateNonMappedLeavesT1(List<AbstractCodeFragment> leaves1) {
 		for(AbstractCodeFragment leaf : leaves1) {
-			if(!mappingHashcodesT1.contains(leaf.hashCode()) && !nonMappedLeavesT1.contains(leaf)) {
+			if(!mappedFragmentsT1.contains(leaf) && !nonMappedLeavesT1.contains(leaf)) {
 				nonMappedLeavesT1.add(leaf);
 			}
 		}
@@ -4972,7 +4972,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	//i.e., the body of useEffect(() => {...}) expanded because its nested lambdas changed
 	private void updateNonMappedLeavesT2(List<AbstractCodeFragment> leaves2) {
 		for(AbstractCodeFragment leaf : leaves2) {
-			if(!mappingHashcodesT2.contains(leaf.hashCode()) && !nonMappedLeavesT2.contains(leaf)) {
+			if(!mappedFragmentsT2.contains(leaf) && !nonMappedLeavesT2.contains(leaf)) {
 				nonMappedLeavesT2.add(leaf);
 			}
 		}
@@ -5219,8 +5219,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			mapping.addSubExpressionMapping(newLeafMapping);
 			if(!mappings.contains(newLeafMapping)) {
 				mappings.add(newLeafMapping);
-				mappingHashcodesT1.add(newLeafMapping.getFragment1().hashCode());
-				mappingHashcodesT2.add(newLeafMapping.getFragment2().hashCode());
+				mappedFragmentsT1.add(newLeafMapping.getFragment1());
+				mappedFragmentsT2.add(newLeafMapping.getFragment2());
 			}
 		}
 	}
@@ -7825,7 +7825,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						allUnmatchedNodes2.addAll(innerNodes2);
 						allUnmatchedNodes2.addAll(leaves2);
 						ReplacementInfo replacementInfo = initializeReplacementInfo(mapping.getFragment1(), innerNode2, allUnmatchedNodes1, allUnmatchedNodes2);
-						mappingHashcodesT2.remove(mapping.getFragment2().hashCode());
+						mappedFragmentsT2.remove(mapping.getFragment2());
 						boolean commonConditional = commonConditional(s1, s2, parameterToArgumentMap, replacementInfo, mapping.getFragment1(), innerNode2, this, isomorphic);
 						if(commonConditional) {
 							double score = computeScore((CompositeStatementObject)mapping.getFragment1(), innerNode2, Optional.of(replacementInfo), removedOperations, addedOperations, tryWithResourceMigration);
@@ -8574,10 +8574,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			return false;
 		}
 		if(fragment.getLANG().equals(Constants.KOTLIN) && this.lambdaBodyMapper && parentMapper != null && parentMapper.operationInvocation == null) {
-			if(parentMapper.mappingHashcodesT1.contains(fragment.hashCode()))
+			if(parentMapper.mappedFragmentsT1.contains(fragment))
 				return true;
 		}
-		return mappingHashcodesT1.contains(fragment.hashCode());
+		return mappedFragmentsT1.contains(fragment);
 	}
 
 	public boolean alreadyMatched2(AbstractCodeFragment fragment) {
@@ -8598,10 +8598,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			return false;
 		}
 		if(fragment.getLANG().equals(Constants.KOTLIN) && this.lambdaBodyMapper && parentMapper != null && parentMapper.operationInvocation == null) {
-			if(parentMapper.mappingHashcodesT2.contains(fragment.hashCode()))
+			if(parentMapper.mappedFragmentsT2.contains(fragment))
 				return true;
 		}
-		return mappingHashcodesT2.contains(fragment.hashCode());
+		return mappedFragmentsT2.contains(fragment);
 	}
 
 	private static int tryWithResourcesCount(List<CompositeStatementObject> innerNodes) {
@@ -11495,7 +11495,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					if(mapping.getFragment2().equals(statementContainingOperationInvocation.getParent())) { 
 						boolean extractedStatement = parentMapper.extractedStatements.containsKey(this.container2) && parentMapper.extractedStatements.get(this.container2).contains(mapping.getFragment1());
 						for(UMLOperationBodyMapper childMapper : parentMapper.getChildMappers()) {
-							if(childMapper.mappingHashcodesT1.contains(mapping.getFragment1().hashCode())) {
+							if(childMapper.mappedFragmentsT1.contains(mapping.getFragment1())) {
 								extractedStatement = true;
 							}
 						}
@@ -12616,8 +12616,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 		int mappingsBefore = mappings.size();
 		int refactoringsBefore = refactorings.size();
-		Set<Integer> matchedBefore1 = new LinkedHashSet<>(mappingHashcodesT1);
-		Set<Integer> matchedBefore2 = new LinkedHashSet<>(mappingHashcodesT2);
+		Set<AbstractCodeFragment> matchedBefore1 = new HashSet<>(mappedFragmentsT1);
+		Set<AbstractCodeFragment> matchedBefore2 = new HashSet<>(mappedFragmentsT2);
 		ReplacementInfo replacementInfo = initializeReplacementInfo(leaf1, leaf2, leaves1, leaves2);
 		Set<Replacement> replacements = findReplacementsWithExactMatching(leaf1, leaf2, parameterToArgumentMap, replacementInfo, equalNumberOfAssertions, this, isomorphic);
 		List<AbstractCodeMapping> orderedMappings = new ArrayList<>(mappings);
@@ -12625,8 +12625,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			removeMapping(orderedMappings.get(i));
 		}
 		//the statements of the removed mappings may be also matched by the remaining mappings
-		mappingHashcodesT1.addAll(matchedBefore1);
-		mappingHashcodesT2.addAll(matchedBefore2);
+		mappedFragmentsT1.addAll(matchedBefore1);
+		mappedFragmentsT2.addAll(matchedBefore2);
 		List<Refactoring> orderedRefactorings = new ArrayList<>(refactorings);
 		for(int i=refactoringsBefore; i<orderedRefactorings.size(); i++) {
 			refactorings.remove(orderedRefactorings.get(i));
@@ -12806,8 +12806,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	protected void addAllMappings(Set<AbstractCodeMapping> mappings) {
 		this.mappings.addAll(mappings);
 		for(AbstractCodeMapping mapping : mappings) {
-			mappingHashcodesT1.add(mapping.getFragment1().hashCode());
-			mappingHashcodesT2.add(mapping.getFragment2().hashCode());
+			mappedFragmentsT1.add(mapping.getFragment1());
+			mappedFragmentsT2.add(mapping.getFragment2());
 		}
 	}
 
@@ -12832,7 +12832,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					replacedMapping.addReplacements(mapping.getReplacements());
 					leafMapping.addSubExpressionMapping(replacedMapping);
 					if(!(replaced instanceof AbstractExpression)) {
-						mappingHashcodesT1.add(replaced.hashCode());
+						mappedFragmentsT1.add(replaced);
 					}
 				}
 			}
@@ -12841,8 +12841,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		if(mapping.getSubExpressionMappings().size() > 0) {
 			this.mappings.addAll(mapping.getSubExpressionMappings());
 		}
-		mappingHashcodesT1.add(mapping.getFragment1().hashCode());
-		mappingHashcodesT2.add(mapping.getFragment2().hashCode());
+		mappedFragmentsT1.add(mapping.getFragment1());
+		mappedFragmentsT2.add(mapping.getFragment2());
 		addRefactorings(mapping);
 	}
 
@@ -12906,15 +12906,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	public void removeAllMappings(Set<AbstractCodeMapping> mappings) {
 		this.mappings.removeAll(mappings);
 		for(AbstractCodeMapping mapping : mappings) {
-			mappingHashcodesT1.remove(mapping.getFragment1().hashCode());
-			mappingHashcodesT2.remove(mapping.getFragment2().hashCode());
+			mappedFragmentsT1.remove(mapping.getFragment1());
+			mappedFragmentsT2.remove(mapping.getFragment2());
 		}
 	}
 
 	public void removeMapping(AbstractCodeMapping mapping) {
 		this.mappings.remove(mapping);
-		mappingHashcodesT1.remove(mapping.getFragment1().hashCode());
-		mappingHashcodesT2.remove(mapping.getFragment2().hashCode());
+		mappedFragmentsT1.remove(mapping.getFragment1());
+		mappedFragmentsT2.remove(mapping.getFragment2());
 	}
 
 	private boolean nestedUnderExistingMapping(AbstractExpression e1, AbstractExpression e2) {
@@ -13098,9 +13098,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 		for(AbstractCodeMapping remaining : this.mappings) {
 			if(removedFragments1.contains(remaining.getFragment1()))
-				mappingHashcodesT1.add(remaining.getFragment1().hashCode());
+				mappedFragmentsT1.add(remaining.getFragment1());
 			if(removedFragments2.contains(remaining.getFragment2()))
-				mappingHashcodesT2.add(remaining.getFragment2().hashCode());
+				mappedFragmentsT2.add(remaining.getFragment2());
 		}
 	}
 
@@ -15605,8 +15605,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return false;
 	}
 
-	public boolean equalMappingHashCodesT2(UMLOperationBodyMapper other) {
-		return this.mappingHashcodesT2.equals(other.mappingHashcodesT2) && this.getRightSideReplacements().equals(other.getRightSideReplacements());
+	public boolean equalMappedFragmentsT2(UMLOperationBodyMapper other) {
+		return this.mappedFragmentsT2.equals(other.mappedFragmentsT2) && this.getRightSideReplacements().equals(other.getRightSideReplacements());
 	}
 
 	public Set<VariableDeclaration> getRemovedVariables() {

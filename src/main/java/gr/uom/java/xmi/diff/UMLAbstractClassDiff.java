@@ -4266,7 +4266,7 @@ public abstract class UMLAbstractClassDiff {
 		Set<UMLOperationBodyMapper> filteredMapperSet = new LinkedHashSet<UMLOperationBodyMapper>();
 		int mappersWithIdenticalRightSide = 0;
 		for(UMLOperationBodyMapper mapper : mapperSet) {
-			if(mapper.equalMappingHashCodesT2(mapperSet.first())) {
+			if(mapper.equalMappedFragmentsT2(mapperSet.first())) {
 				mappersWithIdenticalRightSide++;
 			}
 		}

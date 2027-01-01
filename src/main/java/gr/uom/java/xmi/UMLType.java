@@ -388,6 +388,11 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	public abstract String toQualifiedString();
 	public abstract String getClassType();
 
+	//the class named by the type
+	public String getReferencedClassType() {
+		return getClassType();
+	}
+
 	public boolean equalsQualified(UMLType type) {
 		if(this.getClass() == type.getClass()) {
 			return this.equals(type);

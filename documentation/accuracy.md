@@ -145,11 +145,11 @@ Moreover, the benchmark has been extended with valid instances for the following
 * `Merge Parameter`
 * `Invert Condition`
 
-As of **December 31, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **January 1, 2027** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3629  | 26  | 49  | 0.993  | 0.987|
+|**Total**|3630  | 26  | 49  | 0.993  | 0.987|
 |Extract Method|379  |  1  |  3  | 0.997  | 0.992|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
 |Move Attribute|80  |  0  |  2  | 1.000  | 0.976|
@@ -168,7 +168,7 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 |Extract Superclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|47  |  1  |  1  | 0.979  | 0.979|
-|Extract And Move Method|142  |  0  |  3  | 1.000  | 0.979|
+|Extract And Move Method|143  |  0  |  3  | 1.000  | 0.979|
 |Move And Inline Method|29  |  1  |  6  | 0.967  | 0.829|
 |Replace Anonymous With Class| 5  |  0  |  0  | 1.000  | 1.000|
 |Extract Variable|295  |  0  |  3  | 1.000  | 0.990|
@@ -442,17 +442,17 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 **Scope**: the commits are labelled for function-level moves only, i.e., `Move Method`, `Move And Rename Method`, `Pull Up Method`, `Extract Method`, `Extract And Move Method`, `Inline Method`, `Move And Inline Method` and `Move Code`.
 The other 14 commits only reorder statements or struct fields, move or replace whole files, or have no move.
 
-As of **December 30, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **January 1, 2027** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|366  |  0  |  4  | 1.000  | 0.989|
+|**Total**|366  |  1  |  4  | 0.997  | 0.989|
 |Extract Method|20  |  0  |  0  | 1.000  | 1.000|
 |Inline Method| 2  |  0  |  0  | 1.000  | 1.000|
 |Move Method|299  |  0  |  2  | 1.000  | 0.993|
 |Move And Rename Method| 3  |  0  |  1  | 1.000  | 0.750|
 |Pull Up Method| 8  |  0  |  0  | 1.000  | 1.000|
-|Extract And Move Method|32  |  0  |  0  | 1.000  | 1.000|
+|Extract And Move Method|32  |  1  |  0  | 0.970  | 1.000|
 |Move And Inline Method| 1  |  0  |  0  | 1.000  | 1.000|
 |Move Code| 1  |  0  |  1  | 1.000  | 0.500|
 
@@ -474,7 +474,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2616  | 150  | 184  | 0.946  | 0.934|
+|**Total**|2622  | 150  | 184  | 0.946  | 0.934|
 |Extract Method|97  |  2  |  6  | 0.980  | 0.942|
 |Rename Class|31  |  5  |  2  | 0.861  | 0.939|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -495,7 +495,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 |Extract Superclass|20  |  2  |  1  | 0.909  | 0.952|
 |Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|19  |  1  |  4  | 0.950  | 0.826|
-|Extract And Move Method|80  |  4  | 10  | 0.952  | 0.889|
+|Extract And Move Method|84  |  4  | 10  | 0.955  | 0.894|
 |Move And Inline Method| 4  |  0  |  2  | 1.000  | 0.667|
 |Extract Variable|40  |  5  |  3  | 0.889  | 0.930|
 |Extract Attribute|14  |  0  |  2  | 1.000  | 0.875|
@@ -509,7 +509,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 |Merge Attribute| 4  |  0  |  1  | 1.000  | 0.800|
 |Replace Variable With Attribute|11  |  1  |  3  | 0.917  | 0.786|
 |Replace Attribute With Variable|13  |  2  |  1  | 0.867  | 0.929|
-|Parameterize Variable|19  |  0  |  1  | 1.000  | 0.950|
+|Parameterize Variable|20  |  0  |  1  | 1.000  | 0.952|
 |Localize Parameter|16  |  0  |  0  | 1.000  | 1.000|
 |Parameterize Attribute| 4  |  0  |  0  | 1.000  | 1.000|
 |Change Return Type|74  |  1  |  3  | 0.987  | 0.961|
@@ -590,7 +590,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 |Localize Parameter| 1  |  0  |  0  | 1.000  | 1.000|
 |Parameterize Attribute| 2  |  0  |  0  | 1.000  | 1.000|
 |Change Return Type|94  |  2  |  0  | 0.979  | 1.000|
-|Change Variable Type|46  |  0  |  0  | 1.000  | 1.000|
+|Change Variable Type|47  |  0  |  0  | 1.000  | 1.000|
 |Change Parameter Type|92  |  4  |  0  | 0.958  | 1.000|
 |Change Attribute Type|82  |  1  |  0  | 0.988  | 1.000|
 |Add Method Annotation|60  |  0  |  0  | 1.000  | 1.000|
@@ -631,7 +631,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 ## sem-jiff Benchmark
 **Source**: sem-jiff, a semantic diff tool, [labelled commits](https://github.com/plannotator/sem-jiff/tree/107360aed178c74651ebccf8f57981d197b8666c/harness) (`harness`), available under the MIT and Apache-2.0 licenses
 
-**Properties**: 403 commits (99 Java, 88 Python, 103 C#, 114 Rust; one commit has both Python and Rust files) from 29 open-source projects (guava, jenkins, kafka, mockito, netty, spring-boot, allthingsweb, black, django, foldkit-dials, poetry, prometheus, pydantic, rich, scrapy, AutoMapper, Avalonia, efcore, jellyfin, MudBlazor, Polly, alacritty, helix, nushell, opencode, overseer, ripgrep, tokio, uv); 790 true refactoring instances
+**Properties**: 403 commits (99 Java, 88 Python, 103 C#, 114 Rust; one commit has both Python and Rust files) from 29 open-source projects (guava, jenkins, kafka, mockito, netty, spring-boot, allthingsweb, black, django, foldkit-dials, poetry, prometheus, pydantic, rich, scrapy, AutoMapper, Avalonia, efcore, jellyfin, MudBlazor, Polly, alacritty, helix, nushell, opencode, overseer, ripgrep, tokio, uv); 793 true refactoring instances
 
 **File**: [semjiff-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/semjiff-dataset/data.json)
 
@@ -644,10 +644,10 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|711  | 50  | 79  | 0.934  | 0.900|
+|**Total**|715  | 50  | 78  | 0.935  | 0.902|
 |Extract Method|526  | 31  | 45  | 0.944  | 0.921|
 |Inline Method|55  | 10  | 12  | 0.846  | 0.821|
-|Extract And Move Method|117  |  6  | 16  | 0.951  | 0.880|
+|Extract And Move Method|120  |  6  | 15  | 0.952  | 0.889|
 |Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
 
 **Java** (99 commits):
@@ -664,9 +664,9 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|105  |  7  | 11  | 0.938  | 0.905|
+|**Total**|107  |  7  | 10  | 0.939  | 0.915|
 |Extract Method|86  |  5  |  5  | 0.945  | 0.945|
-|Extract And Move Method|11  |  1  |  4  | 0.917  | 0.733|
+|Extract And Move Method|13  |  1  |  3  | 0.929  | 0.813|
 |Inline Method| 8  |  0  |  1  | 1.000  | 0.889|
 |Move And Inline Method| 0  |  1  |  1  | 0.000  | 0.000|
 
@@ -674,9 +674,9 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|163  | 16  | 23  | 0.911  | 0.876|
+|**Total**|165  | 16  | 23  | 0.912  | 0.878|
 |Extract Method|139  |  9  | 15  | 0.939  | 0.903|
-|Extract And Move Method|10  |  1  |  3  | 0.909  | 0.769|
+|Extract And Move Method|12  |  1  |  3  | 0.923  | 0.800|
 |Inline Method|10  |  4  |  4  | 0.714  | 0.714|
 |Move And Inline Method| 4  |  2  |  1  | 0.667  | 0.800|
 

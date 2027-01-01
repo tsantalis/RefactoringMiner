@@ -63,6 +63,15 @@ public class LeafType extends UMLType implements Cloneable {
 		return classType;
 	}
 
+	//without the quotes of a Python forward reference, i.e., replacements: "_NodeReplacements" (black 0a6396ba)
+	@Override
+	public String getReferencedClassType() {
+		if(LANG.equals(Constants.PYTHON) && classType.length() > 2 && (classType.startsWith("\"") || classType.startsWith("'")) && classType.charAt(0) == classType.charAt(classType.length()-1)) {
+			return classType.substring(1, classType.length()-1);
+		}
+		return classType;
+	}
+
 	private static String simpleNameOf(String name) {
 		int numberOfDots = 0;
 		int indexOfFirstUpperCaseCharacterFollowedByDot = -1;

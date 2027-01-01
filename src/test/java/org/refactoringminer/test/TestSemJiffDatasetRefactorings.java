@@ -23,6 +23,6 @@ public class TestSemJiffDatasetRefactorings {
 					.or(Refactorings.MoveAndInlineMethod.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareSemJiffRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(711, 50, 79);
+		test.assertExpectationsWithGitHubAPI(715, 50, 78);
 	}
 }

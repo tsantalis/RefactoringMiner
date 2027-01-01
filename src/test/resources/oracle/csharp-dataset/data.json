@@ -9995,6 +9995,46 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type settingValue : var to ingestValue : object? in method internal InternalDeserialise(ingestValue object?) : bool from class VRCOSC.App.SDK.Modules.Attributes.Settings.ModuleSetting",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal InternalDeserialise(ingestValue object?) : bool extracted from protected ExecuteAfterDeserialisation(data SerialisableModule) : bool in class VRCOSC.App.Modules.Serialisation.ModuleSerialiser & moved to class VRCOSC.App.SDK.Modules.Attributes.Settings.ModuleSetting",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Parameterize Variable",
+        "description": "Parameterize Variable settingValue : var to ingestValue : object? in method internal InternalDeserialise(ingestValue object?) : bool from class VRCOSC.App.SDK.Modules.Attributes.Settings.ModuleSetting",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal InternalSerialise() : object? extracted from public SerialisableModule(module Module) in class VRCOSC.App.Modules.Serialisation.SerialisableModule & moved to class VRCOSC.App.SDK.Modules.Attributes.Settings.ModuleSetting",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal InternalIsDefault() : bool extracted from public SerialisableModule(module Module) in class VRCOSC.App.Modules.Serialisation.SerialisableModule & moved to class VRCOSC.App.SDK.Modules.Attributes.Settings.ModuleSetting",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Nikos"
       }
     ]
   },
@@ -14856,7 +14896,7 @@
       },
       {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method public StartScaling() extracted from public ProcessInput(input ActionMapInput, consumeControl ConsumeControlDelegate) in class UnityEditor.Experimental.EditorVR.Tools.TransformTool & moved to class UnityEditor.Experimental.EditorVR.Tools.TransformTool.GrabData",
+        "description": "Extract And Move Method public StartScaling() : void extracted from public ProcessInput(input ActionMapInput, consumeControl ConsumeControlDelegate) : void in class UnityEditor.Experimental.EditorVR.Tools.TransformTool & moved to class UnityEditor.Experimental.EditorVR.Tools.TransformTool.GrabData",
         "comment": "still missed after the BOM fix f9a7f0630d (was [ISSUE-56])",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -14864,7 +14904,7 @@
       },
       {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method public TransferTo(destRayOrigin Transform, deltaOffset Vector3) extracted from public TransferHeldObjects(rayOrigin Transform, destRayOrigin Transform, deltaOffset Vector3) in class UnityEditor.Experimental.EditorVR.Tools.TransformTool & moved to class UnityEditor.Experimental.EditorVR.Tools.TransformTool.GrabData",
+        "description": "Extract And Move Method public TransferTo(destRayOrigin Transform, deltaOffset Vector3) : void extracted from public TransferHeldObjects(rayOrigin Transform, destRayOrigin Transform, deltaOffset Vector3) : void in class UnityEditor.Experimental.EditorVR.Tools.TransformTool & moved to class UnityEditor.Experimental.EditorVR.Tools.TransformTool.GrabData",
         "comment": "still missed after the BOM fix f9a7f0630d (was [ISSUE-56])",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -16378,6 +16418,14 @@
         "validation": "TP",
         "detectionTools": "Manual",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public GetHoldParticles() : ParticleSystem extracted from private UpdateSustains() : void in class NotReaper.Timeline & moved to class NotReaper.Targets.Target",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },

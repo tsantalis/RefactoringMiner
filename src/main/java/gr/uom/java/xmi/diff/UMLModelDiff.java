@@ -9714,7 +9714,13 @@ public class UMLModelDiff {
 						classDiff.getNewSuperclass().equals(type) && callThroughSupertype(addedOperation, type)) {
 					superclassRelationship = true;
 				}
-				if(type != null && !(type instanceof InferredType) && !addedOperation.getNonQualifiedClassName().equals(type.getClassType()) && !superclassRelationship) {
+				if(type != null && type.isInferred()) {
+					UMLType initializerType = variableDeclaration.getScope().subsumes(invocation.getLocationInfo()) ? typeOfCallInitializer(variableDeclaration) : null;
+					if(initializerType != null && !addedOperation.getNonQualifiedClassName().equals(initializerType.getReferencedClassType()) && !superclassRelationship(addedOperation, initializerType)) {
+						return true;
+					}
+				}
+				else if(type != null && !addedOperation.getNonQualifiedClassName().equals(type.getReferencedClassType()) && !superclassRelationship) {
 					return true;
 				}
 			}
@@ -9734,11 +9740,39 @@ public class UMLModelDiff {
 					}
 				}
 			}
-			if(type != null && !(type instanceof InferredType) && !addedOperationClassName.equals(type.getClassType()) && !type.getClassType().equals(outerClassName) && !superclassRelationship) {
+			if(type != null && !type.isInferred() && !addedOperationClassName.equals(type.getReferencedClassType()) && !type.getClassType().equals(outerClassName) && !superclassRelationship) {
 				return true;
 			}
 		}
 		return false;
+	}
+
+	//the type returned by the method, whose call initializes a variable without a written type, i.e., IStreamGeometryBuilder for var builder = factory.CreateStreamGeometryBuilder(); (Avalonia fd6f6fff),
+	//or null if it is unknown, as the methods of the model with this name and number of arguments do not return the same type
+	private UMLType typeOfCallInitializer(VariableDeclaration variableDeclaration) {
+		AbstractExpression initializer = variableDeclaration.getInitializer();
+		AbstractCall call = initializer != null ? initializer.invocationCoveringEntireFragment() : null;
+		if(call == null || !initializer.getString().equals(call.actualString())) {
+			return null;
+		}
+		UMLType returnType = null;
+		for(UMLClass umlClass : childModel.getClassList()) {
+			for(UMLOperation operation : umlClass.getOperations()) {
+				if(operation.getName().equals(call.getName()) && acceptsArguments(operation, call)) {
+					UMLType type = operation.getReturnParameter() != null ? operation.getReturnParameter().getType() : null;
+					if(type == null || type.isInferred() || operation.getTypeParameterNames().contains(type.getClassType()) || (returnType != null && !returnType.equals(type))) {
+						return null;
+					}
+					returnType = type;
+				}
+			}
+		}
+		return returnType;
+	}
+
+	//a call may omit the arguments of optional parameters, i.e., CreateStreamGeometryBuilder() calling CreateStreamGeometryBuilder(IGeometryImpl? source = null)
+	private static boolean acceptsArguments(UMLOperation operation, AbstractCall call) {
+		return call.arguments().size() <= operation.getParametersWithoutReturnType().size() || operation.hasVarargsParameter();
 	}
 
 	private static boolean overridesSupertypeMethod(UMLOperation operation) {

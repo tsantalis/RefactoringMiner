@@ -3470,6 +3470,14 @@
         "validation": "TP",
         "detectionTools": "sem-jiff",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public take_prefix(first) extracted from protected _convert_nodes_to_standalone_comment(nodes, newline) in class black.ranges.__module__ & moved to class black.ranges._NodeReplacements",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -6891,6 +6899,22 @@
         "comment": null,
         "validation": "TP",
         "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public GetRequiredNonPkProperties(entityType IEntityType) : List<IPropertyBase> extracted from protected GenerateMaterializationCondition(type ITypeBase, nullable bool) : LambdaExpression in class Microsoft.EntityFrameworkCore.Query.RelationalStructuralTypeShaperExpression & moved to class Microsoft.EntityFrameworkCore.Metadata.Internal.RelationalEntityTypeExtensions",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public GetRequiredNonPkProperties(entityType IEntityType) : List<IPropertyBase> extracted from protected ValidateOptionalDependents(mappedTypes IReadOnlyList<IEntityType>, table StoreObjectIdentifier, logger IDiagnosticsLogger<DbLoggerCategory.Model.Validation>) : void in class Microsoft.EntityFrameworkCore.Infrastructure.RelationalModelValidator & moved to class Microsoft.EntityFrameworkCore.Metadata.Internal.RelationalEntityTypeExtensions",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       }
     ]

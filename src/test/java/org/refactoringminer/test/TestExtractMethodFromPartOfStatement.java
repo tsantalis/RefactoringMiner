@@ -152,6 +152,84 @@ public class TestExtractMethodFromPartOfStatement {
 		assertNothingExtracted("OperationsTest.java", DECLARATIONS.formatted("KernelServices"), SINGLE_DECLARATION.formatted("log(getSubsystemXml());"));
 	}
 
+	//the type of the receiver is not written (EditorXR f72cd0bb)
+	@Test
+	public void testReceiverDeclaredWithVar() {
+		assertExtracted("Tool.java", VAR_RECEIVER_BEFORE, VAR_RECEIVER_AFTER.formatted("GrabData"), "transferTo");
+	}
+
+	//the method initializing the receiver returns another class with a method of the same name (Avalonia fd6f6fff)
+	@Test
+	public void testReceiverInitializedWithCallReturningOtherType() {
+		assertNothingExtracted("Tool.java", VAR_RECEIVER_BEFORE, VAR_RECEIVER_AFTER.formatted("OtherData"));
+	}
+
+	//the type of the parameter is a forward reference in quotes (black 0a6396ba)
+	@Test
+	public void testReceiverWithQuotedPythonType() {
+		assertExtracted("ranges.py", """
+				class Replacements:
+				    def record(self, node):
+				        self.nodes.append(node)
+
+				def convert(node):
+				    first = first_leaf(node)
+				    prefix = first.prefix
+				    first.prefix = ""
+				    log(prefix)
+				""", """
+				class Replacements:
+				    def record(self, node):
+				        self.nodes.append(node)
+
+				    def take_prefix(self, first):
+				        prefix = first.prefix
+				        first.prefix = ""
+				        return prefix
+
+				def convert(node, replacements: "Replacements"):
+				    first = first_leaf(node)
+				    prefix = replacements.take_prefix(first)
+				    log(prefix)
+				""", "take_prefix");
+	}
+
+	private static final String VAR_RECEIVER_BEFORE = """
+			class GrabData {
+				Transform rayOrigin;
+				int count;
+			}
+			class Tool {
+				void transfer(Transform dest) {
+					var data = findData();
+					data.rayOrigin = dest;
+					data.count = data.count + 1;
+					lock(dest, this);
+				}
+			}
+			""";
+
+	private static final String VAR_RECEIVER_AFTER = """
+			class GrabData {
+				Transform rayOrigin;
+				int count;
+				void transferTo(Transform dest) {
+					rayOrigin = dest;
+					count = count + 1;
+				}
+			}
+			class Tool {
+				void transfer(Transform dest) {
+					var data = findData();
+					data.transferTo(dest);
+					lock(dest, this);
+				}
+				%s findData() {
+					return null;
+				}
+			}
+			""";
+
 	private static final String DECLARATIONS = """
 			class OperationsTest extends Base {
 				void testRead() {

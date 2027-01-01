@@ -10374,23 +10374,23 @@
         "type": "Extract Method",
         "description": "Extract Method protected getGraph(ghStorage GraphHopperStorage) : Graph extracted from public testTwoWeightsPerEdge2() : void in class com.graphhopper.routing.AbstractRoutingAlgorithmTester",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefDiff",
-        "validators": "Matin"
+        "validators": "Matin, Nikos"
     }, {
         "type": "Extract Method",
         "description": "Extract Method protected getGraph(ghStorage GraphHopperStorage) : Graph extracted from public testWithCoordinates() : void in class com.graphhopper.routing.AbstractRoutingAlgorithmTester",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefDiff",
-        "validators": "Laleh"
+        "validators": "Laleh, Nikos"
     }, {
         "type": "Extract Method",
         "description": "Extract Method protected getGraph(ghStorage GraphHopperStorage) : LevelGraph extracted from public createFactory(g Graph, opts AlgorithmOptions) : RoutingAlgorithmFactory in class com.graphhopper.routing.ch.DijkstraBidirectionCHTest",
         "comment": "It will be hard to detect, it needs semantic analysis.",
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefDiff",
-        "validators": "Matin, Laleh, Davood"
+        "validators": "Matin, Laleh, Davood, Nikos"
     }, {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method package close() : void extracted from public close() : void in class com.graphhopper.storage.GraphHopperStorage & moved to class com.graphhopper.storage.BaseGraph",
@@ -20351,9 +20351,9 @@
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public setValue(value boolean) : void extracted from public init(widget AceEditorWidget, position Position) : void in class org.rstudio.studio.client.workbench.views.source.editors.text.ChunkOptionsPopupPanel & moved to class org.rstudio.core.client.widget.TriStateCheckBox",
         "comment": "<p>Extract and Move to the other class.</p>",
-        "validation": "CTP",
+        "validation": "FP",
         "detectionTools": "RefDiff",
-        "validators": "Matin, Laleh, Automatic"
+        "validators": "Matin, Laleh, Automatic, Nikos"
     }, {
         "type": "Extract Method",
         "description": "Extract Method public get(key String) : String extracted from public init(widget AceEditorWidget, position Position) : void in class org.rstudio.studio.client.workbench.views.source.editors.text.ChunkOptionsPopupPanel",
@@ -45019,23 +45019,23 @@
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public addException(siteClass Class<?>, desc String, exceptionClass Class<? extends Throwable>, nSkip int, nFire int) : Builder extracted from public checkedInjection() : void in class org.apache.drill.exec.testing.TestExceptionInjection & moved to class org.apache.drill.exec.testing.Controls.Builder",
         "comment": "<p>Extract and Move to other&nbsp; class</p><p>Moved to class <span class='blob-code-inner'><span class='pl-en'>Controls.<span class='pl-smi'>Builder</span> (it as an added class)</span></span></p>",
-        "validation": "CTP",
+        "validation": "FP",
         "detectionTools": "RefDiff",
-        "validators": "Laleh, Automatic"
+        "validators": "Laleh, Automatic, Nikos"
     }, {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public addException(siteClass Class<?>, desc String, exceptionClass Class<? extends Throwable>, nSkip int, nFire int) : Builder extracted from public skipAndLimit() : void in class org.apache.drill.exec.testing.TestExceptionInjection & moved to class org.apache.drill.exec.testing.Controls.Builder",
         "comment": "<p>Extract and Move to other&nbsp; class</p><p>Moved to class <span class='blob-code-inner'><span class='pl-en'>Controls.<span class='pl-smi'>Builder</span> (it as an added class)</span></span></p>",
-        "validation": "CTP",
+        "validation": "FP",
         "detectionTools": "RefDiff",
-        "validators": "Laleh, Automatic"
+        "validators": "Laleh, Automatic, Nikos"
     }, {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public addExceptionOnBit(siteClass Class<?>, desc String, exceptionClass Class<? extends Throwable>, endpoint DrillbitEndpoint, nSkip int, nFire int) : Builder extracted from public injectionOnSpecificBit() : void in class org.apache.drill.exec.testing.TestExceptionInjection & moved to class org.apache.drill.exec.testing.Controls.Builder",
         "comment": "<p>Extract and Move to other class.</p><p>Moved to class <span class='blob-code-inner'><span class='pl-en'>Controls.<span class='pl-smi'>Builder</span> (it is an added class)</span></span></p>",
-        "validation": "CTP",
+        "validation": "FP",
         "detectionTools": "RefDiff",
-        "validators": "Laleh, Automatic"
+        "validators": "Laleh, Automatic, Nikos"
     }, {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public setSessionOption(drillClient DrillClient, option String, value String) : void extracted from private setSessionOption(option String, value String) : void in class org.apache.drill.exec.server.TestDrillbitResilience & moved to class org.apache.drill.exec.testing.ControlsInjectionUtil",
@@ -85636,9 +85636,9 @@
         "type": "Extract Method",
         "description": "Extract Method private resetCtx() : void extracted from public setup() : void in class io.netty.handler.codec.http2.DefaultHttp2RemoteFlowControllerTest",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefDiff",
-        "validators": "Matin"
+        "validators": "Matin, Nikos"
     }, {
         "type": "Rename Variable",
         "description": "Rename Variable writableBytes : int to maxBytes : int in method package writeBytes(bytes int) : int from class io.netty.handler.codec.http2.DefaultHttp2RemoteFlowController.DefaultState",

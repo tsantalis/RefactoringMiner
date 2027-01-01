@@ -829,6 +829,12 @@ public class CompositeStatementObject extends AbstractStatement {
 	public List<AbstractCall> getAllMethodInvocations() {
 		List<AbstractCall> list = new ArrayList<>();
 		list.addAll(getMethodInvocations());
+		//the lambdas in the condition of the statement, i.e., if(entries.stream().anyMatch(e -> hasJson(e)))
+		for(LambdaExpressionObject lambda : getLambdas()) {
+			if(lambda.hasCode()) {
+				list.addAll(lambda.getAllOperationInvocations());
+			}
+		}
 		for(AbstractStatement statement : statementList) {
 			if(statement instanceof CompositeStatementObject) {
 				CompositeStatementObject composite = (CompositeStatementObject)statement;

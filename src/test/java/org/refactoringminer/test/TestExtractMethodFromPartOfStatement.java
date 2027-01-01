@@ -194,6 +194,19 @@ public class TestExtractMethodFromPartOfStatement {
 				""", "take_prefix");
 	}
 
+	//the extracted code is in a lambda within the condition of a statement (efcore f6a2140e)
+	@Test
+	public void testLambdaInCondition() {
+		assertExtracted("Table.java", LAMBDA_IN_CONDITION.formatted("anyMatch(e -> e.isMapped() || e.hasProperties())", ""),
+				LAMBDA_IN_CONDITION.formatted("anyMatch(e -> hasJson(e))", HAS_JSON), "hasJson");
+	}
+
+	@Test
+	public void testLambdaInConditionReplacedWithMethodReference() {
+		assertExtracted("Table.java", LAMBDA_IN_CONDITION.formatted("anyMatch(e -> e.isMapped() || e.hasProperties())", ""),
+				LAMBDA_IN_CONDITION.formatted("anyMatch(Table::hasJson)", HAS_JSON), "hasJson");
+	}
+
 	private static final String VAR_RECEIVER_BEFORE = """
 			class GrabData {
 				Transform rayOrigin;
@@ -228,6 +241,24 @@ public class TestExtractMethodFromPartOfStatement {
 					return null;
 				}
 			}
+			""";
+
+	private static final String LAMBDA_IN_CONDITION = """
+			class Table {
+				List<Column> generate(List<Entry> entries) {
+					if (entries.stream().%s) {
+						handle(columns);
+					}
+					return columns;
+				}
+				%s
+			}
+			""";
+
+	private static final String HAS_JSON = """
+			static boolean hasJson(Entry entry) {
+					return entry.isMapped() || entry.hasProperties();
+				}
 			""";
 
 	private static final String DECLARATIONS = """

@@ -4438,27 +4438,35 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 				}
 			}
-			if(!statement.getLambdas().isEmpty()) {
-				for(LambdaExpressionObject lambda : statement.getLambdas()) {
-					List<LambdaExpressionObject> nestedLambdas = new ArrayList<LambdaExpressionObject>();
-					collectNestedLambdaExpressions(lambda, nestedLambdas);
-					if(!withinAnonymousClass(lambda, statement, anonymousClassList)) {
-						expandLambda(lambda, leaves, innerNodes, addedLeaves, addedInnerNodes, map, parentOperation, excludeRootBlock);
-						registerExpandedLambdaOwner(lambda, statement);
-					}
-					for(LambdaExpressionObject nestedLambda : nestedLambdas) {
-						if(!withinAnonymousClass(nestedLambda, statement, anonymousClassList)) {
-							expandLambda(nestedLambda, leaves, innerNodes, addedLeaves, addedInnerNodes, map, parentOperation, excludeRootBlock);
-							AbstractCodeFragment owner = statement;
-							for(AbstractCodeFragment leaf : leaves) {
-								if(leaf != statement && leaf.getLambdas().contains(nestedLambda)) {
-									owner = leaf;
-									break;
-								}
-							}
-							registerExpandedLambdaOwner(nestedLambda, owner);
+			expandLambdas(statement, leaves, innerNodes, addedLeaves, addedInnerNodes, anonymousClassList, map, parentOperation, excludeRootBlock);
+		}
+		//the lambdas in the condition of a composite statement, i.e., if(entries.stream().anyMatch(e -> e.isMapped() || e.hasProps()))
+		else if(fragment instanceof CompositeStatementObject) {
+			expandLambdas(fragment, leaves, innerNodes, addedLeaves, addedInnerNodes, anonymousClassList, map, parentOperation, excludeRootBlock);
+		}
+	}
+
+	private void expandLambdas(AbstractCodeFragment statement, List<AbstractCodeFragment> leaves, List<CompositeStatementObject> innerNodes,
+			Set<AbstractCodeFragment> addedLeaves, Set<CompositeStatementObject> addedInnerNodes,
+			List<UMLAnonymousClass> anonymousClassList, Map<AbstractCodeFragment, VariableDeclarationContainer> map, VariableDeclarationContainer parentOperation, boolean excludeRootBlock) {
+		for(LambdaExpressionObject lambda : statement.getLambdas()) {
+			List<LambdaExpressionObject> nestedLambdas = new ArrayList<LambdaExpressionObject>();
+			collectNestedLambdaExpressions(lambda, nestedLambdas);
+			if(!withinAnonymousClass(lambda, statement, anonymousClassList)) {
+				expandLambda(lambda, leaves, innerNodes, addedLeaves, addedInnerNodes, map, parentOperation, excludeRootBlock);
+				registerExpandedLambdaOwner(lambda, statement);
+			}
+			for(LambdaExpressionObject nestedLambda : nestedLambdas) {
+				if(!withinAnonymousClass(nestedLambda, statement, anonymousClassList)) {
+					expandLambda(nestedLambda, leaves, innerNodes, addedLeaves, addedInnerNodes, map, parentOperation, excludeRootBlock);
+					AbstractCodeFragment owner = statement;
+					for(AbstractCodeFragment leaf : leaves) {
+						if(leaf != statement && leaf.getLambdas().contains(nestedLambda)) {
+							owner = leaf;
+							break;
 						}
 					}
+					registerExpandedLambdaOwner(nestedLambda, owner);
 				}
 			}
 		}
@@ -12350,10 +12358,22 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				returnStatement.getString().startsWith(LANG.RETURN_SPACE);
 	}
 
+	private static boolean containsNestedCode(AbstractCodeFragment statement, AbstractCodeFragment nested) {
+		LocationInfo statementLocation = statement.getLocationInfo();
+		LocationInfo nestedLocation = nested.getLocationInfo();
+		return statementLocation.subsumes(nestedLocation) && !nestedLocation.subsumes(statementLocation);
+	}
+
 	private boolean isWithinScope(AbstractCodeMapping startMapping, AbstractCodeMapping endMapping, AbstractCodeMapping parentMapping, AbstractCodeMapping mappingToCheck,
 			Set<VariableDeclaration> referencedVariableDeclarations1, Set<VariableDeclaration> referencedVariableDeclarations2) {
 		if(parentMapper != null && (multipleCallsToExtractedOrInlinedMethod() || nested || competesWithChildMapperOfParent())) {
 			if(startMapping != null && endMapping != null) {
+				//the scope is defined by code nested in the statement, i.e., the lambda of method.getParameters().stream()\n.noneMatch(param -> typeNameEquals(param.asType(), HIB_KEYED_PAGE)),
+				//which starts in the line after the statement (hibernate-orm 15a2d5cb)
+				if(mappingToCheck instanceof LeafMapping && containsNestedCode(mappingToCheck.getFragment1(), startMapping.getFragment1()) &&
+						containsNestedCode(mappingToCheck.getFragment2(), startMapping.getFragment2())) {
+					return true;
+				}
 				List<VariableDeclaration> variableDeclarations1 = mappingToCheck.getFragment1().getVariableDeclarations();
 				List<VariableDeclaration> variableDeclarations2 = mappingToCheck.getFragment2().getVariableDeclarations();
 				if(variableDeclarations1.size() > 0 && referencedVariableDeclarations1.containsAll(variableDeclarations1) &&

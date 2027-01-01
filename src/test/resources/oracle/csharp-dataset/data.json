@@ -4446,7 +4446,7 @@
       },
       {
         "type": "Inline Method",
-        "description": "Inline Method public GetBodyColour() : MeshRenderer inlined to public Reset() in class Ghosts.Ghost",
+        "description": "Inline Method public GetBodyColour() : MeshRenderer inlined to public Reset() : void in class Ghosts.Ghost",
         "comment": "GetBodyColour().enabled -> bodyColour.enabled",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -4462,7 +4462,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method public TriggerGameOver(newHighscore bool) renamed to public GameOver(newHighscore bool) in class Manager.GameEventManager",
+        "description": "Rename Method public TriggerGameOver(newHighscore bool) : void renamed to public GameOver(newHighscore bool) : void in class Manager.GameEventManager",
         "comment": "[ISSUE-15]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -4504,7 +4504,7 @@
       },
       {
         "type": "Inline Method",
-        "description": "Inline Method private UpdateSongInfos(gameplayMode GameplayMode) inlined to public UpdateSongLists(gameplayMode GameplayMode) in class SongBrowserPlugin.SongBrowserModel",
+        "description": "Inline Method private UpdateSongInfos(gameplayMode GameplayMode) : void inlined to public UpdateSongLists(gameplayMode GameplayMode) : void in class SongBrowserPlugin.SongBrowserModel",
         "comment": "level collections, _originalSongs, the CustomLevels loop body and the log go to UpdateSongLists",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -4570,7 +4570,7 @@
       },
       {
         "type": "Move And Inline Method",
-        "description": "Move And Inline Method public SimControllers() moved from class VRTK.SDK_SimController.SimControllers to class VRTK.SDK_SimController & inlined to private OnEnable()",
+        "description": "Move And Inline Method public SimControllers() moved from class VRTK.SDK_SimController.SimControllers to class VRTK.SDK_SimController & inlined to private OnEnable() : void",
         "comment": "controllers = new SimControllers() replaced by the constructor body; helper class removed [ISSUE-17]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -4860,7 +4860,7 @@
       },
       {
         "type": "Move And Rename Method",
-        "description": "Move And Rename Method private OpenAddMenuForAction(property SerializedProperty) from class UnityEngine.Experimental.Input.Editor.InputActionDrawer to protected OpenAddMenu(property SerializedProperty) from class UnityEngine.Experimental.Input.Editor.InputDrawers",
+        "description": "Move And Rename Method private OpenAddMenuForAction(property SerializedProperty) : void from class UnityEngine.Experimental.Input.Editor.InputActionDrawer to protected OpenAddMenu(property SerializedProperty) : void from class UnityEngine.Experimental.Input.Editor.InputDrawers",
         "comment": "same shape as R32 for the map drawer [ISSUE-18]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -5535,7 +5535,7 @@
       },
       {
         "type": "Pull Up Method",
-        "description": "Pull Up Method private CapabilityToggle(mCap PlayerSettings.WSACapability, status string) from class HoloToolkit.Unity.CapabilitySettingsWindow to private SettingToggle(setting TSetting) from class HoloToolkit.Unity.AutoConfigureWindow",
+        "description": "Pull Up Method private CapabilityToggle(mCap PlayerSettings.WSACapability, status string) : void from class HoloToolkit.Unity.CapabilitySettingsWindow to private SettingToggle(setting TSetting) : void from class HoloToolkit.Unity.AutoConfigureWindow",
         "comment": "same toggle + status-message body (uncertain: also renamed, status param replaced by descriptions)",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -5567,7 +5567,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method private SaveSettings() renamed to protected ApplySettings() in class HoloToolkit.Unity.CapabilitySettingsWindow",
+        "description": "Rename Method private SaveSettings() : void renamed to protected ApplySettings() : void in class HoloToolkit.Unity.CapabilitySettingsWindow",
         "comment": null,
         "validation": "TP",
         "detectionTools": "Manual",
@@ -5575,7 +5575,7 @@
       },
       {
         "type": "Change Method Access Modifier",
-        "description": "Change Method Access Modifier private to protected in method protected ApplySettings() from class HoloToolkit.Unity.CapabilitySettingsWindow",
+        "description": "Change Method Access Modifier private to protected in method protected ApplySettings() : void from class HoloToolkit.Unity.CapabilitySettingsWindow",
         "comment": null,
         "validation": "TP",
         "detectionTools": "Manual",
@@ -5675,7 +5675,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method public Devices_DeviceRole_CreatesSpecificDeviceType(role DeviceRole, expectedType Type) renamed to public Devices_XRDeviceRoleDeterminesTypeOfDevice(role DeviceRole, baseLayoutName string, expectedType Type) in class XRTests",
+        "description": "Rename Method public Devices_DeviceRole_CreatesSpecificDeviceType(role DeviceRole, expectedType Type) : void renamed to public Devices_XRDeviceRoleDeterminesTypeOfDevice(role DeviceRole, baseLayoutName string, expectedType Type) : void in class XRTests",
         "comment": "Layouts_DeviceRole_ExtendsSpecificDevice merged into it [ISSUE-24]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -7561,7 +7561,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method public OnSyncReady() renamed to public Initialize(obj SyncObject) in class RigidbodySync",
+        "description": "Rename Method public OnSyncReady() : void renamed to public Initialize(obj SyncObject) : void in class RigidbodySync",
         "comment": null,
         "validation": "TP",
         "detectionTools": "Manual",
@@ -8123,7 +8123,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method private trySendValues(values List<object>, burst bool) renamed to private trySendText(data ChatBoxData?) in class VRCOSC.Game.Modules.ChatBox",
+        "description": "Rename Method private trySendValues(values List<object>, burst bool) : void renamed to private trySendText(data ChatBoxData?) : void in class VRCOSC.Game.Modules.ChatBox",
         "comment": "[ISSUE-39]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -10644,7 +10644,7 @@
       },
       {
         "type": "Pull Up Method",
-        "description": "Pull Up Method private ScanBeats() from class BeatScanner to private ScanNotes() from class AudioScanner",
+        "description": "Pull Up Method private ScanBeats() : void from class BeatScanner to private ScanNotes() : void from class AudioScanner",
         "comment": "sibling of R39",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -11758,7 +11758,7 @@
       },
       {
         "type": "Move Method",
-        "description": "Move Method private GenerateMesh(mesh Mesh, scale float, heightScale float) from class TerrainGenerator to public GenerateMesh(tiff Tiff, mesh Mesh, surfaceType SurfaceGeometryType, scale float, heightScale float, downsample int) from class DemToMeshUtils",
+        "description": "Move Method private GenerateMesh(mesh Mesh, scale float, heightScale float) : void from class TerrainGenerator to public GenerateMesh(tiff Tiff, mesh Mesh, surfaceType SurfaceGeometryType, scale float, heightScale float, downsample int) : void from class DemToMeshUtils",
         "comment": "[ISSUE-52]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -12464,7 +12464,7 @@
       },
       {
         "type": "Inline Method",
-        "description": "Inline Method protected InvokeOnHandRayFrame(handRayDirection HandRayDirection) inlined to private CalculateRayDirection() in class Leap.Unity.Preview.HandRays.HandRay",
+        "description": "Inline Method protected InvokeOnHandRayFrame(handRayDirection HandRayDirection) : void inlined to private CalculateRayDirection() : void in class Leap.Unity.Preview.HandRays.HandRay",
         "comment": "OnHandRayFrame?.Invoke(...) now inline",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -13029,7 +13029,7 @@
       },
       {
         "type": "Move And Rename Method",
-        "description": "Move And Rename Method public Devices_CanCreateSensors() from class AndroidSensorTests to public Devices_CanCreateAndroidSensors(type Type) from class AndroidTests",
+        "description": "Move And Rename Method public Devices_CanCreateSensors() : void from class AndroidSensorTests to public Devices_CanCreateAndroidSensors(type Type) : void from class AndroidTests",
         "comment": "loop over sensor types -> [TestCase(typeof(...))] parameter (uncertain: Parameterize Test candidate)",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -16389,7 +16389,7 @@
       },
       {
         "type": "Extract Method",
-        "description": "Extract Method public Copy(data TargetData) extracted from public TargetData(data TargetData) in class NotReaper.Targets.TargetData",
+        "description": "Extract Method public Copy(data TargetData) : void extracted from public TargetData(data TargetData) in class NotReaper.Targets.TargetData",
         "comment": "[ISSUE-61]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -16405,7 +16405,7 @@
       },
       {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method public GetRelativeBeatTime() : float extracted from public EnableNearSustainButtons() in class NotReaper.Timeline & moved to class NotReaper.Targets.Target",
+        "description": "Extract And Move Method public GetRelativeBeatTime() : float extracted from public EnableNearSustainButtons() : void in class NotReaper.Timeline & moved to class NotReaper.Targets.Target",
         "comment": null,
         "validation": "TP",
         "detectionTools": "Manual",
@@ -17151,7 +17151,7 @@
       },
       {
         "type": "Move And Rename Method",
-        "description": "Move And Rename Method protected showDetail(i Instance) from class RejoinToolForm to internal ShowDetail(i Instance) from class VRChatRejoinTool.Utility.ShellUtility",
+        "description": "Move And Rename Method protected showDetail(i Instance) : void from class RejoinToolForm to internal ShowDetail(i Instance) : void from class VRChatRejoinTool.Utility.ShellUtility",
         "comment": "[ISSUE-84]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -17159,7 +17159,7 @@
       },
       {
         "type": "Move And Rename Method",
-        "description": "Move And Rename Method protected showUserDetail(i Instance) from class RejoinToolForm to internal ShowUserDetail(i Instance) from class VRChatRejoinTool.Utility.ShellUtility",
+        "description": "Move And Rename Method protected showUserDetail(i Instance) : void from class RejoinToolForm to internal ShowUserDetail(i Instance) : void from class VRChatRejoinTool.Utility.ShellUtility",
         "comment": "[ISSUE-84]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -17167,7 +17167,7 @@
       },
       {
         "type": "Extract Method",
-        "description": "Extract Method private start(path string) extracted from internal ShowDetail(i Instance) in class VRChatRejoinTool.Utility.ShellUtility",
+        "description": "Extract Method private start(path string) : void extracted from internal ShowDetail(i Instance) : void in class VRChatRejoinTool.Utility.ShellUtility",
         "comment": "Process.Start(new ProcessStartInfo {...}) [ISSUE-84]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -17175,7 +17175,7 @@
       },
       {
         "type": "Extract Method",
-        "description": "Extract Method private start(path string) extracted from internal ShowUserDetail(i Instance) in class VRChatRejoinTool.Utility.ShellUtility",
+        "description": "Extract Method private start(path string) : void extracted from internal ShowUserDetail(i Instance) : void in class VRChatRejoinTool.Utility.ShellUtility",
         "comment": "[ISSUE-84]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -17183,7 +17183,7 @@
       },
       {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method internal ActionIfMatch(input string, regex Regex, matchAction Action<string>) : bool extracted from private readLogfile(fs FileStream, visitHistory List<Visit>) in class VRChatRejoinTool.Program & moved to class VRChatRejoinTool.FunctionalPiece",
+        "description": "Extract And Move Method internal ActionIfMatch(input string, regex Regex, matchAction Action<string>) : bool extracted from private readLogfile(fs FileStream, visitHistory List<Visit>) : void in class VRChatRejoinTool.Program & moved to class VRChatRejoinTool.FunctionalPiece",
         "comment": "regex.Match / Success / Value (uncertain: callers now pass lambdas)",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -17601,7 +17601,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method protected UpdateSurfaceObject(surfaceGameObject GameObject, meshID int) renamed to protected UpdateOrAddSurfaceObject(toUpdateOrAdd SurfaceObject, destroyGameObjectIfReplaced bool) : SurfaceObject? in class HoloToolkit.Unity.SpatialMapping.SpatialMappingSource",
+        "description": "Rename Method protected UpdateSurfaceObject(surfaceGameObject GameObject, meshID int) : void renamed to protected UpdateOrAddSurfaceObject(toUpdateOrAdd SurfaceObject, destroyGameObjectIfReplaced bool) : SurfaceObject? in class HoloToolkit.Unity.SpatialMapping.SpatialMappingSource",
         "comment": "same role, parameters changed (uncertain)",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -17609,7 +17609,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method protected RemoveSurfaceObject(surface GameObject, removeAndDestroy bool) renamed to protected RemoveSurfaceIfFound(surfaceID int, destroyGameObject bool) : SurfaceObject? in class HoloToolkit.Unity.SpatialMapping.SpatialMappingSource",
+        "description": "Rename Method protected RemoveSurfaceObject(surface GameObject, removeAndDestroy bool) : void renamed to protected RemoveSurfaceIfFound(surfaceID int, destroyGameObject bool) : SurfaceObject? in class HoloToolkit.Unity.SpatialMapping.SpatialMappingSource",
         "comment": "same role, parameters changed (uncertain)",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -18211,7 +18211,7 @@
       },
       {
         "type": "Pull Up Method",
-        "description": "Pull Up Method private UpdateColliderBounds() from class Microsoft.MixedReality.Toolkit.Experimental.UI.BoundsControl.ScaleHandles to protected UpdateColliderBounds() from class Microsoft.MixedReality.Toolkit.Experimental.UI.BoundsControl.HandlesBase",
+        "description": "Pull Up Method private UpdateColliderBounds() : void from class Microsoft.MixedReality.Toolkit.Experimental.UI.BoundsControl.ScaleHandles to protected UpdateColliderBounds() : void from class Microsoft.MixedReality.Toolkit.Experimental.UI.BoundsControl.HandlesBase",
         "comment": "the ScaleHandles copy is commented out (R13 reports the RotationHandles one)",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -18719,7 +18719,7 @@
       },
       {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method internal AddObjectToBucket(worldBucket Vector4i, spatialObject SpatialObject) extracted from public Spatialize(cellSize float, spatialDictionary Dictionary<IntVector3,List<SpatialObject>>) : IEnumerable in class UnityEngine.VR.Data.SpatialObject & moved to class UnityEngine.VR.Data.SpatialHash",
+        "description": "Extract And Move Method internal AddObjectToBucket(worldBucket Vector4i, spatialObject SpatialObject) : void extracted from public Spatialize(cellSize float, spatialDictionary Dictionary<IntVector3,List<SpatialObject>>) : IEnumerable in class UnityEngine.VR.Data.SpatialObject & moved to class UnityEngine.VR.Data.SpatialHash",
         "comment": null,
         "validation": "TP",
         "detectionTools": "Manual",
@@ -18727,7 +18727,7 @@
       },
       {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method internal AddObjectToBucket(worldBucket Vector4i, spatialObject SpatialObject) extracted from public SpatializeNew(cellSize float, spatialDictionary Dictionary<IntVector3,List<SpatialObject>>) : IEnumerable in class UnityEngine.VR.Data.SpatialObject & moved to class UnityEngine.VR.Data.SpatialHash",
+        "description": "Extract And Move Method internal AddObjectToBucket(worldBucket Vector4i, spatialObject SpatialObject) : void extracted from public SpatializeNew(cellSize float, spatialDictionary Dictionary<IntVector3,List<SpatialObject>>) : IEnumerable in class UnityEngine.VR.Data.SpatialObject & moved to class UnityEngine.VR.Data.SpatialHash",
         "comment": "duplicate fragment",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -20973,7 +20973,7 @@
       },
       {
         "type": "Move And Rename Method",
-        "description": "Move And Rename Method public abstract UpdateSceneSettings(projectionMode ProjectionMode, stereoscopy VideoMode) from class Bivrost.Bivrost360Player.IUpdatableSceneSettings to public abstract SetProjection(projection ProjectionMode) from class Bivrost.Bivrost360Player.IContentUpdatableFromMediaEngine",
+        "description": "Move And Rename Method public abstract UpdateSceneSettings(projectionMode ProjectionMode, stereoscopy VideoMode) : void from class Bivrost.Bivrost360Player.IUpdatableSceneSettings to public abstract SetProjection(projection ProjectionMode) : void from class Bivrost.Bivrost360Player.IContentUpdatableFromMediaEngine",
         "comment": "the interface IUpdatableSceneSettings was removed (uncertain)",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -21875,7 +21875,7 @@
       },
       {
         "type": "Inline Method",
-        "description": "Inline Method private getLeftControllerGesture() : GestureNames inlined to protected OnModuleUpdate() in class VRCOSC.Game.Modules.Modules.OpenVR.GestureExtensionsModule",
+        "description": "Inline Method private getLeftControllerGesture() : GestureNames inlined to protected OnModuleUpdate() : void in class VRCOSC.Game.Modules.Modules.OpenVR.GestureExtensionsModule",
         "comment": "argument changed to leftController.Data",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -21883,7 +21883,7 @@
       },
       {
         "type": "Inline Method",
-        "description": "Inline Method private getRightControllerGesture() : GestureNames inlined to protected OnModuleUpdate() in class VRCOSC.Game.Modules.Modules.OpenVR.GestureExtensionsModule",
+        "description": "Inline Method private getRightControllerGesture() : GestureNames inlined to protected OnModuleUpdate() : void in class VRCOSC.Game.Modules.Modules.OpenVR.GestureExtensionsModule",
         "comment": null,
         "validation": "TP",
         "detectionTools": "Manual",
@@ -22817,7 +22817,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method public InvokeSafe(action Action, args object[]) renamed to public InvokeAll(action Action, args object[]) in class SongBrowser.Internals.BSEvents",
+        "description": "Rename Method public InvokeSafe(action Action, args object[]) : void renamed to public InvokeAll(action Action, args object[]) : void in class SongBrowser.Internals.BSEvents",
         "comment": "[ISSUE-75]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -24478,7 +24478,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method private OnIntersection(tester IntersectionTester, obj SpatialObject) renamed to private OnIntersectionEnter(tester IntersectionTester, obj SpatialObject) in class UnityEngine.VR.Modules.IntersectionModule",
+        "description": "Rename Method private OnIntersection(tester IntersectionTester, obj SpatialObject) : void renamed to private OnIntersectionEnter(tester IntersectionTester, obj SpatialObject) : void in class UnityEngine.VR.Modules.IntersectionModule",
         "comment": "(uncertain)",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -25004,7 +25004,7 @@
       },
       {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method protected GatherInputFinish(state_controllers XRControllerState[], controllerCount int, leftSet bool, leftSetIndex int, rightSet bool, rightSetIndex int, sideToSet SideToSet) extracted from private Update() in class VRstudios.XRInput & moved to class VRstudios.API.XRInputAPI",
+        "description": "Extract And Move Method protected GatherInputFinish(state_controllers XRControllerState[], controllerCount int, leftSet bool, leftSetIndex int, rightSet bool, rightSetIndex int, sideToSet SideToSet) : void extracted from private Update() : void in class VRstudios.XRInput & moved to class VRstudios.API.XRInputAPI",
         "comment": "controller-side assignment logic",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -25974,7 +25974,7 @@
     "refactorings": [
       {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method public HoveringBehaviour() extracted from private Update() in class TowerVR.PlacingBricks & moved to class SelectionPieceHovering",
+        "description": "Extract And Move Method public HoveringBehaviour() : void extracted from private Update() : void in class TowerVR.PlacingBricks & moved to class SelectionPieceHovering",
         "comment": "single RotateAround statement, receiver now this.transform, axis changed (uncertain)",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -25982,7 +25982,7 @@
       },
       {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method public ConstantBehaviour() extracted from private Update() in class TowerVR.PlacingBricks & moved to class SelectionPieceHovering",
+        "description": "Extract And Move Method public ConstantBehaviour() : void extracted from private Update() : void in class TowerVR.PlacingBricks & moved to class SelectionPieceHovering",
         "comment": "angle 0.5 -> 0.2 (uncertain)",
         "validation": "TP",
         "detectionTools": "Manual",

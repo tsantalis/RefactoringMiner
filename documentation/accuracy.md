@@ -644,10 +644,10 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|715  | 50  | 78  | 0.935  | 0.902|
+|**Total**|717  | 50  | 76  | 0.935  | 0.904|
 |Extract Method|526  | 31  | 45  | 0.944  | 0.921|
 |Inline Method|55  | 10  | 12  | 0.846  | 0.821|
-|Extract And Move Method|120  |  6  | 15  | 0.952  | 0.889|
+|Extract And Move Method|122  |  6  | 13  | 0.953  | 0.904|
 |Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
 
 **Java** (99 commits):
@@ -674,9 +674,9 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|165  | 16  | 23  | 0.912  | 0.878|
+|**Total**|167  | 16  | 21  | 0.913  | 0.888|
 |Extract Method|139  |  9  | 15  | 0.939  | 0.903|
-|Extract And Move Method|12  |  1  |  3  | 0.923  | 0.800|
+|Extract And Move Method|14  |  1  |  1  | 0.933  | 0.933|
 |Inline Method|10  |  4  |  4  | 0.714  | 0.714|
 |Move And Inline Method| 4  |  2  |  1  | 0.667  | 0.800|
 

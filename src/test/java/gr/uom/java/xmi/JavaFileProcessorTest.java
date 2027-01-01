@@ -2,6 +2,7 @@ package gr.uom.java.xmi;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -65,11 +66,29 @@ public class JavaFileProcessorTest {
 		assertEquals("p.Component.USER", anonymousClasses.get(0).getAttributes().get(0).getClassName());
 	}
 
+	//CodeTracker removes the classes that are not relevant from the list of a model, after it looked them up (https://github.com/tsantalis/RefactoringMiner/issues/1289)
+	@Test
+	public void classesRemovedFromTheListAreNotFound() throws Exception {
+		String code = "public class Tool { private int size; int area() { return size * size; } }\n";
+		UMLModel before = model(Map.of("src/shop/Tool.java", "package shop;\n" + code));
+		UMLModel after = model(Map.of("src/shop/Tool.java", "package shop;\n" + code, "src/store/Tool.java", "package store;\n" + code));
+		UMLClass tool = before.getClassList().get(0);
+		UMLClass sameTool = after.getClass(tool, before.getClassList());
+		assertEquals("shop.Tool", sameTool.getName());
+		after.getClassList().removeAll(List.of(sameTool));
+		assertNull(after.getClass(tool, before.getClassList()));
+		assertEquals(List.of("Rename Package\tshop to store", "Move Class\tshop.Tool moved to store.Tool"), before.diff(after).getRefactorings().stream().map(Object::toString).toList());
+	}
+
 	private static int classes(String content) {
 		return model(content).getClassList().size();
 	}
 
 	private static UMLModel model(String content) {
-		return new UMLModelASTReader(Map.of("src/shop/Tool.java", content), Set.of(), false).getUmlModel();
+		return model(Map.of("src/shop/Tool.java", content));
+	}
+
+	private static UMLModel model(Map<String, String> files) {
+		return new UMLModelASTReader(files, Set.of(), false).getUmlModel();
 	}
 }

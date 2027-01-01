@@ -9,7 +9,6 @@ import gr.uom.java.xmi.diff.UMLPackageInfoDiff;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
@@ -26,8 +25,7 @@ public class UMLModel {
 	private Set<String> repositoryDirectories;
 	private List<UMLModule> moduleList;
 	private List<UMLPackageInfo> packageInfoList;
-    private List<UMLClass> classList;
-    private Map<String, List<UMLClass>> classesByName;
+    private ClassList classList;
     private List<UMLGeneralization> generalizationList;
     private List<UMLRealization> realizationList;
     private boolean partial;
@@ -36,7 +34,7 @@ public class UMLModel {
 
     public UMLModel(Set<String> repositoryDirectories) {
     	this.repositoryDirectories = repositoryDirectories;
-        classList = new ArrayList<UMLClass>();
+        classList = new ClassList();
         moduleList = new ArrayList<UMLModule>();
         packageInfoList = new ArrayList<UMLPackageInfo>();
         generalizationList = new ArrayList<UMLGeneralization>();
@@ -64,7 +62,6 @@ public class UMLModel {
         moduleList.addAll(fileModel.moduleList);
         packageInfoList.addAll(fileModel.packageInfoList);
         classList.addAll(fileModel.classList);
-        classesByName = null;
         generalizationList.addAll(fileModel.generalizationList);
         realizationList.addAll(fileModel.realizationList);
         treeContextMap.putAll(fileModel.treeContextMap);
@@ -73,7 +70,6 @@ public class UMLModel {
 
     public void addClass(UMLClass umlClass) {
         classList.add(umlClass);
-        classesByName = null;
     }
 
     public void addModule(UMLModule umlModule) {
@@ -92,19 +88,9 @@ public class UMLModel {
     	realizationList.add(umlRealization);
     }
 
-    private List<UMLClass> classesWithName(String name) {
-        if(classesByName == null) {
-            classesByName = new HashMap<>();
-            for(UMLClass umlClass : classList) {
-                classesByName.computeIfAbsent(umlClass.getName(), key -> new ArrayList<>()).add(umlClass);
-            }
-        }
-        return classesByName.getOrDefault(name, List.of());
-    }
-
     public UMLClass getClass(UMLClass umlClassFromOtherModel, List<UMLClass> otherClassList) {
         List<UMLClass> matches = new ArrayList<>();
-        for(UMLClass umlClass : classesWithName(umlClassFromOtherModel.getName())) {
+        for(UMLClass umlClass : classList.withName(umlClassFromOtherModel.getName())) {
             if(umlClass.equals(umlClassFromOtherModel))
                 matches.add(umlClass);
         }

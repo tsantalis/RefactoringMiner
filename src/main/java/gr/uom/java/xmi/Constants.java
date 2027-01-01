@@ -299,6 +299,8 @@ public enum Constants {
 	public static final String RUST_LET_ERROR = "let Err(";
 	//the Rust let of a statement or condition, i.e., if let Some(previous) = out.insert(name, value)
 	public static final String RUST_LET = "let ";
+	//the path of an enum variant or associated item, i.e., KeyCode::Backspace
+	public static final String RUST_PATH_SEPARATOR = "::";
 	private static final String MUTABLE_REFERENCE = "&mut ";
 	//the macro of the Rust standard library that selects code by configuration, i.e., cfg_select! { unix => { … } _ => { … } }
 	public static final String CFG_SELECT = "cfg_select";

@@ -1608,6 +1608,20 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		public void addMethodInvocationReplacement(UMLOperation operation1, UMLOperation operation2, Set<MethodInvocationReplacement> replacements) {
 			classDiff.addMethodInvocationReplacement(operation1, operation2, mapper, differingCalls, replacements);
 		}
+
+		//a call to the first operation became a call to the second operation
+		public boolean replacesCall(UMLOperation operation1, UMLOperation operation2) {
+			return matchingCall(differingCalls.calls1(), operation1, mapper.getContainer1()) && matchingCall(differingCalls.calls2(), operation2, mapper.getContainer2());
+		}
+
+		private boolean matchingCall(List<AbstractCall> calls, UMLOperation operation, VariableDeclarationContainer caller) {
+			for(AbstractCall call : calls) {
+				if(call.getName().equals(operation.getName()) && call.matchesOperation(operation, caller, classDiff, classDiff.modelDiff)) {
+					return true;
+				}
+			}
+			return false;
+		}
 	}
 
 	private void addMethodInvocationReplacement(UMLOperation operation1, UMLOperation operation2, UMLOperationBodyMapper mapper, DifferingCalls differingCalls,

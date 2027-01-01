@@ -22018,6 +22018,30 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private CreateIOArrow() : GameObject extracted from private AddIOArrow() : void in class PrototypingSceneCore",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private AddIOArrow() : void inlined to private AddInstanceToList() : void in class PrototypingSceneCore",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Rename Variable",
+        "description": "Rename Variable newIOArrow : GameObject to newArrow : GameObject in method private CreateIOArrow() : GameObject from class PrototypingSceneCore",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },

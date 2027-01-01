@@ -26087,6 +26087,20 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private createRpcOptionsFor2ndPhase(sync boolean) : RpcOptions extracted from private sendCommitCommand(ctx TxInvocationContext, command CommitCommand) : void in class org.infinispan.interceptors.distribution.TxDistributionInterceptor",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable syncCommitPhase : boolean in method private sendCommitCommand(ctx TxInvocationContext, command CommitCommand) : void from class org.infinispan.interceptors.distribution.TxDistributionInterceptor",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
     }],
     "refDiffExecutionTime": 7011
 }, {

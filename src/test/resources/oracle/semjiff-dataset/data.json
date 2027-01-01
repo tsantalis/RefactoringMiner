@@ -4982,6 +4982,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method protected _stat_file(path) extracted from protected _get_boto_key(path) in class pipelines.files.S3FilesStore",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -8344,6 +8352,14 @@
         "validation": "TP",
         "detectionTools": "sem-jiff",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private from_package(package &'a PackageName) : Self extracted from private pyproject_project_scripts(package &PackageName, executable_name &str, target &str) : String in class uv_project_commands.init.__module__ & moved to class uv_project_commands.init.InitModuleName",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -9474,8 +9490,8 @@
     "time": null,
     "refactorings": [
       {
-        "type": "Extract Method",
-        "description": "Extract Method public key_code() : Result<KeyCodeSpec, ShellError> extracted from private add_parsed_keybinding(keybindings &mut Keybindings, keybinding &ParsedKeybinding, config &Config) : Result<(), ShellError> in class nu_protocol.config.ParsedKeybinding",
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public key_code() : Result<KeyCodeSpec, ShellError> extracted from private add_parsed_keybinding(keybindings &mut Keybindings, keybinding &ParsedKeybinding, config &Config) : Result<(), ShellError> in class nu_cli.reedline_config.__module__ & moved to class nu_protocol.config.ParsedKeybinding",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -9487,6 +9503,22 @@
         "comment": null,
         "validation": "TP",
         "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private crossterm_key_code(code KeyCodeSpec) : KeyCode extracted from private add_parsed_keybinding(keybindings &mut Keybindings, keybinding &ParsedKeybinding, config &Config) : Result<(), ShellError> in class nu_cli.reedline_config.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private add_parsed_keybinding(keybindings &mut Keybindings, keybinding &ParsedKeybinding, config &Config) : Result<(), ShellError> inlined to private add_keybinding(keybinding &ParsedKeybinding, config &Config, tables &mut KeybindingTables) : Result<(), ShellError> in class nu_cli.reedline_config.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       }
     ]

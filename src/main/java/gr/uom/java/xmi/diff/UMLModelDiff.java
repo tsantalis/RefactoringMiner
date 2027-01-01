@@ -40,10 +40,12 @@ import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.AbstractStatement;
 import gr.uom.java.xmi.decomposition.AnonymousClassDeclarationObject;
+import gr.uom.java.xmi.decomposition.BodyVocabulary;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.CompositeStatementObjectMapping;
 import gr.uom.java.xmi.decomposition.LeafExpression;
 import gr.uom.java.xmi.decomposition.LeafMapping;
+import gr.uom.java.xmi.decomposition.ObjectCreation;
 import gr.uom.java.xmi.decomposition.StatementObject;
 import gr.uom.java.xmi.decomposition.StringBasedHeuristics;
 import gr.uom.java.xmi.decomposition.TernaryOperatorExpression;
@@ -6294,7 +6296,7 @@ public class UMLModelDiff {
 			//renamed from DeepQNetwork (texar f5a2b259)
 			checkForMovedAndInlinedOperations(getOperationBodyMappersInMovedAndRenamedClasses(), operationsInRemovedClasses);
 		}
-		checkForExtractedOperationsWithinMovedAndInlinedOperations();
+		checkForExtractedOperationsWithinInlinedOperations();
 		List<UMLOperation> allOperationsInAddedClasses = getOperationsInAddedClasses();
 		checkForExtractedAndMovedLambdas(getOperationBodyMappersInMovedAndRenamedClasses(), allOperationsInAddedClasses);
 		if(allOperationsInAddedClasses.size() <= MAXIMUM_NUMBER_OF_COMPARED_METHODS) {
@@ -7623,29 +7625,35 @@ public class UMLModelDiff {
 		}
 	}
 
-	//the moved and inlined operations may have code extracted to added operations called from the target, i.e., computeShallowSize branches extracted to readSize() of the record classes
-	private void checkForExtractedOperationsWithinMovedAndInlinedOperations() throws RefactoringMinerTimedOutException {
-		List<InlineOperationRefactoring> moveAndInlineRefactorings = new ArrayList<InlineOperationRefactoring>();
+	//the inlined operations may have code extracted to added operations called from the target, i.e., computeShallowSize branches extracted to readSize() of the record classes
+	private void checkForExtractedOperationsWithinInlinedOperations() throws RefactoringMinerTimedOutException {
+		List<InlineOperationRefactoring> inlineRefactorings = new ArrayList<InlineOperationRefactoring>();
 		for(Refactoring r : refactorings) {
-			if(r instanceof InlineOperationRefactoring inline && inline.getRefactoringType().equals(RefactoringType.MOVE_AND_INLINE_OPERATION)) {
-				moveAndInlineRefactorings.add(inline);
+			if(r instanceof InlineOperationRefactoring inline) {
+				inlineRefactorings.add(inline);
 			}
 		}
-		if(moveAndInlineRefactorings.isEmpty()) {
+		if(inlineRefactorings.isEmpty()) {
 			return;
 		}
 		List<UMLOperation> addedOperations = new ArrayList<UMLOperation>(getAddedAndExtractedOperationsInCommonClasses());
 		addedOperations.addAll(getAddedOperationsInMovedAndRenamedClasses());
 		addedOperations.addAll(getOperationsInAddedClasses());
-		for(InlineOperationRefactoring inline : moveAndInlineRefactorings) {
+		for(InlineOperationRefactoring inline : inlineRefactorings) {
 			UMLOperationBodyMapper mapper = inline.getBodyMapper();
+			UMLClassBaseDiff targetOperationClassDiff = getUMLClassDiff(inline.getTargetOperationAfterInline().getClassName());
+			//the target operation calls dealTasks() in place of assignActiveStatefulTasks(), which is replaced and not extracted to dealTasks() (kafka 24ce9e6f)
+			if(!keepsPartOfInlinedOperation(mapper, inline.getTargetOperationBeforeInline(), inline.getTargetOperationAfterInline(), targetOperationClassDiff, addedOperations)) {
+				continue;
+			}
 			UMLClassBaseDiff inlinedOperationClassDiff = getUMLClassDiff(inline.getInlinedOperation().getClassName());
 			List<UMLOperation> potentiallyMovedOperations = inlinedOperationClassDiff != null ? inlinedOperationClassDiff.getRemovedOperations() : Collections.emptyList();
 			Set<Refactoring> refactoringsBefore = new LinkedHashSet<Refactoring>(refactorings);
-			checkForExtractedOperationsWithinMovedMethod(mapper, potentiallyMovedOperations, addedOperations, getUMLClassDiff(inline.getTargetOperationAfterInline().getClassName()));
+			checkForExtractedOperationsWithinMovedMethod(mapper, potentiallyMovedOperations, addedOperations, targetOperationClassDiff);
 			Set<Refactoring> refactoringsToBeRemoved = new LinkedHashSet<Refactoring>();
 			for(Refactoring r : refactorings) {
-				if(!refactoringsBefore.contains(r) && r instanceof ExtractOperationRefactoring extract && expressionOfNonMappedComposite(extract.getBodyMapper(), mapper)) {
+				if(!refactoringsBefore.contains(r) && r instanceof ExtractOperationRefactoring extract && (expressionOfNonMappedComposite(extract.getBodyMapper(), mapper) ||
+						!containsPartOfInlinedOperation(extract, inline) || inlinedToExtractedOperation(extract))) {
 					refactoringsToBeRemoved.add(extract);
 					refactoringsToBeRemoved.addAll(extract.getBodyMapper().getRefactorings());
 				}
@@ -7653,6 +7661,44 @@ public class UMLModelDiff {
 			refactoringsToBeRemoved.removeAll(refactoringsBefore);
 			refactorings.removeAll(refactoringsToBeRemoved);
 		}
+	}
+
+	//the extracted operation has a call, statement or Rust path of the inlined operation, which the target operation did not have before the inline,
+	//i.e., astCache.clear() of cleanup() was also in runPipelineFromRepo(), from which runChunkedParseAndResolve() is extracted (GitNexus 7999b6ba)
+	private static boolean containsPartOfInlinedOperation(ExtractOperationRefactoring extract, InlineOperationRefactoring inline) {
+		VariableDeclarationContainer targetOperation = inline.getTargetOperationBeforeInline();
+		List<AbstractCall> targetCalls = targetOperation.getAllOperationInvocations();
+		Set<String> targetVariables = new HashSet<String>(targetOperation.getAllVariables());
+		Set<String> targetStatements = new HashSet<String>();
+		if(targetOperation.getBody() != null) {
+			for(AbstractCodeFragment leaf : targetOperation.getBody().getCompositeStatement().getLeaves()) {
+				targetStatements.add(leaf.getString());
+			}
+		}
+		for(AbstractCodeMapping mapping : extract.getBodyMapper().getMappings()) {
+			if(commonCalls(mapping, extract.getBodyMapper().getContainer1()).stream().anyMatch(call1 -> targetCalls.stream().noneMatch(call -> sameCall(call1, call) && call1.arguments().equals(call.arguments()))) ||
+					(mapping instanceof LeafMapping && mapping.isExact() && !targetStatements.contains(mapping.getFragment1().getString()))) {
+				return true;
+			}
+			for(LeafExpression variable1 : mapping.getFragment1().getVariables()) {
+				if(variable1.getString().contains(Constants.RUST_PATH_SEPARATOR) && !targetVariables.contains(variable1.getString()) &&
+						mapping.getFragment2().getVariables().stream().anyMatch(variable2 -> variable2.getString().equals(variable1.getString()))) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	//the source operation is inlined to the extracted operation, i.e., appendToValueSet() is inlined to addEntryExceptToHashTable(), which is not extracted from it (guava 7cd44b35)
+	private boolean inlinedToExtractedOperation(ExtractOperationRefactoring extract) {
+		for(Refactoring r : refactorings) {
+			if(r instanceof InlineOperationRefactoring inline && inline.getInlinedOperation().equals(extract.getSourceOperationBeforeExtraction()) &&
+					inline.getTargetOperationAfterInline().equals(extract.getExtractedOperation())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	//the expression of a composite left unmapped by the inlined operation alone is no evidence of extraction, i.e., if(matching_mode_ == KeyMatchingMode::kLoose) to return a.target().device() == b.target().device() && ...
@@ -7843,6 +7889,13 @@ public class UMLModelDiff {
 									for(Refactoring r : refactorings) {
 										if(r instanceof InlineOperationRefactoring) {
 											InlineOperationRefactoring inline = (InlineOperationRefactoring)r;
+											//the calls of an operation inlined once are replaced with the same code, so they share the refactoring,
+											//i.e., the seven calls of add_parsed_keybinding() in the branches of add_keybinding() (nushell 47ad8aad)
+											if(inline.getRefactoringType().equals(inlineOperationRefactoring.getRefactoringType()) && inline.getInlinedOperation().equals(removedOperation) &&
+													inline.getBodyMapper().getMappings().containsAll(operationBodyMapper.getMappings())) {
+												inline.mapReturnedExpressionAtCallSites(List.of(removedOperationInvocation));
+												skip = true;
+											}
 											if(inline.getBodyMapper().identicalMappings(operationBodyMapper)) {
 												if(inlineOperationRefactoring.getRefactoringType().equals(RefactoringType.INLINE_OPERATION) &&
 														inline.getRefactoringType().equals(RefactoringType.MOVE_AND_INLINE_OPERATION)) {
@@ -8317,19 +8370,125 @@ public class UMLModelDiff {
 		return mappings > 0 && (mappings > nonMappedElementsT1 ||
 				(exactMatchesWithoutMatchesInNestedContainers == 1 && !exactMatchListWithoutMatchesInNestedContainers.get(0).getFragment1().throwsNewException() && nonMappedElementsT1-exactMatchesWithoutMatchesInNestedContainers < 10) ||
 				(exactMatches > 1 && nonMappedElementsT1-exactMatches < 20) ||
-				(mappings > operationBodyMapper.nonMappedElementsT2() && isPartOfInlinedOperationExtracted(operationBodyMapper, parentMapper)));
+				(mappings > operationBodyMapper.nonMappedElementsT2() && isPartOfInlinedOperationExtracted(operationBodyMapper, parentMapper)) ||
+				isPartOfInlinedOperationExtractedToCalledOperations(operationBodyMapper, parentMapper));
 	}
 
 	//the target operation is itself extracted, and the statements of the inlined operation without a mapping are extracted to operations called from the target operation,
 	//i.e., var mainTex = material.GetTexture("_MainTex"); of ExportPBRMetallicRoughness() in TryGetAlbedoMap() called from FillProperties() (cvr-sdk-unity f0a0c3a1)
 	private boolean isPartOfInlinedOperationExtracted(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper) throws RefactoringMinerTimedOutException {
 		if(parentMapper.getParentMapper() != null && operationBodyMapper.getContainer1() instanceof UMLOperation inlinedOperation && operationBodyMapper.getContainer2() instanceof UMLOperation targetOperation) {
-			List<UMLOperation> addedOperations = new ArrayList<UMLOperation>(getAddedAndExtractedOperationsInCommonClasses());
-			addedOperations.addAll(getAddedOperationsInMovedAndRenamedClasses());
-			addedOperations.addAll(getOperationsInAddedClasses());
-			return isPartOfMethodExtracted(inlinedOperation, targetOperation, addedOperations, parentMapper.getClassDiff());
+			return isPartOfMethodExtracted(inlinedOperation, targetOperation, allAddedOperations(), parentMapper.getClassDiff());
 		}
 		return false;
+	}
+
+	//most of the calls of the inlined operation that are not in the target operation are in added operations of any class called from the target operation,
+	//i.e., add_parsed_keybinding() is inlined to its caller add_keybinding(), and its statements reading the key are extracted to key_code() of ParsedKeybinding,
+	//which add_keybinding() calls (nushell 47ad8aad)
+	private boolean isPartOfInlinedOperationExtractedToCalledOperations(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper) throws RefactoringMinerTimedOutException {
+		if(operationBodyMapper.getContainer1() instanceof UMLOperation inlinedOperation && operationBodyMapper.getContainer2() instanceof UMLOperation targetOperation) {
+			List<UMLOperation> addedOperations = allAddedOperations();
+			return callsExtractedToCalledOperations(inlinedOperation, targetOperation, addedOperations, parentMapper.getClassDiff()) &&
+					keepsPartOfInlinedOperation(operationBodyMapper, parentMapper.getContainer1(), targetOperation, parentMapper.getClassDiff(), addedOperations);
+		}
+		return false;
+	}
+
+	//a part of the inlined operation is in the target operation itself, i.e., candidate.assignInElseBlock = true; of markFinalVariableCandidateAsAssignedInElseBlock()
+	//in visitToken() (checkstyle bf69cf16). When it is also in an operation called from the target operation, the inlined operation was replaced by the called operation,
+	//i.e., addCheckboxController() is renamed to makeTriStateCheckBox(), and both call synchronize() (rstudio 9a581e07)
+	private boolean keepsPartOfInlinedOperation(UMLOperationBodyMapper operationBodyMapper, VariableDeclarationContainer targetOperationBeforeInline,
+			VariableDeclarationContainer targetOperation, UMLAbstractClassDiff classDiff, List<UMLOperation> addedOperations) {
+		List<VariableDeclarationContainer> excludedOperations = new ArrayList<VariableDeclarationContainer>();
+		excludedOperations.add(targetOperationBeforeInline);
+		List<AbstractCall> callsToAddedOperations = new ArrayList<AbstractCall>();
+		for(UMLOperation addedOperation : addedOperations) {
+			if(!addedOperation.equals(targetOperation) && addedOperation.getBody() != null) {
+				List<AbstractCall> calls = targetOperation.getAllOperationInvocations().stream()
+						.filter(call -> call.matchesOperation(addedOperation, targetOperation, classDiff, this)).toList();
+				if(!calls.isEmpty()) {
+					excludedOperations.add(addedOperation);
+					callsToAddedOperations.addAll(calls);
+				}
+			}
+		}
+		Set<String> excludedNames = new HashSet<String>(operationBodyMapper.getContainer1().getParameterNameList());
+		for(VariableDeclarationContainer excludedOperation : excludedOperations) {
+			for(String variable : excludedOperation.getAllVariables()) {
+				excludedNames.add(memberName(variable));
+			}
+		}
+		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+			//the mapping can be with a statement of an operation called from the target operation, i.e., addSubmoduleBare() is inlined to renameProjects(), which call() calls (jgit 6658f367)
+			if(targetOperation.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
+				if(commonCalls(mapping, operationBodyMapper.getContainer1()).stream().anyMatch(call1 -> excludedOperations.stream().noneMatch(operation -> operation.getAllOperationInvocations().stream().anyMatch(call -> sameCall(call1, call))))) {
+					return true;
+				}
+				//the arguments of the called operation are not a part of the inlined operation,
+				//i.e., process -> process.statefulActiveTasks of dealTasks(processesById, period, 0, statefulTasks, process -> process.statefulActiveTasks) (kafka 24ce9e6f)
+				if(callsToAddedOperations.stream().anyMatch(call -> mapping.getFragment2().getMethodInvocations().contains(call) ||
+						call.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo()))) {
+					continue;
+				}
+				Set<String> commonNames = variableNames(mapping.getFragment1());
+				commonNames.retainAll(variableNames(mapping.getFragment2()));
+				commonNames.removeAll(excludedNames);
+				if(!commonNames.isEmpty()) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	//the calls of the first fragment, for which the second fragment has a call with the same name, and the same expression or arguments
+	private static List<AbstractCall> commonCalls(AbstractCodeMapping mapping, VariableDeclarationContainer operation1) {
+		List<AbstractCall> commonCalls = new ArrayList<AbstractCall>();
+		Set<String> variables = new HashSet<String>();
+		for(LeafExpression variable : mapping.getFragment1().getVariables()) {
+			variables.add(variable.getString());
+		}
+		for(AbstractCall call1 : mapping.getFragment1().getMethodInvocations()) {
+			//a call without arguments on a type creates a default object, i.e., HashMap::new() in let mut threads = HashMap::new(); and let mut user_names = HashMap::new(); (nushell b6671f5c)
+			boolean defaultObject = call1.arguments().isEmpty() && call1.getExpression() != null && !call1.getExpression().contains("(") && !variables.contains(call1.getExpression());
+			if(!defaultObject && mapping.getFragment2().getMethodInvocations().stream().anyMatch(call2 -> sameCall(call1, call2) || calledInClassOfParameter(call1, call2, operation1))) {
+				commonCalls.add(call1);
+			}
+		}
+		return commonCalls;
+	}
+
+	private static boolean sameCall(AbstractCall call1, AbstractCall call2) {
+		return call1.getName().equals(call2.getName()) &&
+				(Objects.equals(call1.getExpression(), call2.getExpression()) || (!call1.arguments().isEmpty() && call1.arguments().equals(call2.arguments())));
+	}
+
+	//the code moved to the class of a parameter calls its methods without the parameter, i.e., graphObject.readRecord() in computeShallowSize(graphObject) -> readRecord() in readSize() (leakcanary 41c69a5d)
+	private static boolean calledInClassOfParameter(AbstractCall call1, AbstractCall call2, VariableDeclarationContainer operation1) {
+		return call1.getName().equals(call2.getName()) && call2.getExpression() == null && operation1.getParameterNameList().contains(call1.getExpression()) && call1.arguments().equals(call2.arguments());
+	}
+
+	private static Set<String> variableNames(AbstractCodeFragment fragment) {
+		Set<String> names = new HashSet<String>();
+		for(LeafExpression variable : fragment.getVariables()) {
+			names.add(memberName(variable.getString()));
+		}
+		for(VariableDeclaration declaration : fragment.getVariableDeclarations()) {
+			names.add(declaration.getVariableName());
+		}
+		return names;
+	}
+
+	private static String memberName(String variable) {
+		return variable.substring(variable.lastIndexOf(".") + 1);
+	}
+
+	private List<UMLOperation> allAddedOperations() throws RefactoringMinerTimedOutException {
+		List<UMLOperation> addedOperations = new ArrayList<UMLOperation>(getAddedAndExtractedOperationsInCommonClasses());
+		addedOperations.addAll(getAddedOperationsInMovedAndRenamedClasses());
+		addedOperations.addAll(getOperationsInAddedClasses());
+		return addedOperations;
 	}
 
 	private boolean invocationMatchesWithAddedOperation(AbstractCall removedOperationInvocation, VariableDeclarationContainer callerOperation, UMLAbstractClassDiff classDiff, List<AbstractCall> operationInvocationsInNewMethod) {
@@ -10368,6 +10527,72 @@ public class UMLModelDiff {
 
 	private record OperationPair(UMLOperation removedOperation, UMLOperation addedOperation) {}
 
+	private final Map<UMLOperation, BodyVocabulary> bodyVocabularies = new IdentityHashMap<>();
+
+	//two operations with different names and nothing in common in their bodies are related only if the references to the removed operation became references to the added one,
+	//i.e., getRetryCount() { return this.retryCount; } -> getMaxRetryCount() { return maxRetryCount; } with the calls retryPolicy.getRetryCount() -> retryPolicy.getMaxRetryCount() (hadoop 1336c362),
+	//and not compareTo(o) { return 0; } -> getDialogWidth() { return 400; } (DataCleaner d947a330), so the statements of the other pairs are not mapped
+	private void removeUnrelatedPairs(List<OperationPair> candidatePairs) {
+		List<UMLClassBaseDiff.MappingWithDifferingCalls> mappingsWithDifferingCalls = null;
+		for(Iterator<OperationPair> pairIterator = candidatePairs.iterator(); pairIterator.hasNext();) {
+			OperationPair pair = pairIterator.next();
+			if(nothingInCommon(pair)) {
+				if(mappingsWithDifferingCalls == null) {
+					mappingsWithDifferingCalls = mappingsWithDifferingCalls();
+				}
+				if(!replacedReference(pair.removedOperation(), pair.addedOperation(), mappingsWithDifferingCalls)) {
+					processedOperationPairs.add(Pair.of(pair.removedOperation(), pair.addedOperation()));
+					pairIterator.remove();
+				}
+			}
+		}
+	}
+
+	private boolean replacedReference(UMLOperation removedOperation, UMLOperation addedOperation, List<UMLClassBaseDiff.MappingWithDifferingCalls> mappingsWithDifferingCalls) {
+		if(removedOperation.isConstructor() && addedOperation.isConstructor()) {
+			return replacedClassReference(removedOperation.getNonQualifiedClassName(), addedOperation.getNonQualifiedClassName());
+		}
+		for(UMLClassBaseDiff.MappingWithDifferingCalls mapping : mappingsWithDifferingCalls) {
+			if(mapping.replacesCall(removedOperation, addedOperation)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private boolean nothingInCommon(OperationPair pair) {
+		UMLOperation removedOperation = pair.removedOperation();
+		UMLOperation addedOperation = pair.addedOperation();
+		return removedOperation.getBody() != null && addedOperation.getBody() != null && !removedOperation.getName().equals(addedOperation.getName()) &&
+				bodyVocabularies.computeIfAbsent(removedOperation, BodyVocabulary::new).hasNothingInCommonWith(bodyVocabularies.computeIfAbsent(addedOperation, BodyVocabulary::new));
+	}
+
+	//the constructors of a class are referenced by the creations of its objects, and by the super constructor calls of its subclasses,
+	//i.e., QWE extends JavaConcepts -> QWE extends JavaConceptsInnerClasses with the same super(x[0]) call (javaparser 2f5b010e)
+	private boolean replacedClassReference(String className1, String className2) {
+		for(List<? extends UMLClassBaseDiff> classDiffs : List.of(commonClassDiffList, classMoveDiffList, innerClassMoveDiffList, classRenameDiffList)) {
+			for(UMLClassBaseDiff classDiff : classDiffs) {
+				UMLType superclass1 = classDiff.getOriginalClass().getSuperclass();
+				UMLType superclass2 = classDiff.getNextClass().getSuperclass();
+				if(superclass1 != null && superclass2 != null && superclass1.getClassType().equals(className1) && superclass2.getClassType().equals(className2)) {
+					return true;
+				}
+				for(UMLOperationBodyMapper mapper : classDiff.getOperationBodyMapperList()) {
+					for(AbstractCodeMapping mapping : mapper.getMappings()) {
+						if(!mapping.isExact() && createsObject(mapping.getFragment1(), className1) && createsObject(mapping.getFragment2(), className2)) {
+							return true;
+						}
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean createsObject(AbstractCodeFragment fragment, String className) {
+		return fragment.getCreations().stream().anyMatch(creation -> creation instanceof ObjectCreation objectCreation && objectCreation.getType().getClassType().equals(className));
+	}
+
 	private record MoveCandidateMapper(UMLOperationBodyMapper mapper, List<Runnable> anonymousClassChanges) {}
 
 	private static final int MOVE_CANDIDATE_THREADS = Runtime.getRuntime().availableProcessors();
@@ -10424,6 +10649,7 @@ public class UMLModelDiff {
 			List<OperationPair> candidatePairs,
 			TreeMap<Integer, List<UMLOperationBodyMapper>> operationBodyMapperMap)
 			throws RefactoringMinerTimedOutException {
+		removeUnrelatedPairs(candidatePairs);
 		//the mappings with differing calls do not depend on the pair of operations, so they are collected once for all the pairs of declarations without bodies,
 		//instead of checking all the mappings of the model for each pair, i.e., the many changed declarations of .d.ts files (pf2e 4a785a63)
 		List<UMLClassBaseDiff.MappingWithDifferingCalls> mappingsWithDifferingCalls = new ArrayList<>();
@@ -10516,7 +10742,8 @@ public class UMLModelDiff {
 		//a method moved keeping a name no other removed or added method has may grow in its new class, so only the statements of the removed method count,
 		//i.e., MakeLauncherScript of KinematicSubject keeping its File.Delete and StreamWriter statements in Logger, where it reads its lines from a template (janelia-unity-toolkit ba97c0be)
 		if((mappings > 0 && mappedElementsMoreThanNonMappedT1AndT2(mappings, operationBodyMapper)) || removedOperation.equalSignatureForAbstractMethods(addedOperation) ||
-				(mappings > operationBodyMapper.nonMappedElementsT1() && keepsUniqueName(removedOperation, addedOperation, removedOperations, addedOperations)) ||
+				(mappings > operationBodyMapper.nonMappedElementsT1() && keepsUniqueName(removedOperation, addedOperation, removedOperations, addedOperations) &&
+						!movedFromOperationWithTheSameName(addedOperation)) ||
 				(mappings > 0 && isPartOfMethodExtracted(removedOperation, addedOperation, addedOperations, umlClassDiff)) ||
 				(mappings > 0 && isPartOfMethodInlined(removedOperation, addedOperation, removedOperations, umlClassDiff) && removedOperation.getName().equals(addedOperation.getName()))) {
 			int exactMatches = operationBodyMapper.exactMatchesWithoutLeafExpressions();
@@ -11647,6 +11874,11 @@ public class UMLModelDiff {
 				filteredAddedOperations.add(operation);
 			}
 		}
+		return callsExtractedToCalledOperations(removedOperation, addedOperation, filteredAddedOperations, classDiff);
+	}
+
+	//most of the calls of the removed operation that are not in the added operation are in the candidate operations called from the added operation
+	private boolean callsExtractedToCalledOperations(UMLOperation removedOperation, UMLOperation addedOperation, List<UMLOperation> candidateOperations, UMLAbstractClassDiff classDiff) {
 		List<AbstractCall> removedOperationInvocations = removedOperation.getAllOperationInvocations();
 		List<AbstractCall> addedOperationInvocations = addedOperation.getAllOperationInvocations();
 		Set<AbstractCall> intersection = new LinkedHashSet<AbstractCall>(removedOperationInvocations);
@@ -11656,7 +11888,7 @@ public class UMLModelDiff {
 		Set<AbstractCall> operationInvocationsInMethodsCalledByAddedOperation = new LinkedHashSet<AbstractCall>();
 		for(AbstractCall addedOperationInvocation : addedOperationInvocations) {
 			if(!intersection.contains(addedOperationInvocation)) {
-				for(UMLOperation operation : filteredAddedOperations) {
+				for(UMLOperation operation : candidateOperations) {
 					if(!operation.equals(addedOperation) && operation.getBody() != null) {
 						if(addedOperationInvocation.matchesOperation(operation, addedOperation, classDiff, this)) {
 							//addedOperation calls another added method
@@ -11682,6 +11914,18 @@ public class UMLModelDiff {
 		int numberOfInvocationsMissingFromRemovedOperationWithoutThoseFoundInOtherAddedOperations = numberOfInvocationsMissingFromRemovedOperation - numberOfInvocationsOriginallyCalledByRemovedOperationFoundInOtherAddedOperations;
 		return numberOfInvocationsOriginallyCalledByRemovedOperationFoundInOtherAddedOperations > numberOfInvocationsMissingFromRemovedOperationWithoutThoseFoundInOtherAddedOperations ||
 				numberOfInvocationsOriginallyCalledByRemovedOperationFoundInOtherAddedOperations > removedOperationInvocationsWithIntersectionsAndGetterInvocationsSubtracted.size();
+	}
+
+	//the operation is already moved from an operation with the same name, which is no longer in the removed operations,
+	//i.e., getDataServiceForConnection() of ConnectionsManager, while TestConnectionsManager has another operation with this name (compass 00209272)
+	private boolean movedFromOperationWithTheSameName(UMLOperation addedOperation) {
+		for(Refactoring refactoring : refactorings) {
+			if(refactoring instanceof MoveOperationRefactoring move && move.getMovedOperation().equals(addedOperation) &&
+					move.getOriginalOperation().getName().equals(addedOperation.getName())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	//the removed and the added operation have the same name, which no other removed or added operation has
@@ -11891,10 +12135,14 @@ public class UMLModelDiff {
 		boolean equalReturnTypeAndTypeParameter = (addedOperation.equalReturnParameter(removedOperation) || addedOperation.equalReturnParameterWithPluralClassType(removedOperation)) &&
 						addedOperation.equalTypeParametersOfCommonParameters(removedOperation);
 		boolean allMappingsAreIdentical = mapper.allMappingsAreIdentical() && !removedOperation.isGetter() && !addedOperation.isGetter();
+		//the types of a moved method with more than one statement may change, when all its statements are mapped,
+		//i.e., getDataServiceForConnection(connectionInfoId: ConnectionInfoId): DataService -> getDataServiceForConnection(connectionId: ConnectionId) (compass 00209272)
+		boolean allStatementsAreMapped = mapper.mappingsWithoutBlocks() > 1 && mapper.nonMappedElementsT1() == 0 && mapper.nonMappedElementsT2() == 0 &&
+				addedOperation.equalTypeParametersOfCommonParameters(removedOperation);
 		if(addedOperation.getName().equals(removedOperation.getName()) &&
 				addedOperation.isAbstract() == removedOperation.isAbstract() &&
-				(equalReturnTypeAndTypeParameter || allMappingsAreIdentical)) {
-			if(addedOperation.getParameters().equals(removedOperation.getParameters()) || allMappingsAreIdentical) {
+				(equalReturnTypeAndTypeParameter || allMappingsAreIdentical || allStatementsAreMapped)) {
+			if(addedOperation.getParameters().equals(removedOperation.getParameters()) || allMappingsAreIdentical || allStatementsAreMapped) {
 				UMLClass addedClass = getAddedClass(addedOperation.getClassName());
 				UMLClass removedClass = getRemovedClass(removedOperation.getClassName());
 				if(removedClass != null && addedClass != null) {

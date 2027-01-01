@@ -443,6 +443,11 @@ public abstract class AbstractCall extends LeafExpression {
 		return false;
 	}
 
+	//i.e., Keys.this.entryIterator(), or this@Keys.entryIterator() in Kotlin
+	public boolean expressionIsEnclosingObject() {
+		return expression != null && (expression.endsWith("." + LANG.THIS) || expression.startsWith(LANG.THIS + "@"));
+	}
+
 	public boolean identicalExpression(AbstractCall call, ReplacementInfo replacementInfo, Map<String, String> parameterToArgumentMap) {
 		return identicalExpression(call) ||
 		identicalExpressionAfterTypeReplacements(call, replacementInfo, parameterToArgumentMap) ||

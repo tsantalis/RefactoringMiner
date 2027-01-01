@@ -1420,6 +1420,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public kill_jobs_and_exit(engine_state &EngineState, exit_code i32) : ! extracted from private map_eval_error_to_exit_code(engine_state &EngineState, stack &mut Stack, err ShellError) : i32 in class nu_cli.util.__module__ & moved to class nu_engine.exit.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -2274,6 +2282,22 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public merge_deletions(stack &mut Stack) extracted from internal evaluate_parsed_block(engine_state &mut EngineState, stack &mut Stack, block &Block, input PipelineData, allow_return bool) : Result<bool, ShellError> in class nu_cli.util.__module__ & moved to class nu_protocol.engine.engine_state.EngineState",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public merge_deletions(stack &mut Stack) extracted from public merge_input(input &[u8], engine_state &mut EngineState, stack &mut Stack) : Result<(), ShellError> in class nu_cli.tests.completions.support.completions_helpers.__module__ & moved to class nu_protocol.engine.engine_state.EngineState",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -5546,6 +5570,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private relative(absolute usize) : usize extracted from private finalize_site(site CompletionSite<'a>, contents &'a str, position usize, offset usize) : CompletionSite<'a> in class nu_cli.completions.completer.CompletionEngine & moved to class nu_cli.completions.completer.Buffer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -13256,6 +13288,14 @@
         "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public parse_relaxed(input &str) : Result<Self, url.ParseError> extracted from private endpoint_url(env_var &str) : Result<Option<SafeUrl>, ParseError> in class uv_auth.providers.__module__ & moved to class uv_redacted.SafeUrl",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },

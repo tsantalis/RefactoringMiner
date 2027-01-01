@@ -392,7 +392,7 @@ public class ExtractOperationDetection {
 			}
 		}
 		if(operationBodyMapper != null && operationBodyMapper.getMappings().isEmpty()) {
-			mapReturnedExpressionReplacedWithCall(operationBodyMapper, addedOperation, addedOperationInvocation);
+			mapReturnedExpressionReplacedWithCall(operationBodyMapper, mapper, addedOperation, addedOperationInvocation, null, true);
 			if(operationBodyMapper.getMappings().isEmpty()) {
 				mapRemovedCallWithinReturnedExpression(operationBodyMapper, mapper, addedOperation, addedOperationInvocation);
 			}
@@ -457,7 +457,11 @@ public class ExtractOperationDetection {
 
 	//the call replaces a part of a statement, which the added operation returns, i.e., Math.min(channel.size(), end) -> Math.min(fileSize(position), end)
 	//with return channel.size(); in fileSize(position)
-	private void mapReturnedExpressionReplacedWithCall(UMLOperationBodyMapper operationBodyMapper, UMLOperation addedOperation, AbstractCall addedOperationInvocation) {
+	//receiver is the object, on which an operation of another class is called, i.e., pair.Value.Serialise() -> pair.Value.InternalSerialise()
+	//with return Serialise(); in InternalSerialise() (VRCOSC 4eff3662), and null for an operation of the same class.
+	//sharedFields is true, if the operation is declared in the class of the caller or its superclass, and thus returns a field of the same object
+	static void mapReturnedExpressionReplacedWithCall(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper mapper, UMLOperation addedOperation, AbstractCall addedOperationInvocation, String receiver, boolean sharedFields) {
+		Constants LANG2 = mapper.LANG2;
 		AbstractExpression defaultExpression = addedOperation.getDefaultExpression();
 		List<AbstractCodeFragment> leaves2 = addedOperation.getBody() != null ? addedOperation.getLeaves() :
 			defaultExpression != null ? List.of(defaultExpression) : List.of();
@@ -470,38 +474,59 @@ public class ExtractOperationDetection {
 			}
 			String returnedExpression = returnStatement ? s.substring(LANG2.RETURN_SPACE.length(), s.length()-LANG2.STATEMENT_TERMINATION.length()) : s;
 			List<LeafExpression> expressions2 = leaf2.findExpression(returnedExpression);
-			if(!expressions2.isEmpty()) {
+			if(!expressions2.isEmpty() && (sharedFields || usesOnlyParameters(leaf2, addedOperation))) {
 				String expression = withArguments(returnedExpression, operationBodyMapper);
 				for(AbstractCodeMapping mapping : mapper.getMappings()) {
 					if(containsCall(mapping.getFragment2(), addedOperationInvocation)) {
 						List<LeafExpression> expressions1 = findExpression(mapping.getFragment1(), expression);
 						if(expressions1.size() > findExpression(mapping.getFragment2(), expression).size()) {
-							operationBodyMapper.addMapping(new LeafMapping(expressions1.get(0), expressions2.get(0), mapper.getContainer1(), addedOperation));
+							addMappingOfReturnedPart(operationBodyMapper, new LeafMapping(expressions1.get(0), expressions2.get(0), mapper.getContainer1(), addedOperation));
+							operationBodyMapper.getNonMappedLeavesT2().remove(leaf2);
 							return;
 						}
 					}
 				}
 			}
-			LeafMapping mapping = mapReturnedCallReplacedWithCall(operationBodyMapper, leaf2, addedOperation, addedOperationInvocation);
+			LeafMapping mapping = mapReturnedCallReplacedWithCall(operationBodyMapper, mapper, leaf2, addedOperation, addedOperationInvocation, receiver);
 			if(mapping != null) {
-				operationBodyMapper.addMapping(mapping);
+				addMappingOfReturnedPart(operationBodyMapper, mapping);
+				operationBodyMapper.getNonMappedLeavesT2().remove(leaf2);
 				return;
 			}
 		}
 	}
 
+	//the part is identical when it differs only by the arguments of the call, like the statements argumentized by the mapper,
+	//i.e., e.getMessage() -> ClassUtil.exceptionMessage(e) with return t.getMessage(); in exceptionMessage(t) (JacksonDatabind 103)
+	private static void addMappingOfReturnedPart(UMLOperationBodyMapper operationBodyMapper, LeafMapping mapping) {
+		operationBodyMapper.getParameterToArgumentMap2().ifPresent(map -> operationBodyMapper.getArgumentization().argumentize(mapping.getFragment2(), map));
+		operationBodyMapper.addMapping(mapping);
+	}
+
+	//a variable, which is not a parameter, is a field of the other object, and not the variable of the caller with the same name,
+	//i.e., return api; in MifosApplication.getApi() (android-client 4a66dec4)
+	private static boolean usesOnlyParameters(AbstractCodeFragment leaf, UMLOperation operation) {
+		return leaf.getVariables().stream().allMatch(variable -> operation.getParameterNameList().contains(variable.getString()));
+	}
+
 	//the call replaces a call or comprehension with other arguments or elements, which the added operation returns, i.e., this.offset = min(offset, data.length) -> this.offset = minPosLen(data, offset)
 	//with return Math.min(defaultValue, data.length); in minPosLen(data, defaultValue) (commons-io c070fefb)
-	private LeafMapping mapReturnedCallReplacedWithCall(UMLOperationBodyMapper operationBodyMapper, AbstractCodeFragment leaf2, UMLOperation addedOperation, AbstractCall addedOperationInvocation) {
+	private static LeafMapping mapReturnedCallReplacedWithCall(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper mapper, AbstractCodeFragment leaf2, UMLOperation addedOperation, AbstractCall addedOperationInvocation, String receiver) {
 		AbstractCall creation = leaf2.creationCoveringEntireFragment();
 		AbstractCall returnedCall = creation != null ? creation : leaf2.invocationCoveringEntireFragment();
 		ComprehensionExpression returnedComprehension = leaf2.comprehensionCoveringEntireFragment();
 		for(AbstractCodeMapping mapping : mapper.getMappings()) {
 			if(containsCall(mapping.getFragment2(), addedOperationInvocation)) {
 				if(returnedCall != null) {
-					String receiver = returnedCall.getExpression() != null ? withArguments(returnedCall.getExpression(), operationBodyMapper) : null;
-					List<AbstractCall> calls1 = findCalls(mapping.getFragment1(), returnedCall, receiver);
-					if(calls1.size() > findCalls(mapping.getFragment2(), returnedCall, receiver).size()) {
+					boolean calledOnReceiver = receiver != null && creation == null && returnedCall.expressionIsNullOrThis();
+					String callerReceiver = calledOnReceiver ? receiver :
+						returnedCall.getExpression() != null ? withArguments(returnedCall.getExpression(), operationBodyMapper) : null;
+					List<AbstractCall> calls1 = findCalls(mapping.getFragment1(), returnedCall, callerReceiver);
+					if(calledOnReceiver) {
+						//another overload is a different operation, i.e., propBinder.bind() -> propBinder.makePropertyValueAndBind() with return bind(makePropertyAndValue()); (hibernate-orm 8577a68e)
+						calls1.removeIf(call1 -> call1.arguments().size() != returnedCall.arguments().size());
+					}
+					if(calls1.size() > findCalls(mapping.getFragment2(), returnedCall, callerReceiver).size()) {
 						return new LeafMapping(calls1.get(0).asLeafExpression(), returnedCall.asLeafExpression(), mapper.getContainer1(), addedOperation);
 					}
 				}
@@ -536,7 +561,7 @@ public class ExtractOperationDetection {
 				}
 				for(AbstractCall returnedCall : leaf2.getMethodInvocations()) {
 					if(sameCall(removedCall, returnedCall, operationBodyMapper)) {
-						operationBodyMapper.addMapping(new LeafMapping(removedCall.asLeafExpression(), returnedCall.asLeafExpression(), mapper.getContainer1(), addedOperation));
+						addMappingOfReturnedPart(operationBodyMapper, new LeafMapping(removedCall.asLeafExpression(), returnedCall.asLeafExpression(), mapper.getContainer1(), addedOperation));
 						return;
 					}
 				}

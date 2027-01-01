@@ -2672,6 +2672,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public PRectangleFromRECT(rc RECT) : PRectangle extracted from public ScintillaWin::WndPaint() : sptr_t in class ScintillaWin & moved to class PlatWin.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },

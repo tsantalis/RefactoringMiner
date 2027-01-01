@@ -4003,6 +4003,17 @@
   "firstEndPos" : 4331,
   "secondEndPos" : 4346
 }, {
+  "firstType" : "MethodInvocation",
+  "secondType" : "MethodInvocation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "METHOD_INVOCATION_ARGUMENTS",
+  "secondParentType" : "ReturnStatement",
+  "firstPos" : 4317,
+  "secondPos" : 24268,
+  "firstEndPos" : 4331,
+  "secondEndPos" : 24282
+}, {
   "firstType" : "METHOD_INVOCATION_RECEIVER",
   "secondType" : "METHOD_INVOCATION_RECEIVER",
   "firstLabel" : "",
@@ -4013,6 +4024,17 @@
   "secondPos" : 4317,
   "firstEndPos" : 4318,
   "secondEndPos" : 4326
+}, {
+  "firstType" : "METHOD_INVOCATION_RECEIVER",
+  "secondType" : "METHOD_INVOCATION_RECEIVER",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 4317,
+  "secondPos" : 24268,
+  "firstEndPos" : 4318,
+  "secondEndPos" : 24269
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -4027,6 +4049,17 @@
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
+  "firstLabel" : "e",
+  "secondLabel" : "t",
+  "firstParentType" : "METHOD_INVOCATION_RECEIVER",
+  "secondParentType" : "METHOD_INVOCATION_RECEIVER",
+  "firstPos" : 4317,
+  "secondPos" : 24268,
+  "firstEndPos" : 4318,
+  "secondEndPos" : 24269
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
   "firstLabel" : "getMessage",
   "secondLabel" : "exceptionMessage",
   "firstParentType" : "MethodInvocation",
@@ -4035,6 +4068,17 @@
   "secondPos" : 4327,
   "firstEndPos" : 4329,
   "secondEndPos" : 4343
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "getMessage",
+  "secondLabel" : "getMessage",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 4319,
+  "secondPos" : 24270,
+  "firstEndPos" : 4329,
+  "secondEndPos" : 24280
 }, {
   "firstType" : "ReturnStatement",
   "secondType" : "ReturnStatement",
@@ -4135,6 +4179,17 @@
   "firstEndPos" : 4434,
   "secondEndPos" : 4464
 }, {
+  "firstType" : "MethodInvocation",
+  "secondType" : "MethodInvocation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "METHOD_INVOCATION_ARGUMENTS",
+  "secondParentType" : "ReturnStatement",
+  "firstPos" : 4420,
+  "secondPos" : 24268,
+  "firstEndPos" : 4434,
+  "secondEndPos" : 24282
+}, {
   "firstType" : "METHOD_INVOCATION_RECEIVER",
   "secondType" : "METHOD_INVOCATION_RECEIVER",
   "firstLabel" : "",
@@ -4145,6 +4200,17 @@
   "secondPos" : 4435,
   "firstEndPos" : 4421,
   "secondEndPos" : 4444
+}, {
+  "firstType" : "METHOD_INVOCATION_RECEIVER",
+  "secondType" : "METHOD_INVOCATION_RECEIVER",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 4420,
+  "secondPos" : 24268,
+  "firstEndPos" : 4421,
+  "secondEndPos" : 24269
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -4159,6 +4225,17 @@
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
+  "firstLabel" : "e",
+  "secondLabel" : "t",
+  "firstParentType" : "METHOD_INVOCATION_RECEIVER",
+  "secondParentType" : "METHOD_INVOCATION_RECEIVER",
+  "firstPos" : 4420,
+  "secondPos" : 24268,
+  "firstEndPos" : 4421,
+  "secondEndPos" : 24269
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
   "firstLabel" : "getMessage",
   "secondLabel" : "exceptionMessage",
   "firstParentType" : "MethodInvocation",
@@ -4167,6 +4244,17 @@
   "secondPos" : 4445,
   "firstEndPos" : 4432,
   "secondEndPos" : 4461
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "getMessage",
+  "secondLabel" : "getMessage",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 4422,
+  "secondPos" : 24270,
+  "firstEndPos" : 4432,
+  "secondEndPos" : 24280
 }, {
   "firstType" : "LineComment",
   "secondType" : "LineComment",

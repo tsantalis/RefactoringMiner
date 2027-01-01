@@ -9018,6 +9018,10 @@ public class UMLModelDiff {
 								UMLOperationBodyMapper operationBodyMapper = createMapperForExtractAndMove(addedOperation,
 										mapper, className, addedOperationInvocation, Optional.empty(), addedOperations, false);
 								if(operationBodyMapper.getMappings().isEmpty()) {
+									ExtractOperationDetection.mapReturnedExpressionReplacedWithCall(operationBodyMapper, mapper, addedOperation, addedOperationInvocation,
+											addedOperationInvocation.getExpression(), addedOperationInvocation.expressionIsNullOrThis() && isSubclassOf(className, addedOperation.getClassName()));
+								}
+								if(operationBodyMapper.getMappings().isEmpty()) {
 									ExtractOperationDetection.mapRemovedCallWithinReturnedExpression(operationBodyMapper, mapper, addedOperation, addedOperationInvocation);
 								}
 								if(delegateCall == null && operationBodyMapper.getMappings().isEmpty() && operationBodyMapper.getChildMappers().isEmpty() && refactorings.size() == refactoringsBefore) {
@@ -9192,6 +9196,32 @@ public class UMLModelDiff {
 		return false;
 	}
 
+	//the object, on which the added operation is called, was an object of its class before, as the original code called on it an operation declared in this class,
+	//i.e., pair.Value.IsDefault() -> pair.Value.InternalIsDefault() with return IsDefault(); in InternalIsDefault() of ModuleSetting, which is not imported, because
+	//the type of pair is not written (VRCOSC 4eff3662)
+	private boolean callsMovedToObjectOfTargetClass(UMLOperationBodyMapper operationBodyMapper, UMLOperation addedOperation) {
+		AbstractCall addedOperationInvocation = operationBodyMapper.getOperationInvocation();
+		UMLAbstractClass targetClass = findClassInParentModel(addedOperation.getClassName());
+		if(targetClass == null || addedOperationInvocation == null || addedOperationInvocation.expressionIsNullOrThis() || addedOperationInvocation.expressionIsEnclosingObject()) {
+			return false;
+		}
+		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+			for(AbstractCall call1 : callsWithin(mapping.getFragment1(), operationBodyMapper.getContainer1())) {
+				if(addedOperationInvocation.getExpression().equals(call1.getExpression()) &&
+						callsWithin(mapping.getFragment2(), addedOperation).stream().anyMatch(call2 -> call2.expressionIsNullOrThis() && call2.identicalName(call1)) &&
+						targetClass.getOperations().stream().anyMatch(operation -> operation.getName().equals(call1.getName()) && operation.getParameterNameList().size() == call1.arguments().size())) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	//the mapped fragment may be only a part of a statement, which does not hold its calls
+	private static List<AbstractCall> callsWithin(AbstractCodeFragment fragment, VariableDeclarationContainer container) {
+		return container.getAllOperationInvocations().stream().filter(call -> fragment.getLocationInfo().subsumes(call.getLocationInfo())).toList();
+	}
+
 	private void createExtractAndMoveMethodRefactoringBasedOnClassName(UMLOperation addedOperation,
 			UMLOperationBodyMapper mapper, String className, List<AbstractCall> addedOperationInvocations,
 			UMLOperationBodyMapper operationBodyMapper, boolean nested) throws RefactoringMinerTimedOutException {
@@ -9215,7 +9245,8 @@ public class UMLModelDiff {
 		}
 		else if(sourceClassImportsTargetClass(className, addedOperation.getClassName()) ||
 				sourceClassImportsSuperclassOfTargetClass(className, addedOperation.getClassName()) ||
-				targetClassImportsSourceClass(className, addedOperation.getClassName())) {
+				targetClassImportsSourceClass(className, addedOperation.getClassName()) ||
+				callsMovedToObjectOfTargetClass(operationBodyMapper, addedOperation)) {
 			createExtractAndMoveMethodRefactoring(addedOperation, mapper, addedOperationInvocations, operationBodyMapper, nested);
 		}
 		else if(LANG1.equals(Constants.TYPESCRIPT) && LANG2.equals(Constants.TYPESCRIPT) && addedOperationInvocations.get(0).getExpression() != null) {

@@ -9294,6 +9294,17 @@
   "firstEndPos" : 8025,
   "secondEndPos" : 8055
 }, {
+  "firstType" : "MethodInvocation",
+  "secondType" : "MethodInvocation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ClassInstanceCreation",
+  "secondParentType" : "ReturnStatement",
+  "firstPos" : 8011,
+  "secondPos" : 24268,
+  "firstEndPos" : 8025,
+  "secondEndPos" : 24282
+}, {
   "firstType" : "METHOD_INVOCATION_RECEIVER",
   "secondType" : "METHOD_INVOCATION_RECEIVER",
   "firstLabel" : "",
@@ -9304,6 +9315,17 @@
   "secondPos" : 8026,
   "firstEndPos" : 8012,
   "secondEndPos" : 8035
+}, {
+  "firstType" : "METHOD_INVOCATION_RECEIVER",
+  "secondType" : "METHOD_INVOCATION_RECEIVER",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 8011,
+  "secondPos" : 24268,
+  "firstEndPos" : 8012,
+  "secondEndPos" : 24269
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -9318,6 +9340,17 @@
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
+  "firstLabel" : "t",
+  "secondLabel" : "t",
+  "firstParentType" : "METHOD_INVOCATION_RECEIVER",
+  "secondParentType" : "METHOD_INVOCATION_RECEIVER",
+  "firstPos" : 8011,
+  "secondPos" : 24268,
+  "firstEndPos" : 8012,
+  "secondEndPos" : 24269
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
   "firstLabel" : "getMessage",
   "secondLabel" : "exceptionMessage",
   "firstParentType" : "MethodInvocation",
@@ -9326,6 +9359,17 @@
   "secondPos" : 8036,
   "firstEndPos" : 8023,
   "secondEndPos" : 8052
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "getMessage",
+  "secondLabel" : "getMessage",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 8013,
+  "secondPos" : 24270,
+  "firstEndPos" : 8023,
+  "secondEndPos" : 24280
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",

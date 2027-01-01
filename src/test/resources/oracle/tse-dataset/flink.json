@@ -1027,6 +1027,31 @@
           "type": "EXTRACT_AND_MOVE_OPERATION",
           "description": "Extract And Move Method\tpublic isLocalRecoveryOrLocalBackupEnabled() : boolean extracted from public localStateStoreForSubtask(jobId JobID, allocationID AllocationID, jobVertexID JobVertexID, subtaskIndex int, clusterConfiguration Configuration, jobConfiguration Configuration) : TaskLocalStateStore in class org.apache.flink.runtime.state.TaskExecutorLocalStateStoresManager & moved to class org.apache.flink.runtime.state.LocalRecoveryConfig",
           "validation": false
+        },
+        {
+          "type": "EXTRACT_AND_MOVE_OPERATION",
+          "description": "Extract And Move Method\tpublic backupAndRecoveryEnabled(directoryProvider LocalSnapshotDirectoryProvider) : LocalRecoveryConfig extracted from package testForwardingSubtaskLocalStateBaseDirFromLocalStateStore(tmpFolder Path) : void in class org.apache.flink.runtime.state.TaskStateManagerImplTest & moved to class org.apache.flink.runtime.state.LocalRecoveryConfig",
+          "validation": true
+        },
+        {
+          "type": "EXTRACT_AND_MOVE_OPERATION",
+          "description": "Extract And Move Method\tpublic backupAndRecoveryEnabled(directoryProvider LocalSnapshotDirectoryProvider) : LocalRecoveryConfig extracted from private createChangelogTaskLocalStateStore(allocationBaseDirs File[], jobID JobID, allocationID AllocationID, jobVertexID JobVertexID, subtaskIdx int) : ChangelogTaskLocalStateStore in class org.apache.flink.runtime.state.ChangelogTaskLocalStateStoreTest & moved to class org.apache.flink.runtime.state.LocalRecoveryConfig",
+          "validation": true
+        },
+        {
+          "type": "EXTRACT_AND_MOVE_OPERATION",
+          "description": "Extract And Move Method\tpublic backupAndRecoveryEnabled(directoryProvider LocalSnapshotDirectoryProvider) : LocalRecoveryConfig extracted from private createTaskLocalStateStoreImpl(allocationBaseDirs File[], jobID JobID, allocationID AllocationID, jobVertexID JobVertexID, subtaskIdx int) : TaskLocalStateStoreImpl in class org.apache.flink.runtime.state.TaskLocalStateStoreImplTest & moved to class org.apache.flink.runtime.state.LocalRecoveryConfig",
+          "validation": true
+        },
+        {
+          "type": "EXTRACT_AND_MOVE_OPERATION",
+          "description": "Extract And Move Method\tpublic backupAndRecoveryEnabled(directoryProvider LocalSnapshotDirectoryProvider) : LocalRecoveryConfig extracted from public StreamTaskTestHarness(taskFactory FunctionWithException<Environment,? extends StreamTask<OUT,?>,Exception>, outputType TypeInformation<OUT>, localRootDir File) in class org.apache.flink.streaming.runtime.tasks.StreamTaskTestHarness & moved to class org.apache.flink.runtime.state.LocalRecoveryConfig",
+          "validation": true
+        },
+        {
+          "type": "EXTRACT_AND_MOVE_OPERATION",
+          "description": "Extract And Move Method\tpublic backupAndRecoveryEnabled(directoryProvider LocalSnapshotDirectoryProvider) : LocalRecoveryConfig extracted from public testReportingFromTaskStateManagerToResponderAndTaskLocalStateStore() : void in class org.apache.flink.streaming.runtime.tasks.LocalStateForwardingTest & moved to class org.apache.flink.runtime.state.LocalRecoveryConfig",
+          "validation": true
         }
       ]
     },

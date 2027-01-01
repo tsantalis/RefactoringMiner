@@ -243,6 +243,86 @@ public class TestExtractMethodFromPartOfStatement {
 			}
 			""";
 
+	//the added method of another class returns a call on its object, which was made by the caller before, and the type of the object is not written (VRCOSC 4eff3662)
+	@Test
+	public void testCallOnObjectMovedToItsClass() {
+		assertExtracted("Setting.cs", CALL_ON_OBJECT.formatted("pair.Value.Serialise()", ""),
+				CALL_ON_OBJECT.formatted("pair.Value.InternalSerialise()", "internal object InternalSerialise() => Serialise();"), "InternalSerialise");
+	}
+
+	//the added method calls another overload, and not the operation called by the caller before (hibernate-orm 8577a68e)
+	@Test
+	public void testCallOfAnotherOverloadOnObject() {
+		assertNothingExtracted("Setting.cs", CALL_ON_OBJECT.formatted("pair.Value.Serialise()", ""),
+				CALL_ON_OBJECT.formatted("pair.Value.InternalSerialise()", "internal object InternalSerialise() => Serialise(CreateOptions());"));
+	}
+
+	//the variable of the caller has the same name as the returned field of the other object (android-client 4a66dec4)
+	@Test
+	public void testVariableWithNameOfReturnedField() {
+		assertNothingExtracted("Client.java", RETURNED_FIELD.formatted("api", ""),
+				RETURNED_FIELD.formatted("application.getApi()", "Api getApi() { return api; }"));
+	}
+
+	//the returned part differs from the code of the caller only by the argument of the call, and the added method has one more statement (JacksonDatabind 103)
+	@Test
+	public void testPartWithArgumentInPlaceOfParameter() {
+		assertExtracted("Deserializer.java", EXCEPTION_MESSAGE.formatted("e.getMessage()", ""),
+				EXCEPTION_MESSAGE.formatted("ClassUtil.exceptionMessage(e)", """
+						static String exceptionMessage(Throwable t) {
+							if (t instanceof ProcessingException) {
+								return ((ProcessingException) t).getOriginalMessage();
+							}
+							return t.getMessage();
+						}
+						"""), "exceptionMessage");
+	}
+
+	private static final String CALL_ON_OBJECT = """
+			namespace App.Modules {
+				public class SerialisableModule {
+					public SerialisableModule(Module module) {
+						module.Settings.ForEach(pair => Settings.Add(pair.Key, %s));
+					}
+				}
+			}
+			namespace App.Settings {
+				public class ModuleSetting {
+					protected object Serialise() { return raw; }
+					%s
+				}
+			}
+			""";
+
+	private static final String RETURNED_FIELD = """
+			class Client {
+				void load(Application application, Api api, int id) {
+					show(%s.fetch(id));
+				}
+			}
+			class Application {
+				private Api api;
+				%s
+			}
+			""";
+
+	private static final String EXCEPTION_MESSAGE = """
+			import util.ClassUtil;
+
+			class Deserializer {
+				Object createAndCache(Context context, Type type) {
+					try {
+						return create(context, type);
+					} catch (IllegalArgumentException e) {
+						throw MappingException.from(context, %s, e);
+					}
+				}
+			}
+			class ClassUtil {
+				%s
+			}
+			""";
+
 	private static final String LAMBDA_IN_CONDITION = """
 			class Table {
 				List<Column> generate(List<Entry> entries) {

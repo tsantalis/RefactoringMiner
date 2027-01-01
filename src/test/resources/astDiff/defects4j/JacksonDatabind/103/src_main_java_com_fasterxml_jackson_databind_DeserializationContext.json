@@ -22549,6 +22549,17 @@
   "firstEndPos" : 23844,
   "secondEndPos" : 23859
 }, {
+  "firstType" : "MethodInvocation",
+  "secondType" : "MethodInvocation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "METHOD_INVOCATION_ARGUMENTS",
+  "secondParentType" : "ReturnStatement",
+  "firstPos" : 23830,
+  "secondPos" : 24268,
+  "firstEndPos" : 23844,
+  "secondEndPos" : 24282
+}, {
   "firstType" : "METHOD_INVOCATION_RECEIVER",
   "secondType" : "METHOD_INVOCATION_RECEIVER",
   "firstLabel" : "",
@@ -22559,6 +22570,17 @@
   "secondPos" : 23830,
   "firstEndPos" : 23831,
   "secondEndPos" : 23839
+}, {
+  "firstType" : "METHOD_INVOCATION_RECEIVER",
+  "secondType" : "METHOD_INVOCATION_RECEIVER",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 23830,
+  "secondPos" : 24268,
+  "firstEndPos" : 23831,
+  "secondEndPos" : 24269
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -22573,6 +22595,17 @@
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
+  "firstLabel" : "e",
+  "secondLabel" : "t",
+  "firstParentType" : "METHOD_INVOCATION_RECEIVER",
+  "secondParentType" : "METHOD_INVOCATION_RECEIVER",
+  "firstPos" : 23830,
+  "secondPos" : 24268,
+  "firstEndPos" : 23831,
+  "secondEndPos" : 24269
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
   "firstLabel" : "getMessage",
   "secondLabel" : "exceptionMessage",
   "firstParentType" : "MethodInvocation",
@@ -22581,6 +22614,17 @@
   "secondPos" : 23840,
   "firstEndPos" : 23842,
   "secondEndPos" : 23856
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "getMessage",
+  "secondLabel" : "getMessage",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 23832,
+  "secondPos" : 24270,
+  "firstEndPos" : 23842,
+  "secondEndPos" : 24280
 }, {
   "firstType" : "MethodDeclaration",
   "secondType" : "MethodDeclaration",
@@ -61912,11 +61956,33 @@
   "firstLabel" : "",
   "secondLabel" : "",
   "firstParentType" : "Assignment",
+  "secondParentType" : "ReturnStatement",
+  "firstPos" : 62802,
+  "secondPos" : 24268,
+  "firstEndPos" : 62820,
+  "secondEndPos" : 24282
+}, {
+  "firstType" : "MethodInvocation",
+  "secondType" : "MethodInvocation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Assignment",
   "secondParentType" : "Assignment",
   "firstPos" : 62802,
   "secondPos" : 62817,
   "firstEndPos" : 62820,
   "secondEndPos" : 62850
+}, {
+  "firstType" : "METHOD_INVOCATION_RECEIVER",
+  "secondType" : "METHOD_INVOCATION_RECEIVER",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 62802,
+  "secondPos" : 24268,
+  "firstEndPos" : 62807,
+  "secondEndPos" : 24269
 }, {
   "firstType" : "METHOD_INVOCATION_RECEIVER",
   "secondType" : "METHOD_INVOCATION_RECEIVER",
@@ -61932,6 +61998,17 @@
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
   "firstLabel" : "cause",
+  "secondLabel" : "t",
+  "firstParentType" : "METHOD_INVOCATION_RECEIVER",
+  "secondParentType" : "METHOD_INVOCATION_RECEIVER",
+  "firstPos" : 62802,
+  "secondPos" : 24268,
+  "firstEndPos" : 62807,
+  "secondEndPos" : 24269
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "cause",
   "secondLabel" : "cause",
   "firstParentType" : "METHOD_INVOCATION_RECEIVER",
   "secondParentType" : "METHOD_INVOCATION_ARGUMENTS",
@@ -61939,6 +62016,17 @@
   "secondPos" : 62844,
   "firstEndPos" : 62807,
   "secondEndPos" : 62849
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "getMessage",
+  "secondLabel" : "getMessage",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 62808,
+  "secondPos" : 24270,
+  "firstEndPos" : 62818,
+  "secondEndPos" : 24280
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",

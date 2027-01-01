@@ -142,7 +142,7 @@ Steps:
   - Left out: an expression without `;` at the end of a block (`// self.close()`) is not a statement in the model, so it is not paired with its comment; a statement commented out over more than one `//` line is not found, as in the other languages.
 - [x] 6. Macros in the model, and `#[cfg]` variants (§8).
 - [x] 7. Dataset + `TestRustDatasetRefactorings` + `RustDiffTest` (§9). Done 2026-12-29.
-  - Dataset: the 114 Rust commits of the sem-jiff dataset, labelled for all refactoring types ([accuracy.md](accuracy.md#rust-benchmark)): 1,400 TP, 80 FP, 37 FN, precision 0.946. The missed refactorings other than extracted and inlined methods were not searched for.
+  - Dataset: the 114 Rust commits of the sem-jiff dataset, labelled for all refactoring types ([accuracy.md](accuracy.md#rust-benchmark)): 1,405 TP, 80 FP, 37 FN, precision 0.946. The missed refactorings other than extracted and inlined methods were not searched for.
   - `RustDiffTest`: 9 commits. The last two are tokio [5946c3f0](https://github.com/tokio-rs/tokio/commit/5946c3f03bb8552192c964884a66f85034c0e0f0) and [2598543b](https://github.com/tokio-rs/tokio/commit/2598543b8a68ecf687be896406f5fb506923de96), with `impl` blocks whose functions moved to another type.
 
 ## TL;DR

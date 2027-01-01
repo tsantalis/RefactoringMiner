@@ -30,28 +30,28 @@
     "time": "11/25/16 07:19 AM",
     "refactorings": [{
         "type": "Extract Method",
-        "description": "Extract Method public createNewLegendAndAttach(chartInstance, legendOpts) extracted from public beforeInit(chartInstance) in class core.legend",
+        "description": "Extract Method private createNewLegendAndAttach(chartInstance, legendOpts) extracted from public beforeInit(chartInstance) in class core.legend",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public createNewTitleBlockAndAttach(chartInstance, titleOpts) extracted from public beforeInit(chartInstance) in class core.title",
+        "description": "Extract Method private createNewTitleBlockAndAttach(chartInstance, titleOpts) extracted from public beforeInit(chartInstance) in class core.title",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Variable",
-        "description": "Extract Variable legend : Inferred in method public createNewLegendAndAttach(chartInstance, legendOpts) from class core.legend",
+        "description": "Extract Variable legend : Inferred in method private createNewLegendAndAttach(chartInstance, legendOpts) from class core.legend",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Variable",
-        "description": "Extract Variable title : Inferred in method public createNewTitleBlockAndAttach(chartInstance, titleOpts) from class core.title",
+        "description": "Extract Variable title : Inferred in method private createNewTitleBlockAndAttach(chartInstance, titleOpts) from class core.title",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -116,21 +116,21 @@
         "validators": "Nikos"
     }, {
         "type": "Move And Rename Method",
-        "description": "Move And Rename Method public helpers.removeResizeListener(node) from class core.helpers to public removeResizeListener(node) from class platform.dom",
+        "description": "Move And Rename Method public helpers.removeResizeListener(node) from class core.helpers to private removeResizeListener(node) from class platform.dom",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Move Method",
-        "description": "Move Method public createEvent(e, chart) from class platform.dom to public createEvent(type, chart, x, y, native) from class platform.dom",
+        "description": "Move Method public createEvent(e, chart) from class platform.dom to private createEvent(type, chart, x, y, native) from class platform.dom",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Move Code",
-        "description": "Move Code from public createEvent(e, chart) to public fromNativeEvent(event, chart) in class platform.dom",
+        "description": "Move Code from public createEvent(e, chart) to private fromNativeEvent(event, chart) in class platform.dom",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -144,7 +144,7 @@
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable iframe : Inferred to resizer : Inferred in method public removeResizeListener(node) from class platform.dom",
+        "description": "Rename Variable iframe : Inferred to resizer : Inferred in method private removeResizeListener(node) from class platform.dom",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -172,21 +172,21 @@
         "validators": null
     }, {
         "type": "Move And Rename Method",
-        "description": "Move And Rename Method public helpers.addResizeListener(node, callback) from class core.helpers to public addResizeListener(node, listener, chart) from class platform.dom",
+        "description": "Move And Rename Method public helpers.addResizeListener(node, callback) from class core.helpers to private addResizeListener(node, listener, chart) from class platform.dom",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter chart : Inferred in method public addResizeListener(node, listener, chart) from class platform.dom",
+        "description": "Add Parameter chart : Inferred in method private addResizeListener(node, listener, chart) from class platform.dom",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter listener : Inferred in method public addResizeListener(node, listener, chart) from class platform.dom",
+        "description": "Add Parameter listener : Inferred in method private addResizeListener(node, listener, chart) from class platform.dom",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -198,6 +198,27 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private addResizeListener(node, listener, chart) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private removeResizeListener(node) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private createEvent(type, chart, x, y, native) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -292,28 +313,28 @@
     "time": "5/26/17 08:13 AM",
     "refactorings": [{
         "type": "Move Method",
-        "description": "Move Method public parseTime(axis, label) from class scale.time to public parseTime(axis, label) from class helpers.time",
+        "description": "Move Method private parseTime(axis, label) from class scale.time to public parseTime(axis, label) from class helpers.time",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Move Method",
-        "description": "Move Method public determineUnit(minUnit, min, max, maxTicks) from class scale.time to public determineUnit(minUnit, min, max, maxTicks) from class helpers.time",
+        "description": "Move Method private determineUnit(minUnit, min, max, maxTicks) from class scale.time to public determineUnit(minUnit, min, max, maxTicks) from class helpers.time",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Move Method",
-        "description": "Move Method public determineStepSize(min, max, unit, maxTicks) from class scale.time to public determineStepSize(min, max, unit, maxTicks) from class helpers.time",
+        "description": "Move Method private determineStepSize(min, max, unit, maxTicks) from class scale.time to public determineStepSize(min, max, unit, maxTicks) from class helpers.time",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Move And Rename Method",
-        "description": "Move And Rename Method public generateTicks(options, dataRange, niceRange) from class scale.time to public generateTicksNiceRange(options, dataRange, niceRange) from class helpers.time",
+        "description": "Move And Rename Method private generateTicks(options, dataRange, niceRange) from class scale.time to private generateTicksNiceRange(options, dataRange, niceRange) from class helpers.time",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -325,6 +346,27 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier private to public in method public parseTime(axis, label) from class helpers.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier private to public in method public determineUnit(minUnit, min, max, maxTicks) from class helpers.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier private to public in method public determineStepSize(min, max, unit, maxTicks) from class helpers.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -336,7 +378,7 @@
     "time": "10/3/16 04:05 PM",
     "refactorings": [{
         "type": "Rename Method",
-        "description": "Rename Method public inLabelRange(mouseX) renamed to public xRange(mouseX) in class element.point",
+        "description": "Rename Method public inLabelRange(mouseX) renamed to private xRange(mouseX) in class element.point",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -357,11 +399,18 @@
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public getBarBounds(bar) extracted from public inRange(mouseX, mouseY) in class element.rectangle",
+        "description": "Extract Method private getBarBounds(bar) extracted from public inRange(mouseX, mouseY) in class element.rectangle",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private xRange(mouseX) from class element.point",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -454,14 +503,14 @@
         "validators": null
     }, {
         "type": "Move Method",
-        "description": "Move Method public parseTime(label) from class scale.time to public parseTime(axis, label) from class scale.time",
+        "description": "Move Method public parseTime(label) from class scale.time to private parseTime(axis, label) from class scale.time",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter axis : Inferred in method public parseTime(axis, label) from class scale.time",
+        "description": "Add Parameter axis : Inferred in method private parseTime(axis, label) from class scale.time",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -475,14 +524,14 @@
         "validators": null
     }, {
         "type": "Extract Variable",
-        "description": "Extract Variable timeOpts : Inferred in method public parseTime(axis, label) from class scale.time",
+        "description": "Extract Variable timeOpts : Inferred in method private parseTime(axis, label) from class scale.time",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Variable",
-        "description": "Extract Variable format : Inferred in method public parseTime(axis, label) from class scale.time",
+        "description": "Extract Variable format : Inferred in method private parseTime(axis, label) from class scale.time",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -524,11 +573,18 @@
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public determineStepSize(min, max, unit, maxTicks) extracted from public buildTicks() in class scale.time",
+        "description": "Extract Method private determineStepSize(min, max, unit, maxTicks) extracted from public buildTicks() in class scale.time",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private parseTime(axis, label) from class scale.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -1126,14 +1182,14 @@
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable getValueOrDefault : Inferred to valueOrDefault : Inferred in method public drawPointLabels(scale) from class scale.radialLinear",
+        "description": "Rename Variable getValueOrDefault : Inferred to valueOrDefault : Inferred in method private drawPointLabels(scale) from class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable getValueOrDefault : Inferred to valueOrDefault : Inferred in method public getBaseModel(tooltipOpts) from class core.tooltip",
+        "description": "Rename Variable getValueOrDefault : Inferred to valueOrDefault : Inferred in method private getBaseModel(tooltipOpts) from class core.tooltip",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1196,7 +1252,7 @@
         "validators": "Nikos"
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable getValueOrDefault : Inferred to valueOrDefault : Inferred in method public parseFontOptions(options) from class core.scale",
+        "description": "Rename Variable getValueOrDefault : Inferred to valueOrDefault : Inferred in method private parseFontOptions(options) from class core.scale",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1226,63 +1282,63 @@
     "time": "10/8/16 07:28 AM",
     "refactorings": [{
         "type": "Extract Method",
-        "description": "Extract Method public mergeOpacity(colorString, opacity) extracted from public drawBody(pt, vm, ctx, opacity) in class core.tooltip",
+        "description": "Extract Method private mergeOpacity(colorString, opacity) extracted from public drawBody(pt, vm, ctx, opacity) in class core.tooltip",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable bodyFontColor : Inferred to color : Inferred in method public mergeOpacity(colorString, opacity) from class core.tooltip",
+        "description": "Rename Variable bodyFontColor : Inferred to color : Inferred in method private mergeOpacity(colorString, opacity) from class core.tooltip",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public mergeOpacity(colorString, opacity) extracted from public drawBackground(pt, vm, ctx, tooltipSize, opacity) in class core.tooltip",
+        "description": "Extract Method private mergeOpacity(colorString, opacity) extracted from public drawBackground(pt, vm, ctx, tooltipSize, opacity) in class core.tooltip",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public mergeOpacity(colorString, opacity) extracted from public drawCaret(tooltipPoint, size, opacity) in class core.tooltip",
+        "description": "Extract Method private mergeOpacity(colorString, opacity) extracted from public drawCaret(tooltipPoint, size, opacity) in class core.tooltip",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public mergeOpacity(colorString, opacity) extracted from public drawFooter(pt, vm, ctx, opacity) in class core.tooltip",
+        "description": "Extract Method private mergeOpacity(colorString, opacity) extracted from public drawFooter(pt, vm, ctx, opacity) in class core.tooltip",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public mergeOpacity(colorString, opacity) extracted from public drawTitle(pt, vm, ctx, opacity) in class core.tooltip",
+        "description": "Extract Method private mergeOpacity(colorString, opacity) extracted from public drawTitle(pt, vm, ctx, opacity) in class core.tooltip",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable bgColor : Inferred to color : Inferred in method public mergeOpacity(colorString, opacity) from class core.tooltip",
+        "description": "Rename Variable bgColor : Inferred to color : Inferred in method private mergeOpacity(colorString, opacity) from class core.tooltip",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable footerFontColor : Inferred to color : Inferred in method public mergeOpacity(colorString, opacity) from class core.tooltip",
+        "description": "Rename Variable footerFontColor : Inferred to color : Inferred in method private mergeOpacity(colorString, opacity) from class core.tooltip",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable titleFontColor : Inferred to color : Inferred in method public mergeOpacity(colorString, opacity) from class core.tooltip",
+        "description": "Rename Variable titleFontColor : Inferred to color : Inferred in method private mergeOpacity(colorString, opacity) from class core.tooltip",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1377,7 +1433,7 @@
     "time": "10/15/16 05:49 PM",
     "refactorings": [{
         "type": "Add Parameter",
-        "description": "Add Parameter distanceMetric : Inferred in method public getNearestItems(chart, position, intersect, distanceMetric) from class core.interaction",
+        "description": "Add Parameter distanceMetric : Inferred in method private getNearestItems(chart, position, intersect, distanceMetric) from class core.interaction",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1432,70 +1488,70 @@
     "time": "11/25/16 07:19 AM",
     "refactorings": [{
         "type": "Extract Method",
-        "description": "Extract Method public getPointLabelFontOptions(scale) extracted from public draw() in class scale.radialLinear",
+        "description": "Extract Method private getPointLabelFontOptions(scale) extracted from public draw() in class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public getTextAlignForAngle(angle) extracted from public draw() in class scale.radialLinear",
+        "description": "Extract Method private getTextAlignForAngle(angle) extracted from public draw() in class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public adjustPointPositionForLabelHeight(angle, textSize, position) extracted from public draw() in class scale.radialLinear",
+        "description": "Extract Method private adjustPointPositionForLabelHeight(angle, textSize, position) extracted from public draw() in class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public drawPointLabels(scale) extracted from public draw() in class scale.radialLinear",
+        "description": "Extract Method private drawPointLabels(scale) extracted from public draw() in class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public drawRadiusLine(scale, gridLineOpts, radius, index) extracted from public draw() in class scale.radialLinear",
+        "description": "Extract Method private drawRadiusLine(scale, gridLineOpts, radius, index) extracted from public draw() in class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable pointLabels : Inferred to pointLabelOptions : Inferred in method public getPointLabelFontOptions(scale) from class scale.radialLinear",
+        "description": "Rename Variable pointLabels : Inferred to pointLabelOptions : Inferred in method private getPointLabelFontOptions(scale) from class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable pointLabeFont : Inferred to font : Inferred in method public getPointLabelFontOptions(scale) from class scale.radialLinear",
+        "description": "Rename Variable pointLabeFont : Inferred to font : Inferred in method private getPointLabelFontOptions(scale) from class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable pointLabelFontSize : Inferred to fontSize : Inferred in method public getPointLabelFontOptions(scale) from class scale.radialLinear",
+        "description": "Rename Variable pointLabelFontSize : Inferred to fontSize : Inferred in method private getPointLabelFontOptions(scale) from class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable pointLabeFontStyle : Inferred to fontStyle : Inferred in method public getPointLabelFontOptions(scale) from class scale.radialLinear",
+        "description": "Rename Variable pointLabeFontStyle : Inferred to fontStyle : Inferred in method private getPointLabelFontOptions(scale) from class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable pointLabeFontFamily : Inferred to fontFamily : Inferred in method public getPointLabelFontOptions(scale) from class scale.radialLinear",
+        "description": "Rename Variable pointLabeFontFamily : Inferred to fontFamily : Inferred in method private getPointLabelFontOptions(scale) from class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1516,28 +1572,28 @@
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter scale : Inferred in method public getValueCount(scale) from class scale.radialLinear",
+        "description": "Add Parameter scale : Inferred in method private getValueCount(scale) from class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Move Method",
-        "description": "Move Method public getValueCount() from class scale.radialLinear to public getValueCount(scale) from class scale.radialLinear",
+        "description": "Move Method public getValueCount() from class scale.radialLinear to private getValueCount(scale) from class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Parameterize Variable",
-        "description": "Parameterize Variable me : Inferred to scale : Inferred in method public drawPointLabels(scale) from class scale.radialLinear",
+        "description": "Parameterize Variable me : Inferred to scale : Inferred in method private drawPointLabels(scale) from class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Parameterize Variable",
-        "description": "Parameterize Variable yCenterOffset : Inferred to radius : Inferred in method public drawRadiusLine(scale, gridLineOpts, radius, index) from class scale.radialLinear",
+        "description": "Parameterize Variable yCenterOffset : Inferred to radius : Inferred in method private drawRadiusLine(scale, gridLineOpts, radius, index) from class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1551,14 +1607,14 @@
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public getPointLabelFontOptions(scale) extracted from public fit() in class scale.radialLinear",
+        "description": "Extract Method private getPointLabelFontOptions(scale) extracted from public fit() in class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public fitWithPointLabels(scale) extracted from public fit() in class scale.radialLinear",
+        "description": "Extract Method private fitWithPointLabels(scale) extracted from public fit() in class scale.radialLinear",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1572,11 +1628,18 @@
         "validators": null
     }, {
         "type": "Extract Variable",
-        "description": "Extract Variable angleRadians : Inferred in method public fitWithPointLabels(scale) from class scale.radialLinear",
+        "description": "Extract Variable angleRadians : Inferred in method private fitWithPointLabels(scale) from class scale.radialLinear",
         "comment": null,
         "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private getValueCount(scale) from class scale.radialLinear",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
     }],
     "refDiffExecutionTime": 0
 }, {

@@ -771,7 +771,7 @@ public class TypeScriptOperationBody extends OperationBody {
 		else if(statement instanceof Swc4jAstFnDecl functionDecl) {
 			String className = container.getClassName();
 			UMLOperation nested = TypeScriptFileProcessor.processFunctionDeclaration(sourceFolder, filePath, functionDecl, activeVariableDeclarations, fileContent, className, comments, typeDeclarations);
-			if(functionDecl.getParent() instanceof Swc4jAstExportDecl || container.getName().contains("exports")) {
+			if(functionDecl.getParent() instanceof Swc4jAstExportDecl) {
 				nested.setVisibility(Visibility.PUBLIC);
 			}
 			if(container instanceof UMLOperation) {

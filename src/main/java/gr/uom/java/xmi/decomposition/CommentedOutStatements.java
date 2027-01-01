@@ -21,6 +21,9 @@ class CommentedOutStatements {
 	//the lines of the comments existing only in the other version
 	private final List<Pair<String, UMLComment>> commentLines = new ArrayList<>();
 	private final Map<AbstractCodeFragment, Optional<UMLComment>> commentOfLeaf = new IdentityHashMap<>();
+	private final Map<AbstractCodeFragment, Optional<UMLComment>> commentWithStatement = new IdentityHashMap<>();
+	private final Map<CompositeStatementObject, Boolean> compositesWithCommentedOutLeaf = new IdentityHashMap<>();
+	private final Map<AbstractCodeFragment, String> codeWithoutWhitespace = new IdentityHashMap<>();
 
 	CommentedOutStatements(VariableDeclarationContainer container, List<UMLComment> commentsOnlyInOther) {
 		this.container = container;
@@ -50,16 +53,25 @@ class CommentedOutStatements {
 		//the comment may have the leaf with renamed variables, when it has the enclosing composite and another statement of its body,
 		//i.e., // otherRay.previewObjects = null; for otherRay.dragObjects = null; (EditorXR 32ebfdc9)
 		for(CompositeStatementObject parent = leaf.getParent(); comment.isEmpty() && parent != null && parent.getParent() != null; parent = parent.getParent()) {
-			if(parent.getLeaves().stream().anyMatch(other -> commentWith(other).isPresent())) {
+			if(hasCommentedOutLeaf(parent)) {
 				comment = commentWith(parent);
 			}
 		}
 		return comment;
 	}
 
+	private boolean hasCommentedOutLeaf(CompositeStatementObject composite) {
+		return compositesWithCommentedOutLeaf.computeIfAbsent(composite, key -> key.getLeaves().stream().anyMatch(leaf -> commentWith(leaf).isPresent()));
+	}
+
+	//each statement is searched in the comments only once
+	private Optional<UMLComment> commentWith(AbstractCodeFragment statement) {
+		return commentWithStatement.computeIfAbsent(statement, this::findCommentWith);
+	}
+
 	//a repeated statement is told apart by the statement next to it,
 	//i.e., only one var dragObject = dragObjects[i]; is followed by if (dragObject.CompareTag(k_VRPlayerTag)), as in the comment (EditorXR 32ebfdc9)
-	private Optional<UMLComment> commentWith(AbstractCodeFragment statement) {
+	private Optional<UMLComment> findCommentWith(AbstractCodeFragment statement) {
 		for(int i=0; i<commentLines.size(); i++) {
 			if(containsStatement(i, statement) && (!repeated(statement) || containsNeighbour(i, statement))) {
 				return Optional.of(commentLines.get(i).getRight());
@@ -90,7 +102,7 @@ class CommentedOutStatements {
 
 	private boolean containsStatement(int lineIndex, AbstractCodeFragment statement) {
 		String commentLine = commentLines.get(lineIndex).getLeft();
-		String code = WHITESPACE.matcher(statement.getString()).replaceAll("");
+		String code = codeWithoutWhitespace.computeIfAbsent(statement, key -> WHITESPACE.matcher(key.getString()).replaceAll(""));
 		if(statement instanceof CompositeStatementObject composite) {
 			if(composite.getExpressions().isEmpty() || !code.endsWith(")")) {
 				return false;

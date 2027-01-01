@@ -181,6 +181,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	//the statements of container1 commented out in container2, and the reverse, computed when they are first needed
 	private CommentedOutStatements commentedOutStatements1;
 	private CommentedOutStatements commentedOutStatements2;
+	private StatementCopies statementCopies1;
+	private StatementCopies statementCopies2;
 	private UMLImportListDiff importListDiff;
 	public final Constants LANG1;
 	public final Constants LANG2;
@@ -8262,44 +8264,53 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return commentedOutStatements2;
 	}
 
+	private StatementCopies getStatementCopies1() {
+		if(statementCopies1 == null) {
+			statementCopies1 = new StatementCopies(container1);
+		}
+		return statementCopies1;
+	}
+
+	private StatementCopies getStatementCopies2() {
+		if(statementCopies2 == null) {
+			statementCopies2 = new StatementCopies(container2);
+		}
+		return statementCopies2;
+	}
+
 	private boolean matchedElsewhere(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2) {
 		return commentedOut(leaf1, leaf2) || (!leaf1.getString().equals(leaf2.getString()) &&
-				(leftoverOfMatchedBlock(leaf1, leaf2, container2, this::alreadyMatched1, this::alreadyMatched2) || leftoverOfMatchedBlock(leaf2, leaf1, container1, this::alreadyMatched2, this::alreadyMatched1)));
+				(leftoverOfMatchedBlock(leaf1, leaf2, getStatementCopies1(), getStatementCopies2(), this::alreadyMatched1, this::alreadyMatched2) ||
+				leftoverOfMatchedBlock(leaf2, leaf1, getStatementCopies2(), getStatementCopies1(), this::alreadyMatched2, this::alreadyMatched1)));
 	}
 
 	//the leaf is left over from a block with matched statements, and the other leaf is in an unmatched copy of a matched block, thus it is a copy of a matched statement,
 	//i.e., start.add(Calendar.YEAR, 1); and the second while(days < 0) { ... start.add(Calendar.MONTH, 1); } (commons-lang 4f514d5e),
 	//or the leaf itself is a copy of a matched statement, and the other leaf is nested in an unmatched block, i.e., styler.ColourTo(startLine + i - 1, SCE_MAKE_DEFAULT); (notepad-plus-plus e85c3541)
-	private static boolean leftoverOfMatchedBlock(AbstractCodeFragment leaf, AbstractCodeFragment other, VariableDeclarationContainer otherContainer,
+	private static boolean leftoverOfMatchedBlock(AbstractCodeFragment leaf, AbstractCodeFragment other, StatementCopies copies, StatementCopies otherCopies,
 			Predicate<AbstractCodeFragment> alreadyMatched, Predicate<AbstractCodeFragment> alreadyMatchedOther) {
 		CompositeStatementObject parent = leaf.getParent();
 		CompositeStatementObject otherParent = other.getParent();
-		if(parent == null || otherParent == null || otherContainer.getBody() == null) {
+		if(parent == null || otherParent == null) {
 			return false;
 		}
-		List<AbstractCodeFragment> otherLeaves = otherParent.getLeaves();
+		List<AbstractCodeFragment> copiesOfLeaf = otherCopies.leavesWithText(leaf.getString());
+		List<CompositeStatementObject> copiesOfOtherParent = otherCopies.copiesOf(otherParent);
+		if(copiesOfLeaf.isEmpty() && copiesOfOtherParent.isEmpty()) {
+			return false;
+		}
+		List<AbstractCodeFragment> otherLeaves = otherCopies.leavesOf(otherParent);
 		if(otherLeaves.size() < 2 || otherLeaves.stream().anyMatch(alreadyMatchedOther)) {
 			return false;
 		}
 		CompositeStatementObject block = enclosingBlock(parent);
 		CompositeStatementObject otherBlock = enclosingBlock(otherParent);
-		if(block != null && otherBlock != null && block.getLeaves().stream().anyMatch(alreadyMatched) && otherBlock.getLeaves().stream().noneMatch(alreadyMatchedOther) &&
-				otherContainer.getBody().getCompositeStatement().getLeaves().stream().anyMatch(statement -> statement.getString().equals(leaf.getString()) && alreadyMatchedOther.test(statement))) {
+		if(block != null && otherBlock != null && copiesOfLeaf.stream().anyMatch(alreadyMatchedOther) &&
+				copies.leavesOf(block).stream().anyMatch(alreadyMatched) && otherCopies.leavesOf(otherBlock).stream().noneMatch(alreadyMatchedOther)) {
 			return true;
 		}
-		if(parent.getLeaves().stream().noneMatch(alreadyMatched)) {
-			return false;
-		}
-		List<String> text = otherLeaves.stream().map(AbstractCodeFragment::getString).toList();
-		for(CompositeStatementObject composite : otherContainer.getBody().getCompositeStatement().getInnerNodes()) {
-			if(composite != otherParent) {
-				List<AbstractCodeFragment> leaves = composite.getLeaves();
-				if(leaves.size() == text.size() && leaves.stream().allMatch(alreadyMatchedOther) && leaves.stream().map(AbstractCodeFragment::getString).toList().equals(text)) {
-					return true;
-				}
-			}
-		}
-		return false;
+		return copiesOfOtherParent.stream().anyMatch(copy -> otherCopies.leavesOf(copy).stream().allMatch(alreadyMatchedOther)) &&
+				copies.leavesOf(parent).stream().anyMatch(alreadyMatched);
 	}
 
 	private static CompositeStatementObject enclosingBlock(CompositeStatementObject composite) {

@@ -58,6 +58,6 @@ public class TestNewDatasetRefactorings {
 				.or(Refactorings.MoveAnnotation.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.feedTSERefactoringInstances(test);
-		test.assertExpectationsWithGitHubAPI(3637, 26, 48);
+		test.assertExpectationsWithGitHubAPI(3638, 26, 48);
 	}
 }

@@ -364,6 +364,195 @@ public class TestExtractMethodFromPartOfStatement {
 			}
 			""";
 
+	//the cast is extended with a mask (Avalonia c9e7d755)
+	@Test
+	public void testExtendedCast() {
+		assertExtracted("Window.cs", """
+				class Window {
+					bool Handle(IntPtr wParam, int key) {
+						if ((SysCommands)wParam == SysCommands.SC_KEYMENU && key <= 0)
+							return true;
+						return false;
+					}
+				}
+				""", """
+				class Window {
+					bool Handle(IntPtr wParam, int key) {
+						if (GetSysCommand(wParam) == SysCommands.SC_KEYMENU && key <= 0)
+							return true;
+						return false;
+					}
+					private static SysCommands GetSysCommand(IntPtr wParam) => (SysCommands)(ToInt32(wParam) & 0xfff0);
+				}
+				""", "GetSysCommand");
+	}
+
+	//the cast stays in the caller, and the length is checked in the extracted method (netty 3bacc2d5)
+	@Test
+	public void testAssignedValueWithAddedCheck() {
+		assertExtracted("Message.java", """
+				class Message {
+					short keyLength;
+					Message(ByteBuf key) {
+						keyLength = key == null ? 0 : (short) key.readableBytes();
+					}
+				}
+				""", """
+				class Message {
+					short keyLength;
+					Message(ByteBuf key) {
+						keyLength = (short) checkKeyLength(key);
+					}
+					private static int checkKeyLength(ByteBuf key) {
+						return key == null ? 0 : ObjectUtil.checkInRange(key.readableBytes(), 0, 0xFFFF, "key length");
+					}
+				}
+				""", "checkKeyLength");
+	}
+
+	//the version has one more part, and is passed with another name (efcore 53c6a1cb)
+	@Test
+	public void testExtendedInterpolatedString() {
+		assertExtracted("Connection.cs", """
+				class Connection {
+					void GetSchema(DataTable table) {
+						var serverVersion = new Version(ServerVersion);
+						var normalizedVersion = $"{serverVersion.Major:00}.{serverVersion.Minor:000}";
+						table.Rows.Add(serverVersion, normalizedVersion);
+					}
+				}
+				""", """
+				class Connection {
+					void GetSchema(DataTable table) {
+						var serverVersion = new Version(ServerVersion);
+						var normalizedVersion = GetNormalizedVersion(serverVersion);
+						table.Rows.Add(serverVersion, normalizedVersion);
+					}
+					static string GetNormalizedVersion(Version version)
+						=> $"{version.Major:00}.{version.Minor:000}.{(version.Revision < 0 ? 0 : version.Revision):0000}";
+				}
+				""", "GetNormalizedVersion");
+	}
+
+	//the field has a default value in the extracted method (jfinal 881baed8)
+	@Test
+	public void testFieldWithDefaultValue() {
+		assertExtracted("Validator.java", """
+				class Validator {
+					String datePattern;
+					void validateDate(String value) {
+						Date temp = new SimpleDateFormat(datePattern).parse(value);
+						check(temp);
+					}
+				}
+				""", """
+				class Validator {
+					String datePattern;
+					void validateDate(String value) {
+						Date temp = new SimpleDateFormat(getDatePattern()).parse(value);
+						check(temp);
+					}
+					String getDatePattern() {
+						return datePattern != null ? datePattern : DEFAULT_DATE_PATTERN;
+					}
+				}
+				""", "getDatePattern");
+	}
+
+	//the caller calls a new overload, which calls the old one (flink d6a4eb96)
+	@Test
+	public void testCallReplacedWithOverload() {
+		assertNothingExtracted("Dispatcher.java", """
+				class Dispatcher {
+					void schedule(JobID jobID) {
+						run(getExecutor(), this::check);
+					}
+					Executor getExecutor() {
+						return executor;
+					}
+				}
+				""", """
+				class Dispatcher {
+					void schedule(JobID jobID) {
+						run(getExecutor(jobID), this::check);
+					}
+					Executor getExecutor() {
+						return executor;
+					}
+					Executor getExecutor(JobID jobID) {
+						return MdcUtils.scopeToJob(jobID, getExecutor());
+					}
+				}
+				""");
+	}
+
+	//the filter is converted to a query in the new method (hibernate-search a2024e11)
+	@Test
+	public void testConvertedField() {
+		assertNothingExtracted("Aggregation.java", """
+				class Aggregation {
+					Query nestedFilter;
+					void create(Context context) {
+						provider = context.createProvider(path, nestedFilter);
+					}
+				}
+				""", """
+				class Aggregation {
+					Predicate nestedFilter;
+					void create(Context context) {
+						provider = context.createProvider(path, toNestedFilterQuery(context));
+					}
+					private Query toNestedFilterQuery(Context filterContext) {
+						return nestedFilter == null ? null : nestedFilter.toQuery(filterContext);
+					}
+				}
+				""");
+	}
+
+	//the old call is made on another object (jenkins cf080960)
+	@Test
+	public void testCallWithTheSameNameOnOtherObject() {
+		assertNothingExtracted("User.java", """
+				class User {
+					void rekey() {
+						File[] subdirectories = getRootDir().listFiles();
+						migrate(subdirectories);
+					}
+				}
+				""", """
+				class User {
+					void rekey() {
+						File[] subdirectories = getUsersDirectory().listFiles();
+						migrate(subdirectories);
+					}
+					static File getUsersDirectory() {
+						return new File(Jenkins.get().getRootDir(), "users");
+					}
+				}
+				""");
+	}
+
+	//a method reference is not the old call (cassandra 35668435)
+	@Test
+	public void testMethodReferenceWithTheNameOfTheCall() {
+		assertNothingExtracted("Resolver.java", """
+				class Resolver {
+					void get(String name, List<Function> candidates) {
+						throw new InvalidRequestException(String.format("Invalid call to function %s (known: %s)", name, toString(candidates)));
+					}
+				}
+				""", """
+				class Resolver {
+					void get(String name, List<Function> candidates) {
+						throw new InvalidRequestException(String.format("Invalid call to function %s (known: %s)", name, format(candidates)));
+					}
+					private static String format(Collection<Function> funs) {
+						return funs.stream().map(Function::toString).collect(joining(", "));
+					}
+				}
+				""");
+	}
+
 	private static void assertExtracted(String file, String before, String after, String methodName) {
 		List<String> extracted = extractedMethods(file, before, after);
 		assertEquals(1, extracted.size(), extracted.toString());

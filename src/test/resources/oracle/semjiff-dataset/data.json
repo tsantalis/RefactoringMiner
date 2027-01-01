@@ -448,6 +448,14 @@
         "validation": "TP",
         "detectionTools": "sem-jiff",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method package hashTableArray() : ValueEntry<K,V>[] extracted from public clear() : void in class com.google.common.collect.LinkedHashMultimap.ValueSet",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -1854,6 +1862,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private candidate(entry short, index int, baseIndex int) : int extracted from public encode(in ByteBuf, out ByteBuf, length int) : void in class io.netty.handler.codec.compression.Snappy",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -6762,6 +6778,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private CreateTextReader(ordinal int) : TextReader extracted from public GetChars(ordinal int, dataOffset long, buffer char[]?, bufferOffset int, length int) : long in class Microsoft.Data.Sqlite.SqliteDataRecord",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -7328,6 +7352,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private MapOrderByField(sortBy ItemSortBy) : Expression<Func<BaseItemEntity,object?>> extracted from public ApplyOrder(query IQueryable<BaseItemEntity>, filter InternalItemsQuery, context JellyfinDbContext) : IQueryable<BaseItemEntity> in class Jellyfin.Server.Implementations.Item.BaseItemRepository & moved to class Jellyfin.Server.Implementations.Item.BaseItemRepository.ApplyOrder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -7916,6 +7948,62 @@
         "description": "Move And Inline Method internal GetServerDataLoaded(item ITreeItemData<T>) : bool moved from class MudBlazor.MudTreeView to class MudBlazor.MudTreeViewItem & inlined to private GetServerDataLoaded() : bool",
         "comment": null,
         "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal IsSelected() : bool extracted from internal GetSelectedItems() : IEnumerable<MudTreeViewItem<T>> in class MudBlazor.MudTreeViewItem",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal IsSelected() : bool extracted from private GetIndeterminateIcon() : string in class MudBlazor.MudTreeViewItem",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal IsSelected() : bool extracted from private UpdateSelectionStateCoreAsync(selectedValues HashSet<T>, forceRender bool) : Task<(bool SelectedBecameTrue,bool Changed)> in class MudBlazor.MudTreeViewItem",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal IsSelected() : bool extracted from protected get_ContentClassname() : string in class MudBlazor.MudTreeViewItem",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private GetExpanded() : bool extracted from private GetIcon() : string? in class MudBlazor.MudTreeViewItem",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private GetExpanded() : bool extracted from private OnItemExpanded(expanded bool) : Task in class MudBlazor.MudTreeViewItem",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private GetExpanded() : bool extracted from private get_HasIcon() : bool in class MudBlazor.MudTreeViewItem",
+        "comment": null,
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       }
@@ -9568,6 +9656,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private crossterm_modifiers(modifiers &[KeyModifier]) : KeyModifiers extracted from private add_parsed_keybinding(keybindings &mut Keybindings, keybinding &ParsedKeybinding, config &Config) : Result<(), ShellError> in class nu_cli.reedline_config.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -10856,6 +10952,14 @@
       {
         "type": "Extract Method",
         "description": "Extract Method private has_empty_path() : bool extracted from private serialized(py Python<'_>) : &str in class pydantic_core.url.PyUrl",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private has_empty_path() : bool extracted from public Hash::hash(state &mut H) in class pydantic_core.url.PyUrl",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

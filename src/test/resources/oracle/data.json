@@ -23577,6 +23577,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method protected getDatePattern() : String extracted from protected validateDate(field String, min String, max String, errorKey String, errorMessage String) : void in class com.jfinal.validate.Validator",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
     }],
     "refDiffExecutionTime": 1822
 }, {

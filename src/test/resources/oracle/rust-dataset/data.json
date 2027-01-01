@@ -1600,6 +1600,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private crossterm_modifiers(modifiers &[KeyModifier]) : KeyModifiers extracted from private add_parsed_keybinding(keybindings &mut Keybindings, keybinding &ParsedKeybinding, config &Config) : Result<(), ShellError> in class nu_cli.reedline_config.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -10244,6 +10252,14 @@
       {
         "type": "Add Parameter",
         "description": "Add Parameter py : Python<'_> in method private __richcmp__(other &Self, op CompareOp, py Python<'_>) : PyResult<bool> from class pydantic_core.url.PyUrl",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private has_empty_path() : bool extracted from public Hash::hash(state &mut H) in class pydantic_core.url.PyUrl",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

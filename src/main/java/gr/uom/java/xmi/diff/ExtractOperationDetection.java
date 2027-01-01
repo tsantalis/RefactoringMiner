@@ -6,9 +6,11 @@ import java.util.Deque;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -16,6 +18,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.refactoringminer.api.Refactoring;
 import org.refactoringminer.api.RefactoringMinerTimedOutException;
 
+import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.InferredType;
 import gr.uom.java.xmi.ModuleContainer;
 import gr.uom.java.xmi.UMLOperation;
@@ -492,6 +495,195 @@ public class ExtractOperationDetection {
 				addMappingOfReturnedPart(operationBodyMapper, mapping);
 				operationBodyMapper.getNonMappedLeavesT2().remove(leaf2);
 				return;
+			}
+			mapping = mapExtendedExpressionReplacedWithCall(operationBodyMapper, mapper, leaf2, addedOperation, addedOperationInvocation);
+			if(mapping != null && (sharedFields || usesOnlyParameters(leaf2, addedOperation))) {
+				addMappingOfReturnedPart(operationBodyMapper, mapping);
+				operationBodyMapper.getNonMappedLeavesT2().remove(leaf2);
+				return;
+			}
+		}
+	}
+
+	//the added operation returns everything in the expression replaced with its call, and possibly more, i.e., if((SysCommands)wParam == SC_KEYMENU) -> if(GetSysCommand(wParam) == SC_KEYMENU)
+	//with (SysCommands)(ToInt32(wParam) & 0xfff0) in GetSysCommand(wParam) (Avalonia c9e7d755)
+	private static LeafMapping mapExtendedExpressionReplacedWithCall(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper mapper, AbstractCodeFragment leaf2, UMLOperation addedOperation, AbstractCall addedOperationInvocation) {
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			if(containsCall(mapping.getFragment2(), addedOperationInvocation)) {
+				AbstractCodeFragment replaced = expressionReplacedWithCall(mapping, addedOperationInvocation);
+				if(replaced != null && keepsExpression(leaf2, replaced, mapping.getFragment1(), null, addedOperationInvocation, operationBodyMapper)) {
+					return new LeafMapping(replaced, leaf2, mapper.getContainer1(), addedOperation);
+				}
+			}
+		}
+		//the statements assigning the same variable are not mapped, i.e., extrasLength = extras == null ? 0 : (byte) extras.readableBytes(); -> extrasLength = (byte) checkExtrasLength(extras); (netty 3bacc2d5)
+		for(AbstractCodeFragment caller2 : mapper.getNonMappedLeavesT2()) {
+			if(containsCall(caller2, addedOperationInvocation)) {
+				for(AbstractCodeFragment caller1 : mapper.getNonMappedLeavesT1()) {
+					AbstractCodeFragment replaced = valueAssignedToSameVariable(caller1, caller2);
+					if(replaced != null && keepsExpression(leaf2, replaced, caller1, caller2, addedOperationInvocation, operationBodyMapper)) {
+						return new LeafMapping(replaced, leaf2, mapper.getContainer1(), addedOperation);
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	//the expression of the first statement at the position of the call in the second statement
+	private static AbstractCodeFragment expressionReplacedWithCall(AbstractCodeMapping mapping, AbstractCall call) {
+		for(Replacement replacement : mapping.getReplacements()) {
+			if(replacement.getAfter().equals(call.actualString())) {
+				List<LeafExpression> expressions = findExpression(mapping.getFragment1(), replacement.getBefore());
+				if(!expressions.isEmpty()) {
+					return expressions.get(0);
+				}
+			}
+		}
+		List<? extends AbstractCodeFragment> fragments1 = ownFragments(mapping.getFragment1());
+		List<? extends AbstractCodeFragment> fragments2 = ownFragments(mapping.getFragment2());
+		if(fragments1.size() == fragments2.size()) {
+			for(int i=0; i<fragments1.size(); i++) {
+				String s1 = fragments1.get(i).getString();
+				String s2 = fragments2.get(i).getString();
+				int start = s2.indexOf(call.actualString());
+				if(start != -1) {
+					String suffix = s2.substring(start + call.actualString().length());
+					if(s1.length() > start + suffix.length() && s1.startsWith(s2.substring(0, start)) && s1.endsWith(suffix)) {
+						String expression = s1.substring(start, s1.length() - suffix.length());
+						List<LeafExpression> expressions = fragments1.get(i).findExpression(expression);
+						return !expressions.isEmpty() ? expressions.get(0) : expression.equals(s1) ? fragments1.get(i) : null;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	private static AbstractCodeFragment valueAssignedToSameVariable(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2) {
+		if(leaf1.getVariableDeclarations().size() == 1 && leaf2.getVariableDeclarations().size() == 1) {
+			return leaf1.getVariableDeclarations().get(0).getVariableName().equals(leaf2.getVariableDeclarations().get(0).getVariableName()) ?
+					leaf1.getVariableDeclarations().get(0).getInitializer() : null;
+		}
+		for(LeafExpression assignment1 : leaf1.getAssignments()) {
+			for(LeafExpression assignment2 : leaf2.getAssignments()) {
+				int index1 = assignment1.getString().indexOf(leaf1.getLANG().ASSIGNMENT);
+				int index2 = assignment2.getString().indexOf(leaf2.getLANG().ASSIGNMENT);
+				if(index1 != -1 && index1 == index2 && assignment1.getString().substring(0, index1).equals(assignment2.getString().substring(0, index2))) {
+					List<LeafExpression> values = leaf1.findExpression(assignment1.getString().substring(index1 + leaf1.getLANG().ASSIGNMENT.length()));
+					return values.isEmpty() ? null : values.get(0);
+				}
+			}
+		}
+		return null;
+	}
+
+	//every name, call, type and literal of the expression is in the returned expression, or it is an argument of the call, or it is still in the calling statement, if that is given.
+	//An expression passed as an argument is not extracted, i.e., print(a.b()) -> print(format(a.b())),
+	//and a call, which the added operation makes too, does not call the added operation, i.e., baseGraph.getNodes() with return baseGraph.getNodes(); in getNodes() (graphhopper 7f80425b)
+	private static boolean keepsExpression(AbstractCodeFragment returned, AbstractCodeFragment expression, AbstractCodeFragment statement1, AbstractCodeFragment statement2, AbstractCall call, UMLOperationBodyMapper operationBodyMapper) {
+		for(String argument : call.arguments()) {
+			if(argument.contains(expression.getString())) {
+				return false;
+			}
+		}
+		for(AbstractCall returnedCall : returned.getMethodInvocations()) {
+			if(returnedCall.actualString().equals(call.actualString())) {
+				return false;
+			}
+			//a call on the replaced variable computes another value, i.e., nestedFilter -> toNestedFilterQuery(context) with return nestedFilter.toQuery(context); (hibernate-search a2024e11)
+			if(expression.getString().equals(returnedCall.getExpression())) {
+				return false;
+			}
+		}
+		Set<String> returnedParts = names(returned, returned.getLocationInfo(), true);
+		Map<String, String> parameterToArgumentMap = operationBodyMapper.getParameterToArgumentMap2().orElse(Map.of());
+		Set<String> returnedNames = new HashSet<>();
+		Set<String> arguments = new HashSet<>();
+		for(String name : names(returned, returned.getLocationInfo(), false)) {
+			if(parameterToArgumentMap.containsKey(name)) {
+				arguments.add(parameterToArgumentMap.get(name));
+			}
+			else {
+				//version.Major with the argument serverVersion of the parameter version is serverVersion.Major
+				returnedNames.add(withArguments(name, operationBodyMapper));
+			}
+		}
+		Set<String> callerParts = statement2 != null ? names(statement2, statement2.getLocationInfo(), true) : Set.of();
+		boolean evidence = false;
+		for(AbstractCodeFragment own : ownFragments(statement1)) {
+			for(AbstractCall call1 : own.getMethodInvocations()) {
+				if(expression.getLocationInfo().subsumes(call1.getLocationInfo())) {
+					//the caller calls another overload, i.e., getMainThreadExecutor() -> getMainThreadExecutor(jobID) with return scopeToJob(jobID, getMainThreadExecutor()); (flink d6a4eb96)
+					if(call1.actualString().equals(expression.getString()) && call1.identicalName(call) && Objects.equals(call1.getExpression(), call.getExpression())) {
+						return false;
+					}
+					if(returned.getMethodInvocations().stream().noneMatch(call2 -> sameOperation(call1, call2, operationBodyMapper))) {
+						return false;
+					}
+					evidence = true;
+				}
+			}
+		}
+		for(String part : names(statement1, expression.getLocationInfo(), true)) {
+			if(returnedParts.contains(part)) {
+				evidence = true;
+			}
+			else if(!callerParts.contains(part)) {
+				return false;
+			}
+		}
+		for(String name : names(statement1, expression.getLocationInfo(), false)) {
+			if(returnedNames.contains(name)) {
+				evidence = true;
+			}
+			else if(arguments.stream().noneMatch(argument -> containsAsName(argument, name))) {
+				return false;
+			}
+		}
+		return evidence;
+	}
+
+	//a call on another receiver is a different operation, i.e., getRootDir() and Jenkins.get().getRootDir() (jenkins cf080960), and so is a method reference,
+	//i.e., toString(candidates) and Function::toString (cassandra 35668435)
+	private static boolean sameOperation(AbstractCall call1, AbstractCall call2, UMLOperationBodyMapper operationBodyMapper) {
+		String receiver2 = call2.getExpression() != null ? withArguments(call2.getExpression(), operationBodyMapper) : null;
+		return !(call1 instanceof MethodReference) && !(call2 instanceof MethodReference) && call1.identicalName(call2) &&
+				sameReceiver(call1.getExpression(), receiver2, operationBodyMapper.LANG1);
+	}
+
+	//the variables, or the created and cast types, and literals within the location
+	private static Set<String> names(AbstractCodeFragment fragment, LocationInfo location, boolean parts) {
+		Set<String> names = new LinkedHashSet<>();
+		for(AbstractCodeFragment own : ownFragments(fragment)) {
+			if(!parts) {
+				addWithin(names, own.getVariables(), location);
+				continue;
+			}
+			for(AbstractCall creation : own.getCreations()) {
+				if(location.subsumes(creation.getLocationInfo())) {
+					names.add(creation.getName());
+				}
+			}
+			for(LeafExpression cast : own.getCastExpressions()) {
+				if(location.subsumes(cast.getLocationInfo()) && cast.getString().startsWith("(")) {
+					names.add(cast.getString().substring(0, cast.getString().indexOf(")") + 1));
+				}
+			}
+			addWithin(names, own.getStringLiterals(), location);
+			addWithin(names, own.getCharLiterals(), location);
+			addWithin(names, own.getNumberLiterals(), location);
+			addWithin(names, own.getBooleanLiterals(), location);
+			addWithin(names, own.getNullLiterals(), location);
+			addWithin(names, own.getTypeLiterals(), location);
+		}
+		return names;
+	}
+
+	private static void addWithin(Set<String> names, List<LeafExpression> expressions, LocationInfo location) {
+		for(LeafExpression expression : expressions) {
+			if(location.subsumes(expression.getLocationInfo())) {
+				names.add(expression.getString());
 			}
 		}
 	}

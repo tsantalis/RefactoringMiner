@@ -10815,6 +10815,14 @@
         "validation": "TP",
         "detectionTools": "Manual",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method protected TemporaryDisableTwoHandedWield() : bool extracted from private UpdateTwoHandedWield() : void in class ValheimVRMod.Scripts.WeaponWield",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },

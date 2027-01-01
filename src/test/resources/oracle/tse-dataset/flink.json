@@ -1353,6 +1353,11 @@
           "type": "CHANGE_RETURN_TYPE",
           "description": "Change Return Type\tList<String> to List<LogEvent> in method public getEvents() : List<LogEvent> from class org.apache.flink.testutils.logging.LoggerAuditingExtension",
           "validation": true
+        },
+        {
+          "type": "EXTRACT_OPERATION",
+          "description": "Extract Method\tprivate getIoExecutor(jobID JobID) : Executor extracted from private createJobCleanupRunner(dirtyJobResult JobResult) : JobManagerRunner in class org.apache.flink.runtime.dispatcher.Dispatcher",
+          "validation": true
         }
       ]
     },

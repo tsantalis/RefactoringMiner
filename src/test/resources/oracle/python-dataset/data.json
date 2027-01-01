@@ -10365,4 +10365,1607 @@
         "validators": null
     }],
     "refDiffExecutionTime": 0
+}, {
+    "id": 1160054,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "0ac875d1a09f90e6bbeb5a14748d30f7212c1074",
+    "url": "https://github.com/asyml/texar/commit/0ac875d1a09f90e6bbeb5a14748d30f7212c1074",
+    "author": "ZhitingHu",
+    "time": "11/24/17 06:28 PM",
+    "refactorings": [{
+        "type": "Rename Method",
+        "description": "Rename Method public variable_scope() renamed to public layers_by_name() in class modules.networks.FeedForwardNetwork",
+        "comment": "variable_scope() is now inherited from ModuleBase",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public name() renamed to public layer_names() in class modules.networks.FeedForwardNetwork",
+        "comment": "name() is now inherited from ModuleBase",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public hparams() renamed to public layers() in class modules.networks.FeedForwardNetwork",
+        "comment": "hparams() is now inherited from ModuleBase",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type None to Inferred in method protected _build(inputs) from class modules.networks.FeedForwardNetwork",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Attribute",
+        "description": "Rename Attribute _layers_outputs_by_name to _layer_outputs_by_name in class modules.networks.FeedForwardNetwork",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Attribute",
+        "description": "Rename Attribute _trainable_variables to _layer_outputs in class modules.networks.FeedForwardNetwork",
+        "comment": "Unrelated attributes, both initialized with an empty list",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Encapsulate Attribute",
+        "description": "Encapsulate Attribute _layer_outputs from class modules.networks.FeedForwardNetwork",
+        "comment": "Attribute _layer_outputs is new",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160055,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "a91b6d5f249e4307c079642d9d369116fb3c62d6",
+    "url": "https://github.com/asyml/texar/commit/a91b6d5f249e4307c079642d9d369116fb3c62d6",
+    "author": "zcyang",
+    "time": "2/25/18 08:22 PM",
+    "refactorings": [{
+        "type": "Extract Variable",
+        "description": "Extract Variable g_rnn_hparams in method protected _build_model(input_tensors, reuse) from class models.tsf.tsf_classifier_lm_rec_adv.TSFClassifierLMRecAdv",
+        "comment": "g_rnn_hparams is a modified copy of rnn_hparams: copy.deepcopy(rnn_hparams)",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter gamma in method public train_d0_step(sess, batch, gamma) from class models.tsf.tsf_classifier_lm_rec_adv.TSFClassifierLMRecAdv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter gamma in method public train_d1_step(sess, batch, gamma) from class models.tsf.tsf_classifier_lm_rec_adv.TSFClassifierLMRecAdv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter use_finish in method public __init__(embedding, start_tokens, end_token, tau, stop_gradient, use_finish) from class modules.decoders.rnn_decoder_helpers.SoftmaxEmbeddingHelper",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter use_finish in method public __init__(embedding, start_tokens, end_token, tau, straight_through, stop_gradient, use_finish) from class modules.decoders.rnn_decoder_helpers.GumbelSoftmaxEmbeddingHelper",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160056,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "abd6d92ad49f371e7b2ab333346d3f1be1105b3a",
+    "url": "https://github.com/asyml/texar/commit/abd6d92ad49f371e7b2ab333346d3f1be1105b3a",
+    "author": "zcyang",
+    "time": "2/27/18 04:13 PM",
+    "refactorings": [{
+        "type": "Add Parameter",
+        "description": "Add Parameter gamma in method public train_d0_step(sess, batch, gamma) from class models.tsf.tsf_classifier_att_lm_rec_adv.TSFClassifierAttLMRecAdv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter gamma in method public train_d1_step(sess, batch, gamma) from class models.tsf.tsf_classifier_att_lm_rec_adv.TSFClassifierAttLMRecAdv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160057,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "ac7f531d0f18592c7c6c673b2f0551222a742ea4",
+    "url": "https://github.com/asyml/texar/commit/ac7f531d0f18592c7c6c673b2f0551222a742ea4",
+    "author": "ZhitingHu",
+    "time": "1/2/18 09:43 AM",
+    "refactorings": [{
+        "type": "Move And Rename Class",
+        "description": "Move And Rename Class agents.nature_dqn_agent.NatureDQNAgent moved and renamed to agents.dqn_agent.DQNAgent",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type agent : NatureDQNAgent to agent : DQNAgent in module cartpole.__module__ from class cartpole.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public epsilon() renamed to public get_epsilon(timestep) in class core.explorations.ExplorationBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter timestep in method public get_epsilon(timestep) from class core.explorations.ExplorationBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Method Annotation",
+        "description": "Remove Method Annotation @property in method public epsilon() from class core.explorations.ExplorationBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public update_target() renamed to public copy_qnet_to_target() in class modules.q_nets.q_nets.NatureQNet",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Method Annotation",
+        "description": "Add Method Annotation @property in method public hparams() from class core.explorations.ExplorationBase",
+        "comment": "Method hparams() is new",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Pull Up Method",
+        "description": "Pull Up Method public epsilon() from class core.explorations.EpsilonDecayExploration to public hparams() from class core.explorations.ExplorationBase",
+        "comment": "Unrelated methods. epsilon() became get_epsilon(timestep)",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Class",
+        "description": "Rename Class core.explorations.EpsilonDecayExploration renamed to core.explorations.EpsilonLinearDecayExploration",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160058,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "ae790882194a6ebe252717d6d78f79d6951d8fca",
+    "url": "https://github.com/asyml/texar/commit/ae790882194a6ebe252717d6d78f79d6951d8fca",
+    "author": "ZhitingHu",
+    "time": "11/24/17 07:05 PM",
+    "refactorings": [{
+        "type": "Add Parameter",
+        "description": "Add Parameter sequence_length in method protected _build(inputs, sequence_length, initial_state, kwargs) from class modules.encoders.rnn_encoders.ForwardRNNEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter initial_state in method protected _build(inputs, sequence_length, initial_state, kwargs) from class modules.encoders.rnn_encoders.ForwardRNNEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160059,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "b3342000e26b993d7cdc47403fabf18d6b23d5b1",
+    "url": "https://github.com/asyml/texar/commit/b3342000e26b993d7cdc47403fabf18d6b23d5b1",
+    "author": "zcyang",
+    "time": "1/30/18 10:59 PM",
+    "refactorings": [{
+        "type": "Add Parameter",
+        "description": "Add Parameter mask in method public __call__(query, keys, values, values_length, mask, scope) from class models.tsf.attention.AttentionLayer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160060,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "b3c391228e6132419735febb397f31089458240d",
+    "url": "https://github.com/asyml/texar/commit/b3c391228e6132419735febb397f31089458240d",
+    "author": "ZhitingHu",
+    "time": "3/9/18 05:09 PM",
+    "refactorings": [{
+        "type": "Rename Method",
+        "description": "Rename Method protected _default_regularizer_hparams() renamed to public default_regularizer_hparams() in class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier protected to public in method public default_regularizer_hparams() from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public test_get_embedding() from class core.layers_test.GetRNNCellTest to public test_get_embedding() from class core.layers_test.GetEmbeddingTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public test_get_layer() from class core.layers_test.GetRNNCellTest to public test_get_layer() from class core.layers_test.GetLayerTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160061,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "bd07ec80a7e7a59623583863c92f3598fc33de8a",
+    "url": "https://github.com/asyml/texar/commit/bd07ec80a7e7a59623583863c92f3598fc33de8a",
+    "author": "shore",
+    "time": "12/6/17 12:00 PM",
+    "refactorings": [{
+        "type": "Add Parameter",
+        "description": "Add Parameter num_units in method public sinusoid_positional_encoding(inputs, num_units, zero_pad, scale, reuse, max_time, scope) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter num_units in method public multihead_attention(queries, keys, num_units, num_heads, dropout_rate, causality, scope, reuse) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable params in method public poswise_feedforward(inputs, num_units, scope, reuse) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter inputs in method public poswise_feedforward(inputs, num_units, scope, reuse) from class core.layers.__module__",
+        "comment": "Parameter attended_dec is renamed to inputs",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter num_units in method public poswise_feedforward(inputs, num_units, scope, reuse) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter attended_dec in method public poswise_feedforward(attended_dec, scope, reuse) from class core.layers.__module__",
+        "comment": "Parameter attended_dec is renamed to inputs",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable outputs in method public normalize(inputs, epsilon, scope, reuse) from class core.layers.__module__",
+        "comment": "outputs = gamma * normalized + beta is deleted, not inlined",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter scope in method public normalize(inputs, epsilon, scope, reuse) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable seq_length_sum to is_target in method public average_sequence_cross_entropy_with_logits(labels, logits, sequence_length, time_major, name) from class losses.mle_losses.__module__",
+        "comment": "seq_length_sum was the sum of the lengths, is_target is a mask",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter attended_dec to inputs in method public poswise_feedforward(inputs, num_units, scope, reuse) from class core.layers.__module__",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160062,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "c62983c0b1c28757f02cf99a10fbf27f37492b93",
+    "url": "https://github.com/asyml/texar/commit/c62983c0b1c28757f02cf99a10fbf27f37492b93",
+    "author": "zcyang",
+    "time": "12/1/17 12:12 PM",
+    "refactorings": [{
+        "type": "Rename Variable",
+        "description": "Rename Variable h_seq to output_seq in method public rnn_decode(state, inp, length, cell, loop_func, scope) from class models.tsf.ops.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter h in method public rnn_decode(h, inp, length, cell, loop_func, scope) from class models.tsf.ops.__module__",
+        "comment": "Parameter h is renamed to state",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter state in method public rnn_decode(state, inp, length, cell, loop_func, scope) from class models.tsf.ops.__module__",
+        "comment": "Parameter h is renamed to state",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable soft_h_ori to soft_output_ori in method protected _build_model(input_tensors, reuse) from class models.tsf.tsf.TSF",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable hard_h_ori to hard_output_ori in method protected _build_model(input_tensors, reuse) from class models.tsf.tsf.TSF",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable hard_h_tsf to hard_output_tsf in method protected _build_model(input_tensors, reuse) from class models.tsf.tsf.TSF",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter h to state in method public rnn_decode(state, inp, length, cell, loop_func, scope) from class models.tsf.ops.__module__",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "PyRef",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160063,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "c7dc812ea30ff28db0667ecdca11705a5b268758",
+    "url": "https://github.com/asyml/texar/commit/c7dc812ea30ff28db0667ecdca11705a5b268758",
+    "author": "Shi Haoran",
+    "time": "11/7/17 11:21 AM",
+    "refactorings": [{
+        "type": "Change Variable Type",
+        "description": "Change Variable Type decoder : BasicRNNDecoder to decoder : TransformerDecoder in module transformer.__module__ from class transformer.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable src_db : database.PairedTextDataBase to text_database : database.PairedTextDataBase in module transformer.__module__ from class transformer.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public sinuoid_positional_encoding(inputs, zero_pad, scale, reuse, position_duration, scope) renamed to public sinusoid_positional_encoding(inputs, zero_pad, scale, reuse, position_duration, scope) in class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable input_one to position_idx in method public sinusoid_positional_encoding(inputs, zero_pad, scale, reuse, position_duration, scope) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter is_training in method public multihead_attention(queries, keys, num_units, num_heads, dropout_rate, is_training, causality, scope, reuse) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type encoder : BasicRNNEncoder to encoder : TransformerEncoder in module transformer.__module__ from class transformer.__module__",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160064,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "c8523b2dc735a1b82ca6170e6ca349defe9f77fc",
+    "url": "https://github.com/asyml/texar/commit/c8523b2dc735a1b82ca6170e6ca349defe9f77fc",
+    "author": "Shi Haoran",
+    "time": "11/17/17 08:01 AM",
+    "refactorings": [{
+        "type": "Rename Variable",
+        "description": "Rename Variable outputs to logits in module transformer.__module__ from class transformer.__module__",
+        "comment": "outputs was a tuple with the logits, logits is the value itself",
+        "validation": "CTP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Parameterize Variable",
+        "description": "Parameterize Variable max_time to max_time in method public sinusoid_positional_encoding(inputs, zero_pad, scale, reuse, position_duration, max_time, scope) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Localize Parameter",
+        "description": "Localize Parameter num_units to num_units in method public multihead_attention(queries, keys, num_heads, dropout_rate, causality, scope, reuse) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method protected _build(inputs, kwargs) from class modules.encoders.transformer_encoders.TransformerEncoder.default_hparams to protected _build(inputs, kwargs) from class modules.encoders.transformer_encoders.TransformerEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Method Modifier",
+        "description": "Remove Method Modifier static in method protected _build(inputs, kwargs) from class modules.encoders.transformer_encoders.TransformerEncoder.default_hparams",
+        "comment": "The nested function was not static",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160065,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "caca2348bd54ec25d71ee05fd2a58e12db39f2e4",
+    "url": "https://github.com/asyml/texar/commit/caca2348bd54ec25d71ee05fd2a58e12db39f2e4",
+    "author": "ZhitingHu",
+    "time": "3/24/18 02:58 PM",
+    "refactorings": [{
+        "type": "Add Parameter",
+        "description": "Add Parameter cell_dropout_mode in method public __init__(cell, vocab_size, output_layer, cell_dropout_mode, hparams) from class modules.decoders.rnn_decoder_base.RNNDecoderBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter cell_dropout_mode in method public __init__(cell, vocab_size, output_layer, cell_dropout_mode, hparams) from class modules.decoders.rnn_decoders.BasicRNNDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter cell_dropout_mode in method public __init__(memory, memory_sequence_length, cell_input_fn, cell, vocab_size, output_layer, cell_dropout_mode, hparams) from class modules.decoders.rnn_decoders.AttentionRNNDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter cell_dropout_mode in method public __init__(cell, cell_dropout_mode, hparams) from class modules.encoders.rnn_encoders.UnidirectionalRNNEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter cell_dropout_mode in method public __init__(cell_fw, cell_bw, cell_dropout_mode, hparams) from class modules.encoders.rnn_encoders.BidirectionalRNNEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160066,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "cc4a397586c6dc8c2de95773572bf3ab318a8371",
+    "url": "https://github.com/asyml/texar/commit/cc4a397586c6dc8c2de95773572bf3ab318a8371",
+    "author": "ZhitingHu",
+    "time": "3/23/18 08:46 PM",
+    "refactorings": [{
+        "type": "Rename Method",
+        "description": "Rename Method public is_train() renamed to public global_mode() in class context.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable is_train_values to mode in method public global_mode() from class context.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Attribute",
+        "description": "Rename Attribute _IS_TRAIN_KEY to _GLOBAL_MODE_KEY in class context.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public test_is_train() renamed to public test_global_mode() in class context_test.ContextTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable is_train to global_mode in method public test_global_mode() from class context_test.ContextTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable is_train_ to mode_train_ in method public test_global_mode() from class context_test.ContextTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable is_train_values to global_mode_values in method public test_global_mode() from class context_test.ContextTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable input_keep_prob in method public get_rnn_cell(hparams, mode) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable output_keep_prob in method public get_rnn_cell(hparams, mode) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable state_keep_prob in method public get_rnn_cell(hparams, mode) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter mode in method public get_rnn_cell(hparams, mode) from class core.layers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Localize Parameter",
+        "description": "Localize Parameter is_train to is_train in method public switch_dropout(dropout_keep_prob, mode) from class utils.utils.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type None to Inferred in method public switch_dropout(dropout_keep_prob, mode) from class utils.utils.__module__",
+        "comment": "The method returned a value in both versions",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter mode in method public switch_dropout(dropout_keep_prob, mode) from class utils.utils.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160067,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "cfad7345b8d6f62dab5426444eb5d3b3800509ae",
+    "url": "https://github.com/asyml/texar/commit/cfad7345b8d6f62dab5426444eb5d3b3800509ae",
+    "author": "ZhitingHu",
+    "time": "3/29/18 01:52 AM",
+    "refactorings": [{
+        "type": "Move Class",
+        "description": "Move Class data.data.data_utils_test.CountFileLinesTest moved to data.data_utils_test.CountFileLinesTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class data.data.data_utils_test.__module__ moved to data.data.dataset_utils_test.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class data.data.data_utils_test.TransformationTest moved to data.data.dataset_utils_test.TransformationTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter delimiter in method public read_words(filename, delimiter, newline_token) from class data.data_utils.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type Inferred to None in method public make_vocab(filenames, max_vocab_size, newline_token, return_type) from class data.data_utils.__module__",
+        "comment": "The method returns a value in both versions",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter newline_token in method public make_vocab(filenames, max_vocab_size, newline_token, return_type) from class data.data_utils.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter return_type in method public make_vocab(filenames, max_vocab_size, newline_token, return_type) from class data.data_utils.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter delimiter in method public make_vocab(filenames, delimiter, max_vocab_size) from class data.data_utils.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public count_file_lines(filenames) from class data.data.dataset_utils.__module__ to public count_file_lines(filenames) from class data.data_utils.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160068,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "d8603e6f27585fc828e7ea1cafbdb829523b291b",
+    "url": "https://github.com/asyml/texar/commit/d8603e6f27585fc828e7ea1cafbdb829523b291b",
+    "author": "ZhitingHu",
+    "time": "1/5/18 08:59 AM",
+    "refactorings": [{
+        "type": "Rename Method",
+        "description": "Rename Method public push(element) renamed to public add(element) in class core.replay_memories.ReplayMemoryBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public sample(size) renamed to public get(size) in class core.replay_memories.ReplayMemoryBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public push(element) renamed to public add(element) in class core.replay_memories.DequeReplayMemory",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public sample(size) renamed to public get(size) in class core.replay_memories.DequeReplayMemory",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160069,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "dba2d97f538ef566df8a6649713f877d56496a08",
+    "url": "https://github.com/asyml/texar/commit/dba2d97f538ef566df8a6649713f877d56496a08",
+    "author": "ZhitingHu",
+    "time": "9/18/17 09:15 PM",
+    "refactorings": [{
+        "type": "Rename Method",
+        "description": "Rename Method public make_helper(helper_type, inputs, sequence_length, embedding, start_tokens, end_token, kwargs) renamed to public get_helper(helper_type, inputs, sequence_length, embedding, start_tokens, end_token, kwargs) in class modules.decoders.rnn_decoder_helpers.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160070,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "de6d802b480f1504d060915dc520bef9223aac84",
+    "url": "https://github.com/asyml/texar/commit/de6d802b480f1504d060915dc520bef9223aac84",
+    "author": "ZhitingHu",
+    "time": "3/21/18 09:54 PM",
+    "refactorings": [{
+        "type": "Move Class",
+        "description": "Move Class data.data.text_data_test.VarUttMonoTextDataTest moved to data.data.mono_text_data_test.VarUttMonoTextDataTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class data.data.text_data_test.__module__ moved to data.data.mono_text_data_test.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class data.data.text_data_test.MonoTextDataTest moved to data.data.mono_text_data_test.MonoTextDataTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class data.data.text_data_test.PairedTextDataTest moved to data.data.paired_text_data_test.PairedTextDataTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Class",
+        "description": "Rename Class data.data.multi_aligned_data.DataTypes renamed to data.data.multi_aligned_data._DataTypes",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Class",
+        "description": "Rename Class data.data.multi_aligned_data.MultiAlignedTextData renamed to data.data.multi_aligned_data.MultiAlignedData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter name_prefix in method protected _make_processor(dataset_hparams, data_spec, chained, name_prefix) from class data.data.mono_text_data.MonoTextData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter data_type in method protected _default_dataset_hparams(data_type) from class data.data.multi_aligned_data.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter name_prefix in method protected _make_processor(dataset_hparams, data_spec, chained, name_prefix) from class data.data.scalar_data.ScalarData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable tgt_eos in method protected _run_and_test(hparams, proc_shr, length_inc) from class data.data.paired_text_data_test.PairedTextDataTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter proc_shr in method protected _run_and_test(hparams, proc_shr, length_inc) from class data.data.paired_text_data_test.PairedTextDataTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method protected _is_text_data(data_type) extracted from protected _make_length_fn() in class data.data.multi_aligned_data.MultiAlignedTextData & moved to class data.data.multi_aligned_data.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable dtype in method protected _make_dataset() from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable tgt_proc_hparams in method protected _make_processor(dataset_hparams, data_spec, name_prefix) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable proc_shr in method protected _make_processor(dataset_hparams, data_spec, name_prefix) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": "There is no such expression in the old method",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Localize Parameter",
+        "description": "Localize Parameter i to i in method public vocab(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter name_or_id in method public vocab(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Localize Parameter",
+        "description": "Localize Parameter i to i in method public embedding_init_value(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter name_or_id in method public embedding_init_value(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter i to name_or_id in method public text_name(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": "i is now a local variable, and name_or_id is a new parameter",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter i to name_or_id in method public length_name(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": "i is now a local variable, and name_or_id is a new parameter",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter i to name_or_id in method public text_id_name(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": "i is now a local variable, and name_or_id is a new parameter",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method protected _is_text_data(data_type) extracted from protected _make_processor(dataset_hparams, data_spec, name_prefix) in class data.data.multi_aligned_data.MultiAlignedTextData & moved to class data.data.multi_aligned_data.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Localize Parameter",
+        "description": "Localize Parameter i to i in method public text_name(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter name_or_id in method public text_name(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }, {
+        "type": "Localize Parameter",
+        "description": "Localize Parameter i to i in method public length_name(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter name_or_id in method public length_name(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }, {
+        "type": "Localize Parameter",
+        "description": "Localize Parameter i to i in method public text_id_name(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter name_or_id in method public text_id_name(name_or_id) from class data.data.multi_aligned_data.MultiAlignedData",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160071,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "e02f1a379696f66da7c2aff83e1f4af52f894614",
+    "url": "https://github.com/asyml/texar/commit/e02f1a379696f66da7c2aff83e1f4af52f894614",
+    "author": "jxhe",
+    "time": "10/19/17 08:50 PM",
+    "refactorings": [{
+        "type": "Rename Parameter",
+        "description": "Rename Parameter decoder_state_size to output_size in method public __init__(output_size, hparams) from class modules.connectors.connectors.ConstantConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter decoder_state_size to output_size in method public __init__(output_size) from class modules.connectors.connectors.ForwardConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter decoder_state_size to output_size in method public __init__(output_size, hparams) from class modules.connectors.connectors.MLPTransformConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter decoder_state_size to output_size in method public __init__(output_size, hparams) from class modules.connectors.connectors.StochasticConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable dist_instance to dstr in method protected _build(distribution, distribution_type, distribution_kwargs, transform, num_samples) from class modules.connectors.connectors.StochasticConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter batch_size to num_samples in method protected _build(distribution, distribution_type, distribution_kwargs, transform, num_samples) from class modules.connectors.connectors.StochasticConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter trans to transform in method protected _build(distribution, distribution_type, distribution_kwargs, transform, num_samples) from class modules.connectors.connectors.StochasticConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter ds_name to distribution_type in method protected _build(distribution, distribution_type, distribution_kwargs, transform, num_samples) from class modules.connectors.connectors.StochasticConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter kwargs to distribution_kwargs in method protected _build(distribution, distribution_type, distribution_kwargs, transform, num_samples) from class modules.connectors.connectors.StochasticConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter decoder_state_size to output_size in method public __init__(output_size, hparams) from class modules.connectors.connectors.ConcatConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter transform in method protected _build(connector_inputs, transform) from class modules.connectors.connectors.ConcatConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method protected _assert_same_size(outputs, output_size) extracted from protected _build(distribution, distribution_type, distribution_kwargs, transform, num_samples) in class modules.connectors.connectors.ReparameterizedStochasticConnector & moved to class modules.connectors.connectors.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Parameterize Variable",
+        "description": "Parameterize Variable output to outputs in method protected _assert_same_size(outputs, output_size) from class modules.connectors.connectors.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160072,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "e16ffc89ed8330a13a9c3b33dc6e2e84dab00160",
+    "url": "https://github.com/asyml/texar/commit/e16ffc89ed8330a13a9c3b33dc6e2e84dab00160",
+    "author": "zcyang",
+    "time": "2/27/18 05:01 PM",
+    "refactorings": [{
+        "type": "Add Parameter",
+        "description": "Add Parameter output_layer in method public __init__(vocab_size, attention_keys, attention_values, attention_values_length, attention_layer, cell, output_layer, mask, hparams) from class models.tsf.attention_decoder.AttentionDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160073,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "e1dba7bcd77899f2477b5fe37b247320d628cd73",
+    "url": "https://github.com/asyml/texar/commit/e1dba7bcd77899f2477b5fe37b247320d628cd73",
+    "author": "zcyang",
+    "time": "12/10/17 03:35 PM",
+    "refactorings": [{
+        "type": "Add Parameter",
+        "description": "Add Parameter gamma in method public train_step(sess, batch, gamma) from class models.tsf.classifier.Classifier",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter gamma in method public eval_step(sess, batch, gamma) from class models.tsf.classifier.Classifier",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160074,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "e4d934bf3c19873071700043d7a4c262b4fb89b9",
+    "url": "https://github.com/asyml/texar/commit/e4d934bf3c19873071700043d7a4c262b4fb89b9",
+    "author": "zcyang",
+    "time": "12/3/17 05:54 PM",
+    "refactorings": [{
+        "type": "Add Parameter",
+        "description": "Add Parameter output_layer in method public __init__(cell, embedding, vocab_size, hparams, output_layer) from class modules.decoders.rnn_decoder_base.RNNDecoderBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter output_layer in method public __init__(cell, embedding, vocab_size, hparams, output_layer) from class modules.decoders.rnn_decoders.BasicRNNDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160075,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "ee251c969a5f0751f2abf76007bebebb95872a3d",
+    "url": "https://github.com/asyml/texar/commit/ee251c969a5f0751f2abf76007bebebb95872a3d",
+    "author": "ZhitingHu",
+    "time": "3/21/18 01:22 AM",
+    "refactorings": [{
+        "type": "Rename Class",
+        "description": "Rename Class data.data_decoders.MultiSentenceTextDataDecoder renamed to data.data_decoders.VarUttTextDataDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter text_data to data_spec in method protected _make_other_transformations(other_trans_hparams, data_spec) from class data.data.mono_text_data.MonoTextData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Method Annotation",
+        "description": "Remove Method Annotation @staticmethod in method protected _process_dataset(dataset, hparams, data_spec) from class data.data.mono_text_data.MonoTextData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Method Modifier",
+        "description": "Remove Method Modifier static in method protected _process_dataset(dataset, hparams, data_spec) from class data.data.mono_text_data.MonoTextData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Method Annotation",
+        "description": "Remove Method Annotation @staticmethod in method protected _process_dataset(dataset, hparams, data_spec) from class data.data.multi_aligned_data.MultiAlignedTextData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Method Modifier",
+        "description": "Remove Method Modifier static in method protected _process_dataset(dataset, hparams, data_spec) from class data.data.multi_aligned_data.MultiAlignedTextData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Method Annotation",
+        "description": "Remove Method Annotation @staticmethod in method protected _process_dataset(dataset, hparams, data_spec) from class data.data.paired_text_data.PairedTextData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Method Modifier",
+        "description": "Remove Method Modifier static in method protected _process_dataset(dataset, hparams, data_spec) from class data.data.paired_text_data.PairedTextData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type src_decoder : MultiSentenceTextDataDecoder to src_decoder : VarUttTextDataDecoder in method public make_source_dataset(dataset_hparams) from class data.q_data.q_multi_source_text_data.qMultiSourceTextData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public context_length_tensor_name() renamed to public utterance_cnt_tensor_name() in class data.data_decoders.VarUttTextDataDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter context_length_tensor_name to utterance_cnt_tensor_name in method public __init__(split_level, delimiter, sentence_delimiter, bos_token, eos_token, max_seq_length, max_utterance_cnt, token_to_id_map, text_tensor_name, length_tensor_name, text_id_tensor_name, utterance_cnt_tensor_name) from class data.data_decoders.VarUttTextDataDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter max_context_length to max_utterance_cnt in method public __init__(split_level, delimiter, sentence_delimiter, bos_token, eos_token, max_seq_length, max_utterance_cnt, token_to_id_map, text_tensor_name, length_tensor_name, text_id_tensor_name, utterance_cnt_tensor_name) from class data.data_decoders.VarUttTextDataDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable split_sentences in method public decode(data, items) from class data.data_decoders.MultiSentenceTextDataDecoder",
+        "comment": "Variable split_sentences still exists",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable length to utterance_cnt in method public decode(data, items) from class data.data_decoders.VarUttTextDataDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Attribute",
+        "description": "Rename Attribute _context_length_tensor_name to _utterance_cnt_tensor_name in class data.data_decoders.VarUttTextDataDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Attribute",
+        "description": "Rename Attribute _max_context_length to _max_utterance_cnt in class data.data_decoders.VarUttTextDataDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method protected _append_token(token) extracted from public decode(data, items) in class data.data_decoders.TextDataDecoder & moved to class data.data_decoders.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method protected _append_token(token) extracted from public decode(data, items) in class data.data_decoders.TextDataDecoder & moved to class data.data_decoders.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160076,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "ee520054f436ae9b38ce359da397ffc4a0de829a",
+    "url": "https://github.com/asyml/texar/commit/ee520054f436ae9b38ce359da397ffc4a0de829a",
+    "author": "ZhitingHu",
+    "time": "1/1/18 09:53 PM",
+    "refactorings": [{
+        "type": "Add Parameter",
+        "description": "Add Parameter qnet in method public __init__(actions, state_shape, qnet, replay_memory, hparams) from class agents.nature_dqn_agent.NatureDQNAgent",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter replay_memory in method public __init__(actions, state_shape, qnet, replay_memory, hparams) from class agents.nature_dqn_agent.NatureDQNAgent",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Attribute",
+        "description": "Rename Attribute network to qnet in class agents.nature_dqn_agent.NatureDQNAgent",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160077,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "f073f90e639afa1ee2141dbed5d76e26ed31d5de",
+    "url": "https://github.com/asyml/texar/commit/f073f90e639afa1ee2141dbed5d76e26ed31d5de",
+    "author": "zcyang",
+    "time": "1/29/18 07:30 PM",
+    "refactorings": [{
+        "type": "Add Parameter",
+        "description": "Add Parameter real_len in method public adv_loss(x_real, x_fake, discriminator, real_len, fake_len) from class models.tsf.ops.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter fake_len in method public adv_loss(x_real, x_fake, discriminator, real_len, fake_len) from class models.tsf.ops.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable batch_len to seq_len in method protected _build_inputs() from class models.tsf.tsf_classifier.TSFClassifier",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable go to start_tokens in method protected _build_model(input_tensors, reuse) from class models.tsf.tsf_classifier.TSFClassifier",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable scores in method protected _build(inputs, seq_len, gamma) from class modules.encoders.conv1d_discriminator.CNN",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter seq_len in method protected _build(inputs, seq_len, gamma) from class modules.encoders.conv1d_discriminator.CNN",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160078,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "fe3c56d1843822425f9b387966f1f660a1d16714",
+    "url": "https://github.com/asyml/texar/commit/fe3c56d1843822425f9b387966f1f660a1d16714",
+    "author": "ZhitingHu",
+    "time": "9/28/17 09:58 PM",
+    "refactorings": [{
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(hparams, name) from class data.database.DataBaseBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(hparams, name) from class data.database.MonoTextDataBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(decoder_state_size, hparams, name) from class modules.connectors.connector_base.ConnectorBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(decoder_state_size, hparams, name) from class modules.connectors.connectors.ConstantConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(decoder_state_size, name) from class modules.connectors.connectors.ForwardConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(decoder_state_size, hparams, name) from class modules.connectors.connectors.MLPTransformConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(decoder_state_size, hparams, name) from class modules.connectors.connectors.StochasticConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(cell, embedding, embedding_trainable, vocab_size, hparams, name) from class modules.decoders.rnn_decoder_base.RNNDecoderBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(cell, embedding, embedding_trainable, vocab_size, hparams, name) from class modules.decoders.rnn_decoders.BasicRNNDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(hparams, name) from class modules.encoders.encoder_base.EncoderBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(cell, embedding, embedding_trainable, vocab_size, hparams, name) from class modules.encoders.rnn_encoders.RNNEncoderBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(cell, embedding, embedding_trainable, vocab_size, hparams, name) from class modules.encoders.rnn_encoders.ForwardRNNEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(cell, embedding, embedding_trainable, vocab_size, hparams, name) from class modules.encoders.rnn_encoders.HierarchicalForwardRNNEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public module_name() renamed to public name() in class modules.module_base.ModuleBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type None to Inferred in method public default_hparams() from class modules.module_base.ModuleBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter name in method public __init__(name, hparams) from class modules.module_base.ModuleBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public default_text_database_hparams() renamed to public default_text_dataset_hparams() in class data.database.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160079,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "ff81731754a7197f19eefa1ab80bc1fd27592ab5",
+    "url": "https://github.com/asyml/texar/commit/ff81731754a7197f19eefa1ab80bc1fd27592ab5",
+    "author": "ZhitingHu",
+    "time": "8/21/17 02:09 PM",
+    "refactorings": [{
+        "type": "Push Down Method",
+        "description": "Push Down Method public default_hparams() from class modules.encoders.encoder_base.EncoderBase to public default_hparams() from class modules.encoders.rnn_encoders.ForwardRNNEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160080,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "ffd5a3aa80a3fbe449b1a54a8fb5c91be79aa952",
+    "url": "https://github.com/asyml/texar/commit/ffd5a3aa80a3fbe449b1a54a8fb5c91be79aa952",
+    "author": "ZhitingHu",
+    "time": "8/16/17 10:04 PM",
+    "refactorings": [{
+        "type": "Reorder Parameter",
+        "description": "Reorder Parameter [decoder_state_size, name, hparams] to [decoder_state_size, hparams, name] in method public __init__(decoder_state_size, hparams, name) from class modules.connectors.connector_base.ConnectorBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Reorder Parameter",
+        "description": "Reorder Parameter [decoder_state_size, name, hparams] to [decoder_state_size, hparams, name] in method public __init__(decoder_state_size, hparams, name) from class modules.connectors.connectors.MLPTransformConnector",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter cell in method public __init__(cell, hparams, name) from class modules.decoders.rnn_decoder_base.RNNDecoderBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Reorder Parameter",
+        "description": "Reorder Parameter [name, hparams] to [cell, hparams, name] in method public __init__(cell, hparams, name) from class modules.decoders.rnn_decoder_base.RNNDecoderBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter cell in method public __init__(vocab_size, cell, hparams, name) from class modules.decoders.rnn_decoders.BasicRNNDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Reorder Parameter",
+        "description": "Reorder Parameter [vocab_size, name, hparams] to [vocab_size, cell, hparams, name] in method public __init__(vocab_size, cell, hparams, name) from class modules.decoders.rnn_decoders.BasicRNNDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Reorder Parameter",
+        "description": "Reorder Parameter [name, hparams] to [hparams, name] in method public __init__(hparams, name) from class modules.encoders.encoder_base.EncoderBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter cell in method public __init__(cell, hparams, name) from class modules.encoders.rnn_encoders.ForwardRNNEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Reorder Parameter",
+        "description": "Reorder Parameter [name, hparams] to [cell, hparams, name] in method public __init__(cell, hparams, name) from class modules.encoders.rnn_encoders.ForwardRNNEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 1160081,
+    "repository": "https://github.com/asyml/texar.git",
+    "sha1": "ffe1bfb91edce333b443dc17acef2d52b0d2d0b9",
+    "url": "https://github.com/asyml/texar/commit/ffe1bfb91edce333b443dc17acef2d52b0d2d0b9",
+    "author": "hunterhector",
+    "time": "11/9/17 03:08 PM",
+    "refactorings": [{
+        "type": "Add Parameter",
+        "description": "Add Parameter padding_token in method public __init__(filename, bos_token, eos_token, unk_token, padding_token) from class data.vocabulary.Vocab",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
 }]

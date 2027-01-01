@@ -197,7 +197,7 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 ## Python Benchmark
 **Source**: Hassan Atwi, Bin Lin, Nikolaos Tsantalis, Yutaro Kashiwa, Yasutaka Kamei, Naoyasu Ubayashi, Gabriele Bavota, and Michele Lanza, "[PyRef: Refactoring Detection in Python Projects](https://doi.org/10.1109/SCAM52516.2021.00025)," 21st IEEE International Working Conference on Source Code Analysis and Manipulation (SCAM'2021), Engineering Track, Luxembourg City, Luxembourg, September 27-28, 2021.
 
-**Properties**: 203 commits from 3 open-source projects
+**Properties**: 231 commits from 3 open-source projects
 
 **Commit dates**: January 2013 - October 2020
 
@@ -236,47 +236,47 @@ Moreover, the benchmark has been extended with valid instances for the following
 * `Invert Condition`
 * `Split Parameter`
 
-As of **December 16, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 31, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1182  |  0  |  0  | 1.000  | 1.000|
+|**Total**|1336  | 19  | 10  | 0.986  | 0.993|
 |Extract Method|38  |  0  |  0  | 1.000  | 1.000|
-|Rename Class|13  |  0  |  0  | 1.000  | 1.000|
+|Rename Class|16  |  0  |  1  | 1.000  | 0.941|
 |Move Attribute| 7  |  0  |  0  | 1.000  | 1.000|
-|Rename Method|147  |  0  |  0  | 1.000  | 1.000|
+|Rename Method|161  |  3  |  0  | 0.982  | 1.000|
 |Inline Method| 6  |  0  |  0  | 1.000  | 1.000|
-|Move Method|23  |  0  |  0  | 1.000  | 1.000|
+|Move Method|27  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Method| 9  |  0  |  0  | 1.000  | 1.000|
-|Pull Up Method| 9  |  0  |  0  | 1.000  | 1.000|
-|Move Class|18  |  0  |  0  | 1.000  | 1.000|
-|Move And Rename Class|10  |  0  |  0  | 1.000  | 1.000|
+|Pull Up Method| 9  |  1  |  0  | 0.900  | 1.000|
+|Move Class|25  |  0  |  0  | 1.000  | 1.000|
+|Move And Rename Class|11  |  0  |  0  | 1.000  | 1.000|
 |Pull Up Attribute| 4  |  0  |  0  | 1.000  | 1.000|
 |Push Down Attribute| 1  |  0  |  0  | 1.000  | 1.000|
-|Push Down Method| 3  |  0  |  0  | 1.000  | 1.000|
+|Push Down Method| 4  |  0  |  0  | 1.000  | 1.000|
 |Extract Superclass| 4  |  0  |  0  | 1.000  | 1.000|
 |Extract Subclass| 2  |  0  |  0  | 1.000  | 1.000|
 |Extract Class| 3  |  0  |  0  | 1.000  | 1.000|
-|Extract And Move Method|15  |  0  |  0  | 1.000  | 1.000|
-|Extract Variable|69  |  0  |  0  | 1.000  | 1.000|
-|Inline Variable|21  |  0  |  0  | 1.000  | 1.000|
-|Rename Variable|124  |  0  |  0  | 1.000  | 1.000|
-|Rename Parameter|135  |  0  |  0  | 1.000  | 1.000|
-|Rename Attribute|28  |  0  |  0  | 1.000  | 1.000|
+|Extract And Move Method|19  |  0  |  0  | 1.000  | 1.000|
+|Extract Variable|77  |  2  |  0  | 0.975  | 1.000|
+|Inline Variable|21  |  2  |  0  | 0.913  | 1.000|
+|Rename Variable|139  |  1  |  0  | 0.993  | 1.000|
+|Rename Parameter|147  |  3  |  2  | 0.980  | 0.987|
+|Rename Attribute|33  |  1  |  0  | 0.971  | 1.000|
 |Split Parameter| 3  |  0  |  0  | 1.000  | 1.000|
 |Replace Variable With Attribute| 3  |  0  |  0  | 1.000  | 1.000|
 |Replace Attribute With Variable| 2  |  0  |  0  | 1.000  | 1.000|
-|Parameterize Variable|17  |  0  |  0  | 1.000  | 1.000|
-|Localize Parameter|11  |  0  |  0  | 1.000  | 1.000|
+|Parameterize Variable|19  |  0  |  0  | 1.000  | 1.000|
+|Localize Parameter|15  |  0  |  3  | 1.000  | 0.833|
 |Parameterize Attribute| 1  |  0  |  0  | 1.000  | 1.000|
-|Change Variable Type|33  |  0  |  0  | 1.000  | 1.000|
-|Add Method Annotation|26  |  0  |  0  | 1.000  | 1.000|
-|Remove Method Annotation|19  |  0  |  0  | 1.000  | 1.000|
+|Change Variable Type|36  |  0  |  1  | 1.000  | 0.973|
+|Add Method Annotation|26  |  1  |  0  | 0.963  | 1.000|
+|Remove Method Annotation|23  |  0  |  0  | 1.000  | 1.000|
 |Add Class Annotation| 1  |  0  |  0  | 1.000  | 1.000|
-|Add Parameter|259  |  0  |  0  | 1.000  | 1.000|
-|Remove Parameter|82  |  0  |  0  | 1.000  | 1.000|
-|Reorder Parameter|18  |  0  |  0  | 1.000  | 1.000|
-|Encapsulate Attribute| 3  |  0  |  0  | 1.000  | 1.000|
+|Add Parameter|302  |  2  |  3  | 0.993  | 0.990|
+|Remove Parameter|100  |  2  |  0  | 0.980  | 1.000|
+|Reorder Parameter|24  |  0  |  0  | 1.000  | 1.000|
+|Encapsulate Attribute| 3  |  1  |  0  | 0.750  | 1.000|
 |Split Conditional| 3  |  0  |  0  | 1.000  | 1.000|
 |Invert Condition| 3  |  0  |  0  | 1.000  | 1.000|
 |Move Code| 9  |  0  |  0  | 1.000  | 1.000|
@@ -393,9 +393,9 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 ## JavaScript Benchmark
 **Source**: Mosabbir Khan Shiblu, "[JsDiffer: Refactoring Detection in JavaScript](https://spectrum.library.concordia.ca/id/eprint/991306/)," Master's thesis, Department of Computer Science and Software Engineering, Concordia University, November 2022. 
 
-**Properties**: 25 commits from project Chart.js
+**Properties**: 49 commits from project Chart.js
 
-**Commit dates**: between 2016-2017
+**Commit dates**: between 2015-2018
 
 **File**: [data.json](https://github.com/tsantalis/RefactoringMiner/blob/master/src/test/resources/oracle/javascript-dataset/data.json)
 
@@ -404,27 +404,30 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|190  |  1  |  0  | 0.995  | 1.000|
-|Extract Method|28  |  0  |  0  | 1.000  | 1.000|
-|Rename Class| 1  |  0  |  0  | 1.000  | 1.000|
-|Rename Method|10  |  0  |  0  | 1.000  | 1.000|
-|Move Method| 7  |  0  |  0  | 1.000  | 1.000|
-|Move And Rename Method|13  |  0  |  0  | 1.000  | 1.000|
-|Move Class| 3  |  0  |  0  | 1.000  | 1.000|
-|Move And Rename Class| 1  |  0  |  0  | 1.000  | 1.000|
-|Extract And Move Method| 1  |  0  |  0  | 1.000  | 1.000|
-|Extract Variable|22  |  1  |  0  | 0.957  | 1.000|
-|Inline Variable|10  |  0  |  0  | 1.000  | 1.000|
-|Rename Variable|36  |  0  |  0  | 1.000  | 1.000|
-|Rename Parameter| 7  |  0  |  0  | 1.000  | 1.000|
+|**Total**|278  | 12  | 34  | 0.959  | 0.891|
+|Extract Method|41  |  0  |  1  | 1.000  | 0.976|
+|Rename Class| 1  |  0  |  1  | 1.000  | 0.500|
+|Move Attribute| 2  |  0  |  0  | 1.000  | 1.000|
+|Rename Method|14  |  1  |  2  | 0.933  | 0.875|
+|Move Method|13  |  0  | 16  | 1.000  | 0.448|
+|Move And Rename Method|14  |  0  |  6  | 1.000  | 0.700|
+|Move Class| 9  |  1  |  2  | 0.900  | 0.818|
+|Move And Rename Class| 1  |  1  |  0  | 0.500  | 1.000|
+|Extract Class| 1  |  0  |  0  | 1.000  | 1.000|
+|Extract And Move Method| 2  |  0  |  2  | 1.000  | 0.500|
+|Extract Variable|29  |  4  |  1  | 0.879  | 0.967|
+|Inline Variable|14  |  0  |  1  | 1.000  | 0.933|
+|Rename Variable|37  |  2  |  0  | 0.949  | 1.000|
+|Rename Parameter|16  |  1  |  0  | 0.941  | 1.000|
 |Rename Attribute| 4  |  0  |  0  | 1.000  | 1.000|
-|Parameterize Variable| 3  |  0  |  0  | 1.000  | 1.000|
-|Localize Parameter| 2  |  0  |  0  | 1.000  | 1.000|
-|Add Parameter|14  |  0  |  0  | 1.000  | 1.000|
-|Remove Parameter| 4  |  0  |  0  | 1.000  | 1.000|
-|Change Method Access Modifier|17  |  0  |  0  | 1.000  | 1.000|
-|Merge Conditional| 2  |  0  |  0  | 1.000  | 1.000|
-|Move Code| 2  |  0  |  0  | 1.000  | 1.000|
+|Replace Variable With Attribute| 6  |  1  |  0  | 0.857  | 1.000|
+|Parameterize Variable| 4  |  0  |  0  | 1.000  | 1.000|
+|Localize Parameter| 5  |  0  |  0  | 1.000  | 1.000|
+|Add Parameter|19  |  0  |  1  | 1.000  | 0.950|
+|Remove Parameter| 6  |  0  |  1  | 1.000  | 0.857|
+|Change Method Access Modifier|27  |  1  |  0  | 0.964  | 1.000|
+|Merge Conditional| 3  |  0  |  0  | 1.000  | 1.000|
+|Move Code| 7  |  0  |  0  | 1.000  | 1.000|
 |Replace Conditional With Ternary| 3  |  0  |  0  | 1.000  | 1.000|
 
 ## C/C++ Benchmark
@@ -681,8 +684,8 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|196  |  2  | 31  | 0.990  | 0.863|
-|Extract Method|114  |  2  | 16  | 0.983  | 0.877|
+|**Total**|196  |  1  | 31  | 0.995  | 0.863|
+|Extract Method|114  |  1  | 16  | 0.991  | 0.877|
 |Extract And Move Method|67  |  0  |  8  | 1.000  | 0.893|
 |Inline Method|12  |  0  |  5  | 1.000  | 0.706|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|

@@ -1707,4 +1707,1221 @@
         "validators": null
     }],
     "refDiffExecutionTime": 0
+}, {
+    "id": 26,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "182270ef9b1bc9fab1cefc89ce1e94a41f4d754f",
+    "url": "https://github.com/chartjs/Chart.js/commit/182270ef9b1bc9fab1cefc89ce1e94a41f4d754f",
+    "author": "loicbourgois",
+    "time": "2/3/18 07:28 AM",
+    "refactorings": [{
+        "type": "Rename Method",
+        "description": "Rename Method private lintTask() renamed to private lintJsTask() in class gulpfile",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 27,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "548edc65ea96ac51ab17bde2942fd6f319f63e8c",
+    "url": "https://github.com/chartjs/Chart.js/commit/548edc65ea96ac51ab17bde2942fd6f319f63e8c",
+    "author": "simonbrunel",
+    "time": "6/25/17 10:15 AM",
+    "refactorings": [{
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method public helpers.addEvent(node, eventType, method) from class core.helpers to private addEventListener(node, type, listener) from class platform.dom",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method public helpers.removeEvent(node, eventType, handler) from class core.helpers to private removeEventListener(node, type, listener) from class platform.dom",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 28,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "6269e2c437a8beccc2516a1635491ab60371950f",
+    "url": "https://github.com/chartjs/Chart.js/commit/6269e2c437a8beccc2516a1635491ab60371950f",
+    "author": "courchef",
+    "time": "9/3/16 12:06 PM",
+    "refactorings": [{
+        "type": "Rename Method",
+        "description": "Rename Method private getOutOfBoundPixelForValue() renamed to private getOutOfBoundLabelMoment() in class scale.time.tests",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 29,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "80bd08bef9f3447738c8fde4c0d0b436312a2cb9",
+    "url": "https://github.com/chartjs/Chart.js/commit/80bd08bef9f3447738c8fde4c0d0b436312a2cb9",
+    "author": "etimberg",
+    "time": "10/23/16 05:33 PM",
+    "refactorings": [{
+        "type": "Rename Class",
+        "description": "Rename Class chartColors.__module__ renamed to utils.__module__",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 30,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "889ecd560bba46a81a29ca29d02f0691aaadc8d2",
+    "url": "https://github.com/chartjs/Chart.js/commit/889ecd560bba46a81a29ca29d02f0691aaadc8d2",
+    "author": "simonbrunel",
+    "time": "7/16/17 01:38 PM",
+    "refactorings": [{
+        "type": "Move Code",
+        "description": "Move Code from public module.exports(Chart) to controller.bar in class controller.bar",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter tooltipItems : Inferred to item : Inferred in method public title(item, data) from class controller.bar",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter tooltipItem : Inferred to item : Inferred in method public label(item, data) from class controller.bar",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Code",
+        "description": "Move Code from public module.exports(Chart) to controller.bubble in class controller.bubble",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter tooltipItem : Inferred to item : Inferred in method public label(item, data) from class controller.bubble",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Code",
+        "description": "Move Code from public module.exports(Chart) to controller.doughnut in class controller.doughnut",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter tooltipItem : Inferred to item : Inferred in method public label(item, data) from class controller.polarArea",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable defaults : Inferred in method public merger(key, target, source, options) from class core.helpers",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Replace Variable With Attribute",
+        "description": "Replace Variable With Attribute defaults : Inferred to defaults : Inferred in method private descriptors(chart) from class core.plugin",
+        "comment": "defaults is inlined as defaults.global.plugins",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter defaults : Inferred to scaleDefaults : Inferred in method public registerScaleType(type, scaleConstructor, scaleDefaults) from class core.scaleService",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable defaults : Inferred in method public updateScaleDefaults(type, additions) from class core.scaleService",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Code",
+        "description": "Move Code from public module.exports(Chart) to core.tooltip in class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Code",
+        "description": "Move Code from public module.exports(Chart) to element.line in class element.line",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Replace Variable With Attribute",
+        "description": "Replace Variable With Attribute globalDefaults : Inferred to globalDefaults : Inferred in method public module.exports(Chart) from class element.line",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Replace Variable With Attribute",
+        "description": "Replace Variable With Attribute defaultColor : Inferred to defaultColor : Inferred in method public module.exports(Chart) from class element.point",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Replace Variable With Attribute",
+        "description": "Replace Variable With Attribute defaults : Inferred to defaults : Inferred in method public module.exports(Chart) from class plugin.filler",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public legendCallback(chart) from class core to public legendCallback(chart) from class plugin.legend",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable defaults : Inferred in method private descriptors(chart) from class core.plugin",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 31,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "9015e72ae1ddebe38ba90a538ee2556a46ee3daa",
+    "url": "https://github.com/chartjs/Chart.js/commit/9015e72ae1ddebe38ba90a538ee2556a46ee3daa",
+    "author": "etimberg",
+    "time": "9/24/16 04:57 AM",
+    "refactorings": [{
+        "type": "Extract Method",
+        "description": "Extract Method private getBoxWidth(labelOpts, fontSize) extracted from public fit() in class core.legend",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 32,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "9f3b51a80ce96578718267711e8b65c1ec8c25c1",
+    "url": "https://github.com/chartjs/Chart.js/commit/9f3b51a80ce96578718267711e8b65c1ec8c25c1",
+    "author": "Thomas Redston",
+    "time": "2/10/17 06:49 PM",
+    "refactorings": [{
+        "type": "Extract Method",
+        "description": "Extract Method private appendLabel(array, label) extracted from public determineDataLimits() in class scale.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private appendLabel(array, label) extracted from public determineDataLimits() in class scale.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 33,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "a0077d41178e576aa473490b13adf2c695bf2faa",
+    "url": "https://github.com/chartjs/Chart.js/commit/a0077d41178e576aa473490b13adf2c695bf2faa",
+    "author": "simonbrunel",
+    "time": "2/10/17 06:37 PM",
+    "refactorings": [{
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private initialize() from class core.controller",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter instance : Inferred in method public Chart.Controller(item, config, instance) from class core.controller",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private construct(item, config) from class core.controller",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public Chart.Controller(item, config, instance) renamed to private construct(item, config) in class core.controller",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 34,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "a0a195f353467a71cbf73aef086249902c53c5a4",
+    "url": "https://github.com/chartjs/Chart.js/commit/a0a195f353467a71cbf73aef086249902c53c5a4",
+    "author": "slinhart",
+    "time": "6/17/18 11:56 AM",
+    "refactorings": [{
+        "type": "Rename Method",
+        "description": "Rename Method public calculateCircumference(value) renamed to private _computeAngle(index) in class controller.polarArea",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private _updateRadius() extracted from public update(reset) in class controller.polarArea",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter value : Inferred to index : Inferred in method private _computeAngle(index) from class controller.polarArea",
+        "comment": "value is replaced with dataset.data[index]",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private _computeAngle(index) from class controller.polarArea",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter value : Inferred in method public calculateCircumference(value) from class controller.polarArea",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter index : Inferred in method private _computeAngle(index) from class controller.polarArea",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 35,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "a86c47cf480e8d86ea03a121e9b6552a17aae41d",
+    "url": "https://github.com/chartjs/Chart.js/commit/a86c47cf480e8d86ea03a121e9b6552a17aae41d",
+    "author": "etimberg",
+    "time": "10/14/16 05:36 PM",
+    "refactorings": [{
+        "type": "Extract Method",
+        "description": "Extract Method private handleEvent(e) extracted from public eventHandler(e) in class core.controller",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private handleEvent(e) from class core.legend",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private handleEvent(e) extracted from public eventHandler(e) in class core.controller & moved to class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method private getAveragePosition(elements) from class core.tooltip to public average(elements) from class core.tooltip.Chart.Tooltip.positioners",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 36,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "b39c0e1f93518f2dcb1d1cc49ff04cff36d34a46",
+    "url": "https://github.com/chartjs/Chart.js/commit/b39c0e1f93518f2dcb1d1cc49ff04cff36d34a46",
+    "author": "etimberg",
+    "time": "12/2/16 07:56 AM",
+    "refactorings": [{
+        "type": "Extract Method",
+        "description": "Extract Method private parseFontOptions(options) extracted from public calculateTickRotation() in class core.scale",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private parseFontOptions(options) extracted from public fit() in class core.scale",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private parseFontOptions(options) extracted from public fit() in class core.scale",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable tickFontSize : Inferred to getValueOrDefault : Inferred in method private parseFontOptions(options) from class core.scale",
+        "comment": "getValueOrDefault is a helper function reference",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable tickFontSize : Inferred to getValueOrDefault : Inferred in method private parseFontOptions(options) from class core.scale",
+        "comment": "getValueOrDefault is a helper function reference",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable scaleLabelFontSize : Inferred to getValueOrDefault : Inferred in method private parseFontOptions(options) from class core.scale",
+        "comment": "getValueOrDefault is a helper function reference",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private handleMargins() extracted from public fit() in class core.scale",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable labelRotation : Inferred in method public calculateTickRotation() from class core.scale",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Merge Conditional",
+        "description": "Merge Conditional [if(me.isHorizontal()), if(me.options.display)] to if(me.options.display && me.isHorizontal()) in method public calculateTickRotation() from class core.scale",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable optionTicks : Inferred to tickOpts : Inferred in method public calculateTickRotation() from class core.scale",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable angleRadians : Inferred in method public fit() from class core.scale",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable firstTick : Inferred in method public fit() from class core.scale",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable lastTick : Inferred in method public fit() from class core.scale",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private parseFontOptions(options) extracted from public draw(chartArea) in class core.scale",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable angleRadians : Inferred in method public calculateTickRotation() from class core.scale",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 37,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "b64cab004669a010025e4641eb7f359c4035f6b9",
+    "url": "https://github.com/chartjs/Chart.js/commit/b64cab004669a010025e4641eb7f359c4035f6b9",
+    "author": "mjeanroy",
+    "time": "10/4/16 02:10 PM",
+    "refactorings": [{
+        "type": "Extract Method",
+        "description": "Extract Method public drawBackground(pt, vm, ctx, tooltipSize, opacity) extracted from public draw() in class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 38,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "b92b256872e9d01ef56c9b8d4440cda784662fe0",
+    "url": "https://github.com/chartjs/Chart.js/commit/b92b256872e9d01ef56c9b8d4440cda784662fe0",
+    "author": "simonbrunel",
+    "time": "3/3/17 06:49 AM",
+    "refactorings": [{
+        "type": "Extract Method",
+        "description": "Extract Method private advance(count) extracted from public startDigest() in class core.animation",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable animations : Inferred in method private advance(count) from class core.animation",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter animationWrapper : Inferred to animation : Inferred in method public cancelAnimation(chart) from class core.animation",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private startDigest() from class core.animation",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter animation : Inferred in method private onComplete(animation) from class core.controller.render",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public helpers.callCallback(fn, args, _tArg) renamed to public helpers.callback(fn, args, thisArg) in class core.helpers",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter _tArg : Inferred to thisArg : Inferred in method public helpers.callback(fn, args, thisArg) from class core.helpers",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 39,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "c216c0af769c9b12bad39b5b889867d7294dee07",
+    "url": "https://github.com/chartjs/Chart.js/commit/c216c0af769c9b12bad39b5b889867d7294dee07",
+    "author": "simonbrunel",
+    "time": "3/4/17 11:39 AM",
+    "refactorings": [{
+        "type": "Rename Parameter",
+        "description": "Rename Parameter config : Inferred to karma : Inferred in method public module.exports(karma) from class karma.conf",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Class Access Modifier",
+        "description": "Change Class Access Modifier public to private in class jasmine.context.Context",
+        "comment": "Class Context was already local to its file",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method private Context() renamed to public constructor() in class jasmine.context.Context",
+        "comment": "The constructor is the same function",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier private to public in method public constructor() from class jasmine.context.Context",
+        "comment": "The constructor is the same function",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move And Rename Class",
+        "description": "Move And Rename Class mockContext.__module__ moved and renamed to jasmine.context.Context",
+        "comment": "Only class Context moved to jasmine.context. The rest of mockContext moved to three other files",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Source Folder",
+        "description": "Move Source Folder test to test/specs",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class defaultConfig.tests.__module__ moved to global.defaults.tests.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class mockContext.Context moved to jasmine.context.Context",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public createMockContext() from class mockContext to private createMockContext() from class jasmine.index",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private toBeCloseToPixel() from class mockContext to private toBeCloseToPixel() from class jasmine.matchers",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private toEqualOneOf() from class mockContext to private toEqualOneOf() from class jasmine.matchers",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private toBeValidChart() from class mockContext to private toBeValidChart() from class jasmine.matchers",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private toBeChartOfSize() from class mockContext to private toBeChartOfSize() from class jasmine.matchers",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private acquireChart(config, options) from class mockContext to private acquireChart(config, options) from class jasmine.utils",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private injectCSS(css) from class mockContext to private injectCSS(css) from class jasmine.utils",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 40,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "ce27fe5ea6040523a61cef198ccc1e866d07ad82",
+    "url": "https://github.com/chartjs/Chart.js/commit/ce27fe5ea6040523a61cef198ccc1e866d07ad82",
+    "author": "simonbrunel",
+    "time": "1/7/18 05:38 PM",
+    "refactorings": [{
+        "type": "Move Class",
+        "description": "Move Class core.layoutService.__module__ moved to core.layout.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Replace Variable With Attribute",
+        "description": "Replace Variable With Attribute layout : Inferred to layout : Inferred in method public module.exports(Chart) from class plugin.legend",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Replace Variable With Attribute",
+        "description": "Replace Variable With Attribute layout : Inferred to layout : Inferred in method public module.exports(Chart) from class plugin.title",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 41,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "d09a17a2b163df7280491ad6c5999d81e892f537",
+    "url": "https://github.com/chartjs/Chart.js/commit/d09a17a2b163df7280491ad6c5999d81e892f537",
+    "author": "etimberg",
+    "time": "9/24/16 04:56 PM",
+    "refactorings": [{
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public linear(generationOptions, dataRange) extracted from public buildTicks() in class scale.linearbase & moved to class core.ticks",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public logarithmic(generationOptions, dataRange) extracted from public buildTicks() in class scale.logarithmic & moved to class core.ticks",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method public callback(value) from class core.scale to public values(value) from class core.ticks",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method public callback(tickValue, index, ticks) from class scale.linear to public linear(tickValue, index, ticks) from class core.ticks",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method public callback(value, index, arr) from class scale.logarithmic to public logarithmic(tickValue, index, ticks) from class core.ticks",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 42,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "d21a853f30a87a4cb0fe6c6f2bb39320c0404c19",
+    "url": "https://github.com/chartjs/Chart.js/commit/d21a853f30a87a4cb0fe6c6f2bb39320c0404c19",
+    "author": "etimberg",
+    "time": "10/9/16 12:26 PM",
+    "refactorings": [{
+        "type": "Extract Method",
+        "description": "Extract Method private getBaseModel(tooltipOpts) extracted from public initialize() in class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter vm : Inferred to model : Inferred in method private getTooltipSize(tooltip, model) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter tooltip : Inferred in method private getTooltipSize(tooltip, model) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public getTooltipSize(vm) from class core.tooltip to private getTooltipSize(tooltip, model) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable xAlign : Inferred in method private determineAlignment(tooltip, size) from class core.tooltip",
+        "comment": "xAlign = 'center' is a new initial value, and replaces model.xAlign",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable yAlign : Inferred in method private determineAlignment(tooltip, size) from class core.tooltip",
+        "comment": "yAlign = 'center' is a new initial value, and replaces model.yAlign",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Parameterize Variable",
+        "description": "Parameterize Variable me : Inferred to tooltip : Inferred in method private determineAlignment(tooltip, size) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public determineAlignment(size) from class core.tooltip to private determineAlignment(tooltip, size) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable x : Inferred in method private getBackgroundPoint(vm, size, alignment) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable y : Inferred in method private getBackgroundPoint(vm, size, alignment) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter alignment : Inferred in method private getBackgroundPoint(vm, size, alignment) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public getBackgroundPoint(vm, size) from class core.tooltip to private getBackgroundPoint(vm, size, alignment) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private getTooltipSize(tooltip, model) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private determineAlignment(tooltip, size) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier public to private in method private getBackgroundPoint(vm, size, alignment) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 43,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "d2846864527898225bb8061cf24793101ef98dbf",
+    "url": "https://github.com/chartjs/Chart.js/commit/d2846864527898225bb8061cf24793101ef98dbf",
+    "author": "simonbrunel",
+    "time": "4/2/18 04:55 AM",
+    "refactorings": [{
+        "type": "Move Attribute",
+        "description": "Move Attribute private defaults : Inferred from class core.animation to private defaults : Inferred from class core.animations",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Attribute",
+        "description": "Move Attribute private helpers : Inferred from class core.animation to private helpers : Inferred from class core.animations",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Class",
+        "description": "Extract Class core.animations.__module__ from class core.animation.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public addAnimation(chart, animation, duration, lazy) from class core.animation to public addAnimation(chart, animation, duration, lazy) from class core.animations",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public cancelAnimation(chart) from class core.animation to public cancelAnimation(chart) from class core.animations",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public requestAnimationFrame() from class core.animation to public requestAnimationFrame() from class core.animations",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private startDigest() from class core.animation to private startDigest() from class core.animations",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private advance(count) from class core.animation to private advance(count) from class core.animations",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 44,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "d81afc8b5a0f4f27d9d81f1dd748a7a01e7365c0",
+    "url": "https://github.com/chartjs/Chart.js/commit/d81afc8b5a0f4f27d9d81f1dd748a7a01e7365c0",
+    "author": "benmccann",
+    "time": "10/9/17 09:54 AM",
+    "refactorings": [{
+        "type": "Rename Method",
+        "description": "Rename Method private determineUnit(minUnit, min, max, capacity) renamed to private determineUnitForAutoTicks(minUnit, min, max, capacity) in class scale.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter formatOverride : Inferred in method private tickFormatFunction(tick, index, ticks, formatOverride) from class scale.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable capacity : Inferred in method public buildTicks() from class scale.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable majorUnit : Inferred in method public buildTicks() from class scale.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Localize Parameter",
+        "description": "Localize Parameter minor : Inferred to minor : Inferred in method private generate(min, max, capacity, options) from class scale.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Localize Parameter",
+        "description": "Localize Parameter major : Inferred to major : Inferred in method private generate(min, max, capacity, options) from class scale.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 45,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "ec7b87d69c6168d25166784796f8026b2cb5715e",
+    "url": "https://github.com/chartjs/Chart.js/commit/ec7b87d69c6168d25166784796f8026b2cb5715e",
+    "author": "etimberg",
+    "time": "6/12/15 08:50 PM",
+    "refactorings": [{
+        "type": "Move Method",
+        "description": "Move Method public calculateBaseWidth() from class chart.bar to public calculateBaseWidth() from class scale.category",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public calculateBarWidth(datasetCount) from class chart.bar to public calculateBarWidth(datasetCount) from class scale.category",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method public calculateBarX(datasetCount, datasetIndex, elementIndex) from class chart.bar to public calculateBarX(datasetCount, datasetIndex, elementIndex) from class scale.category",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 46,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "ecc35c527b8d91c2bdbc2cdc97ef667adfe7e3a3",
+    "url": "https://github.com/chartjs/Chart.js/commit/ecc35c527b8d91c2bdbc2cdc97ef667adfe7e3a3",
+    "author": "etimberg",
+    "time": "12/21/16 10:22 AM",
+    "refactorings": [{
+        "type": "Extract Variable",
+        "description": "Extract Variable chartEvent : Inferred in method public eventHandler(e) from class core.controller",
+        "comment": "e is passed to createEvent(), which returns a new event",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private getRelativePosition(e, chart) extracted from public module.exports(Chart) in class core.interaction",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private getRelativePosition(e, chart) extracted from public module.exports(Chart) in class core.interaction",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private getRelativePosition(e, chart) extracted from public module.exports(Chart) in class core.interaction",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private getRelativePosition(e, chart) extracted from public module.exports(Chart) in class core.interaction",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private getRelativePosition(e, chart) extracted from public module.exports(Chart) in class core.interaction",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private getRelativePosition(e, chart) extracted from public module.exports(Chart) in class core.interaction",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private getRelativePosition(e, chart) extracted from private indexMode(chart, e, options) in class core.interaction",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private readUsedSize(element, property) from class core.controller to private readUsedSize(element, property) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private initCanvas(canvas, config) from class core.controller to private initCanvas(canvas, config) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Localize Parameter",
+        "description": "Localize Parameter canvas : Inferred to canvas : Inferred in method public releaseContext(context) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter context : Inferred in method public releaseContext(context) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method private releaseCanvas(canvas) from class core.controller to public releaseContext(context) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private acquireContext(item, config) from class core.controller to public acquireContext(item, config) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier private to public in method public releaseContext(context) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Change Method Access Modifier",
+        "description": "Change Method Access Modifier private to public in method public acquireContext(item, config) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 47,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "f3816b560c0cec6736b47c456c473e46bdc56498",
+    "url": "https://github.com/chartjs/Chart.js/commit/f3816b560c0cec6736b47c456c473e46bdc56498",
+    "author": "simonbrunel",
+    "time": "3/25/17 01:28 PM",
+    "refactorings": [{
+        "type": "Move Class",
+        "description": "Move Class core.legend.__module__ moved to plugin.legend.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class core.title.__module__ moved to plugin.legend.__module__",
+        "comment": "core.title moved only to plugin.title",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class core.title.__module__ moved to plugin.title.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class core.title.tests.__module__ moved to plugin.title.tests.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class core.legend.tests.__module__ moved to plugin.legend.tests.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 48,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "f97cab12b1c4db4d5782d92f95e362093ad31860",
+    "url": "https://github.com/chartjs/Chart.js/commit/f97cab12b1c4db4d5782d92f95e362093ad31860",
+    "author": "marcelotedeschi",
+    "time": "2/24/17 07:27 PM",
+    "refactorings": [{
+        "type": "Remove Parameter",
+        "description": "Remove Parameter opacity : Inferred in method public drawCaret(tooltipPoint, size, opacity) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method public getCaretPosition(tooltipPoint, size, vm) extracted from public drawCaret(tooltipPoint, size, opacity) in class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
+}, {
+    "id": 49,
+    "repository": "https://github.com/chartjs/Chart.js.git",
+    "sha1": "fb3ea03440769a267880ba8721d14a3939792718",
+    "url": "https://github.com/chartjs/Chart.js/commit/fb3ea03440769a267880ba8721d14a3939792718",
+    "author": "simonbrunel",
+    "time": "1/8/18 05:48 AM",
+    "refactorings": [{
+        "type": "Replace Variable With Attribute",
+        "description": "Replace Variable With Attribute plugins : Inferred to plugins : Inferred in method public module.exports(Chart) from class core.controller",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Move Class",
+        "description": "Move Class core.plugin.__module__ moved to core.plugins.__module__",
+        "comment": "Missed by RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "JSDiffer",
+        "validators": "Claude"
+    }],
+    "refDiffExecutionTime": 0
 }]

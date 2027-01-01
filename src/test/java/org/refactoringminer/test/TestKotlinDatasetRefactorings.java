@@ -93,6 +93,6 @@ public class TestKotlinDatasetRefactorings {
 					.or(Refactorings.ReplacePropertyWithMethod.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareKotlinRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(2210, 2, 0);
+		test.assertExpectationsWithGitHubAPI(2213, 2, 0);
 	}
 }

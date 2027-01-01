@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import org.apache.commons.lang3.StringUtils;
 import org.refactoringminer.api.Refactoring;
 import org.refactoringminer.api.RefactoringMinerTimedOutException;
 
@@ -30,12 +31,14 @@ import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.BodyVocabulary;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
+import gr.uom.java.xmi.decomposition.ComprehensionExpression;
 import gr.uom.java.xmi.decomposition.CompositeStatementObjectMapping;
 import gr.uom.java.xmi.decomposition.JsxElement;
 import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.LeafExpression;
 import gr.uom.java.xmi.decomposition.LeafMapping;
 import gr.uom.java.xmi.decomposition.MethodReference;
+import gr.uom.java.xmi.decomposition.ObjectCreation;
 import gr.uom.java.xmi.decomposition.OperationInvocation;
 import gr.uom.java.xmi.decomposition.ReplacementUtil;
 import gr.uom.java.xmi.decomposition.StatementObject;
@@ -462,27 +465,99 @@ public class ExtractOperationDetection {
 			}
 			String returnedExpression = returnStatement ? s.substring(LANG2.RETURN_SPACE.length(), s.length()-LANG2.STATEMENT_TERMINATION.length()) : s;
 			List<LeafExpression> expressions2 = leaf2.findExpression(returnedExpression);
-			if(expressions2.isEmpty()) {
-				continue;
-			}
-			String expression = returnedExpression;
-			if(operationBodyMapper.getParameterToArgumentMap2().isPresent()) {
-				for(Map.Entry<String, String> entry : operationBodyMapper.getParameterToArgumentMap2().get().entrySet()) {
-					if(!entry.getKey().equals(entry.getValue())) {
-						expression = ReplacementUtil.performReplacement(expression, entry.getKey(), entry.getValue());
+			if(!expressions2.isEmpty()) {
+				String expression = withArguments(returnedExpression, operationBodyMapper);
+				for(AbstractCodeMapping mapping : mapper.getMappings()) {
+					if(containsCall(mapping.getFragment2(), addedOperationInvocation)) {
+						List<LeafExpression> expressions1 = findExpression(mapping.getFragment1(), expression);
+						if(expressions1.size() > findExpression(mapping.getFragment2(), expression).size()) {
+							operationBodyMapper.addMapping(new LeafMapping(expressions1.get(0), expressions2.get(0), mapper.getContainer1(), addedOperation));
+							return;
+						}
 					}
 				}
 			}
-			for(AbstractCodeMapping mapping : mapper.getMappings()) {
-				if(containsCall(mapping.getFragment2(), addedOperationInvocation)) {
-					List<LeafExpression> expressions1 = findExpression(mapping.getFragment1(), expression);
-					if(expressions1.size() > findExpression(mapping.getFragment2(), expression).size()) {
-						operationBodyMapper.addMapping(new LeafMapping(expressions1.get(0), expressions2.get(0), mapper.getContainer1(), addedOperation));
-						return;
+			LeafMapping mapping = mapReturnedCallReplacedWithCall(operationBodyMapper, leaf2, addedOperation, addedOperationInvocation);
+			if(mapping != null) {
+				operationBodyMapper.addMapping(mapping);
+				return;
+			}
+		}
+	}
+
+	//the call replaces a call or comprehension with other arguments or elements, which the added operation returns, i.e., this.offset = min(offset, data.length) -> this.offset = minPosLen(data, offset)
+	//with return Math.min(defaultValue, data.length); in minPosLen(data, defaultValue) (commons-io c070fefb)
+	private LeafMapping mapReturnedCallReplacedWithCall(UMLOperationBodyMapper operationBodyMapper, AbstractCodeFragment leaf2, UMLOperation addedOperation, AbstractCall addedOperationInvocation) {
+		AbstractCall creation = leaf2.creationCoveringEntireFragment();
+		AbstractCall returnedCall = creation != null ? creation : leaf2.invocationCoveringEntireFragment();
+		ComprehensionExpression returnedComprehension = leaf2.comprehensionCoveringEntireFragment();
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			if(containsCall(mapping.getFragment2(), addedOperationInvocation)) {
+				if(returnedCall != null) {
+					String receiver = returnedCall.getExpression() != null ? withArguments(returnedCall.getExpression(), operationBodyMapper) : null;
+					List<AbstractCall> calls1 = findCalls(mapping.getFragment1(), returnedCall, receiver);
+					if(calls1.size() > findCalls(mapping.getFragment2(), returnedCall, receiver).size()) {
+						return new LeafMapping(calls1.get(0).asLeafExpression(), returnedCall.asLeafExpression(), mapper.getContainer1(), addedOperation);
+					}
+				}
+				if(returnedComprehension != null) {
+					List<ComprehensionExpression> comprehensions1 = findComprehensions(mapping.getFragment1(), returnedComprehension);
+					if(comprehensions1.size() > findComprehensions(mapping.getFragment2(), returnedComprehension).size()) {
+						return new LeafMapping(comprehensions1.get(0).asLeafExpression(), returnedComprehension.asLeafExpression(), mapper.getContainer1(), addedOperation);
 					}
 				}
 			}
 		}
+		return null;
+	}
+
+	//the expression of the added operation with the arguments of its call in place of its parameters
+	private static String withArguments(String expression, UMLOperationBodyMapper operationBodyMapper) {
+		if(operationBodyMapper.getParameterToArgumentMap2().isPresent()) {
+			for(Map.Entry<String, String> entry : operationBodyMapper.getParameterToArgumentMap2().get().entrySet()) {
+				if(!entry.getKey().equals(entry.getValue())) {
+					expression = ReplacementUtil.performReplacement(expression, entry.getKey(), entry.getValue());
+				}
+			}
+		}
+		return expression;
+	}
+
+	private static List<? extends AbstractCodeFragment> ownFragments(AbstractCodeFragment fragment) {
+		return fragment instanceof CompositeStatementObject composite ? composite.getExpressions() : List.of(fragment);
+	}
+
+	private static List<AbstractCall> findCalls(AbstractCodeFragment fragment, AbstractCall call, String receiver) {
+		List<AbstractCall> calls = new ArrayList<>();
+		for(AbstractCodeFragment ownFragment : ownFragments(fragment)) {
+			for(AbstractCall other : call instanceof ObjectCreation ? ownFragment.getCreations() : ownFragment.getMethodInvocations()) {
+				if(other.identicalName(call) && sameReceiver(other.getExpression(), receiver, fragment.getLANG())) {
+					calls.add(other);
+				}
+			}
+		}
+		return calls;
+	}
+
+	//this.cache and cache, or Math and the receiver omitted by a static import of min
+	private static boolean sameReceiver(String receiver1, String receiver2, Constants LANG) {
+		if(receiver1 == null || receiver2 == null) {
+			String receiver = receiver1 == null ? receiver2 : receiver1;
+			return receiver == null || receiver.equals(LANG.THIS) || (Character.isUpperCase(receiver.charAt(0)) && !receiver.contains("("));
+		}
+		return StringUtils.removeStart(receiver1, LANG.THIS_DOT).equals(StringUtils.removeStart(receiver2, LANG.THIS_DOT));
+	}
+
+	private static List<ComprehensionExpression> findComprehensions(AbstractCodeFragment fragment, ComprehensionExpression comprehension) {
+		List<ComprehensionExpression> comprehensions = new ArrayList<>();
+		for(AbstractCodeFragment ownFragment : ownFragments(fragment)) {
+			for(ComprehensionExpression other : ownFragment.getComprehensions()) {
+				if(other.equalClauses(comprehension)) {
+					comprehensions.add(other);
+				}
+			}
+		}
+		return comprehensions;
 	}
 
 	private static boolean constant(AbstractCodeFragment fragment) {

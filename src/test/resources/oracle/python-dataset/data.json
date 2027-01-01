@@ -1747,6 +1747,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public entropy(rvs, dist, crvs, rv_names) extracted from public coinformation(dist, rvs, crvs, rv_names) in class algorithms.coinformation.__module__ & moved to class algorithms.coinformation.__module__.coinformation",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
     }],
     "refDiffExecutionTime": 0
 }, {

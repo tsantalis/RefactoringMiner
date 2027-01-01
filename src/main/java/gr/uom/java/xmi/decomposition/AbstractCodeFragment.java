@@ -626,7 +626,7 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 			statement = withoutCoveringCast(statement.substring(0, statement.length() - termination.length()), getCastExpressions()) + termination;
 		}
 		if(LANG.equals(Constants.RUST)) {
-			statement = withoutLetAndTry(statement);
+			statement = withoutLetTryAndAwait(statement);
 		}
 		for(AbstractCall invocation : getMethodInvocations()) {
 			String methodInvocation = invocation.getString();
@@ -826,7 +826,7 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 
 	//the call of a Rust statement without the operator returning early its error, and without the let declaring no variable, i.e., tester.run::<()>(code)?; and let () = tester.run(code)?; (nushell de4d33d4),
 	//or the call whose error is handled by a condition instead, i.e., let Err(e) = task_repo::set_bookmark(self.conn, id, &bookmark) (overseer eada56e9)
-	private String withoutLetAndTry(String statement) {
+	private String withoutLetTryAndAwait(String statement) {
 		if(statement.startsWith(Constants.RUST_UNIT_LET)) {
 			statement = statement.substring(Constants.RUST_UNIT_LET.length());
 		}
@@ -834,7 +834,13 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 			statement = statement.substring(statement.indexOf(LANG.ASSIGNMENT) + LANG.ASSIGNMENT.length());
 		}
 		String suffix = Constants.RUST_TRY + LANG.STATEMENT_TERMINATION;
-		return statement.endsWith(suffix) ? statement.substring(0, statement.length() - suffix.length()) + LANG.STATEMENT_TERMINATION : statement;
+		if(statement.endsWith(suffix)) {
+			statement = statement.substring(0, statement.length() - suffix.length()) + LANG.STATEMENT_TERMINATION;
+		}
+		//the awaited call, i.e., asyncify(task).await; or asyncify(task).await as the value of a block (tokio c637f6e7)
+		String termination = statement.endsWith(LANG.STATEMENT_TERMINATION) ? LANG.STATEMENT_TERMINATION : "";
+		suffix = Constants.RUST_AWAIT + termination;
+		return statement.endsWith(suffix) ? statement.substring(0, statement.length() - suffix.length()) + termination : statement;
 	}
 
 	//the expression of the cast that covers the entire expression, i.e., field.get(null) for field.get(null) as Listener, otherwise the expression itself
@@ -860,6 +866,9 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 			if(initializer.equals(expression))
 				return true;
 			if(initializer.equals(AWAIT + expression)) {
+				return true;
+			}
+			if(LANG.equals(Constants.RUST) && initializer.equals(expression + Constants.RUST_AWAIT)) {
 				return true;
 			}
 			//the TypeScript non-null assertion is erased at runtime, i.e., this.getLast("result")!

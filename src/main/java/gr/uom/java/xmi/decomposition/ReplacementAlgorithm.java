@@ -669,7 +669,7 @@ public class ReplacementAlgorithm {
 		String initializer = statement.getString().substring(statement.getString().indexOf(LANG.ASSIGNMENT) + LANG.ASSIGNMENT.length()).trim();
 		initializer = StringUtils.removeEnd(initializer, LANG.STATEMENT_TERMINATION.trim());
 		if(LANG.equals(Constants.RUST)) {
-			initializer = StringUtils.removeEnd(initializer, Constants.RUST_TRY);
+			initializer = StringUtils.removeEnd(StringUtils.removeEnd(initializer, Constants.RUST_TRY), Constants.RUST_AWAIT);
 		}
 		return StringUtils.removeStart(initializer, AbstractCodeFragment.AWAIT);
 	}

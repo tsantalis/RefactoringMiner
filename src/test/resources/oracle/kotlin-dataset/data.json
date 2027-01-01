@@ -711,6 +711,27 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private createTaskLocalDataSource(context Context) : TasksDataSource extracted from private createTasksRepository(context Context) : TasksRepository in class com.example.android.architecture.blueprints.todoapp.ServiceLocator",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private createDataBase(context Context) : ToDoDatabase extracted from private createTasksRepository(context Context) : TasksRepository in class com.example.android.architecture.blueprints.todoapp.ServiceLocator",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable result : Inferred in method private createDataBase(context Context) : ToDoDatabase from class com.example.android.architecture.blueprints.todoapp.ServiceLocator",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
     }],
     "refDiffExecutionTime": 0
 }, {

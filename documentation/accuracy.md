@@ -149,8 +149,8 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3628  | 26  | 50  | 0.993  | 0.986|
-|Extract Method|378  |  1  |  4  | 0.997  | 0.990|
+|**Total**|3629  | 26  | 49  | 0.993  | 0.987|
+|Extract Method|379  |  1  |  3  | 0.997  | 0.992|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
 |Move Attribute|80  |  0  |  2  | 1.000  | 0.976|
 |Move And Rename Attribute| 7  |  0  |  1  | 1.000  | 0.875|
@@ -240,7 +240,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1336  | 17  | 10  | 0.987  | 0.993|
+|**Total**|1337  | 17  | 10  | 0.987  | 0.993|
 |Extract Method|38  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|16  |  0  |  1  | 1.000  | 0.941|
 |Move Attribute| 7  |  0  |  0  | 1.000  | 1.000|
@@ -257,7 +257,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 |Extract Superclass| 4  |  0  |  0  | 1.000  | 1.000|
 |Extract Subclass| 2  |  0  |  0  | 1.000  | 1.000|
 |Extract Class| 3  |  0  |  0  | 1.000  | 1.000|
-|Extract And Move Method|19  |  0  |  0  | 1.000  | 1.000|
+|Extract And Move Method|20  |  0  |  0  | 1.000  | 1.000|
 |Extract Variable|77  |  2  |  0  | 0.975  | 1.000|
 |Inline Variable|21  |  2  |  0  | 0.913  | 1.000|
 |Rename Variable|139  |  1  |  0  | 0.993  | 1.000|
@@ -317,8 +317,8 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2210  |  2  |  0  | 0.999  | 1.000|
-|Extract Method|11  |  0  |  0  | 1.000  | 1.000|
+|**Total**|2213  |  2  |  0  | 0.999  | 1.000|
+|Extract Method|13  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|43  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute|55  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Attribute| 3  |  0  |  0  | 1.000  | 1.000|
@@ -340,7 +340,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Move And Inline Method|28  |  0  |  0  | 1.000  | 1.000|
 |Rename Package| 3  |  0  |  0  | 1.000  | 1.000|
 |Move Package| 5  |  0  |  0  | 1.000  | 1.000|
-|Extract Variable|18  |  0  |  0  | 1.000  | 1.000|
+|Extract Variable|19  |  0  |  0  | 1.000  | 1.000|
 |Extract Attribute| 2  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|19  |  0  |  0  | 1.000  | 1.000|
 |Inline Attribute| 3  |  0  |  0  | 1.000  | 1.000|
@@ -474,7 +474,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2616  | 150  | 185  | 0.946  | 0.934|
+|**Total**|2616  | 150  | 184  | 0.946  | 0.934|
 |Extract Method|97  |  2  |  6  | 0.980  | 0.942|
 |Rename Class|31  |  5  |  2  | 0.861  | 0.939|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -495,7 +495,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 |Extract Superclass|20  |  2  |  1  | 0.909  | 0.952|
 |Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|19  |  1  |  4  | 0.950  | 0.826|
-|Extract And Move Method|80  |  4  | 11  | 0.952  | 0.879|
+|Extract And Move Method|80  |  4  | 10  | 0.952  | 0.889|
 |Move And Inline Method| 4  |  0  |  2  | 1.000  | 0.667|
 |Extract Variable|40  |  5  |  3  | 0.889  | 0.930|
 |Extract Attribute|14  |  0  |  2  | 1.000  | 0.875|
@@ -563,8 +563,8 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1398  | 80  | 39  | 0.946  | 0.973|
-|Extract Method|115  |  1  | 16  | 0.991  | 0.878|
+|**Total**|1400  | 80  | 37  | 0.946  | 0.974|
+|Extract Method|117  |  1  | 14  | 0.992  | 0.893|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
 |Move And Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
@@ -644,8 +644,8 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|706  | 50  | 84  | 0.934  | 0.894|
-|Extract Method|521  | 31  | 50  | 0.944  | 0.912|
+|**Total**|711  | 50  | 79  | 0.934  | 0.900|
+|Extract Method|526  | 31  | 45  | 0.944  | 0.921|
 |Inline Method|55  | 10  | 12  | 0.846  | 0.821|
 |Extract And Move Method|117  |  6  | 16  | 0.951  | 0.880|
 |Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
@@ -654,8 +654,8 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|240  | 26  | 18  | 0.902  | 0.930|
-|Extract Method|184  | 16  | 12  | 0.920  | 0.939|
+|**Total**|241  | 26  | 17  | 0.903  | 0.934|
+|Extract Method|185  | 16  | 11  | 0.920  | 0.944|
 |Extract And Move Method|27  |  4  |  1  | 0.871  | 0.964|
 |Inline Method|23  |  6  |  3  | 0.793  | 0.885|
 |Move And Inline Method| 6  |  0  |  2  | 1.000  | 0.750|
@@ -664,8 +664,8 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|103  |  7  | 13  | 0.936  | 0.888|
-|Extract Method|84  |  5  |  7  | 0.944  | 0.923|
+|**Total**|105  |  7  | 11  | 0.938  | 0.905|
+|Extract Method|86  |  5  |  5  | 0.945  | 0.945|
 |Extract And Move Method|11  |  1  |  4  | 0.917  | 0.733|
 |Inline Method| 8  |  0  |  1  | 1.000  | 0.889|
 |Move And Inline Method| 0  |  1  |  1  | 0.000  | 0.000|
@@ -684,8 +684,8 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|200  |  1  | 30  | 0.995  | 0.870|
-|Extract Method|114  |  1  | 16  | 0.991  | 0.877|
+|**Total**|202  |  1  | 28  | 0.995  | 0.878|
+|Extract Method|116  |  1  | 14  | 0.991  | 0.892|
 |Extract And Move Method|69  |  0  |  8  | 1.000  | 0.896|
 |Inline Method|14  |  0  |  4  | 1.000  | 0.778|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|

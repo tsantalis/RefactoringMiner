@@ -12274,14 +12274,6 @@
       },
       {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method protected SetHatDirection(hatNumber uint, hatDirection HatDirection) extracted from private OnDirectionPress(ev ActionsController.DirectionActionsPress) in class EVRC.VirtualJoystickButtons & moved to class EVRC.VirtualControlButtons",
-        "comment": "[ISSUE-53]",
-        "validation": "TP",
-        "detectionTools": "Manual",
-        "validators": "Nikos"
-      },
-      {
-        "type": "Extract And Move Method",
         "description": "Extract And Move Method protected SetHatDirection(hatNumber uint, hatDirection HatDirection) : void extracted from private OnDirectionPress(ev ActionsController.DirectionActionsPress) : void in class EVRC.VirtualJoystickButtons & moved to class EVRC.VirtualControlButtons",
         "comment": null,
         "validation": "TP",

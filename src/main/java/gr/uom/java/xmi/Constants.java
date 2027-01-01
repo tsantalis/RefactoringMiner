@@ -301,6 +301,8 @@ public enum Constants {
 	public static final String CSHARP_OBJECT = "object";
 	//the operator returning early the error of a Rust expression, i.e., self.flush()?;
 	public static final String RUST_TRY = "?";
+	//the operator waiting for the result of an async call, i.e., asyncify(task).await
+	public static final String RUST_AWAIT = ".await";
 	//the Rust let that declares no variable, but only states that its value is the unit value, i.e., let () = tester.run(code)?;
 	public static final String RUST_UNIT_LET = "let () = ";
 	//the Rust condition handling only the error of its value, i.e., if let Err(e) = task_repo::set_bookmark(id, &bookmark)

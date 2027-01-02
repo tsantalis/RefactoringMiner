@@ -579,6 +579,13 @@
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable numSteps : Inferred in method private determineStepSize(min, max, unit, maxTicks) from class scale.time",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
         "type": "Change Method Access Modifier",
         "description": "Change Method Access Modifier public to private in method private parseTime(axis, label) from class scale.time",
         "comment": null,

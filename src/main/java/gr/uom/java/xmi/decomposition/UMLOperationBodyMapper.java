@@ -23,6 +23,7 @@ import static gr.uom.java.xmi.ModuleContainer.*;
 import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.findReplacementsWithExactMatching;
 import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.isStreamOperation;
 import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.processLambdas;
+import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.sameLoopTraversal;
 import static gr.uom.java.xmi.decomposition.ReplacementUtil.isDefaultValue;
 import static gr.uom.java.xmi.decomposition.StringBasedHeuristics.*;
 import static gr.uom.java.xmi.diff.UMLClassBaseDiff.matchParamsWithReplacements;
@@ -14765,7 +14766,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					return (double)mappedLeavesSize/(double)max;
 				}
 				//the header of a block with braces is no evidence without any mapped statement in its body, i.e., { and unsafe {
-				if(comp1.getString().equals(comp2.getString()) &&
+				if((comp1.getString().equals(comp2.getString()) || sameLoopTraversal(comp1, comp2, container1, container2, LANG1, LANG2)) &&
 						!comp1.getLocationInfo().getCodeElementType().isBlockWithBraces() &&
 						(!comp1.getLocationInfo().getCodeElementType().equals(CodeElementType.FINALLY_BLOCK) ||
 								(comp1.getLocationInfo().getCodeElementType().equals(CodeElementType.FINALLY_BLOCK) && blocksWithMappedTryContainer)) &&

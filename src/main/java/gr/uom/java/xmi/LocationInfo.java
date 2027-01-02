@@ -37,6 +37,7 @@ import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsSetterSignature;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsCallSignatureDecl;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsConstructSignatureDecl;
 import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstVarDecl;
+import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstForStmt;
 import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstFnDecl;
 import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstClassDecl;
 import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstTsInterfaceDecl;
@@ -266,6 +267,23 @@ public class LocationInfo {
 				this.endLine = computeLine(fileContent, Math.max(this.startOffset, end - 1));
 			}
 		}
+		if(node instanceof Swc4jAstVarDecl declaration && declaration.getParent() instanceof Swc4jAstForStmt) {
+			int end = afterSemicolon(fileContent, this.endOffset);
+			if(end != this.endOffset) {
+				this.endOffset = end;
+				this.length = end - this.startOffset;
+				this.endLine = computeLine(fileContent, end - 1);
+			}
+		}
+	}
+
+	//the declaration in the header of a loop ends after its ; as in the AST, i.e., let i = 0; in for (let i = 0; i < n; i++)
+	private static int afterSemicolon(String content, int end) {
+		int position = end;
+		while(position < content.length() && Character.isWhitespace(content.charAt(position))) {
+			position++;
+		}
+		return position < content.length() && content.charAt(position) == ';' ? position + 1 : end;
 	}
 
 	//the ambient declarations start after declare, as in the AST, where declare is a sibling, i.e., declare interface A {}

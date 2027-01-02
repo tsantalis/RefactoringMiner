@@ -400,11 +400,11 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 **File**: [data.json](https://github.com/tsantalis/RefactoringMiner/blob/master/src/test/resources/oracle/javascript-dataset/data.json)
 
 The original benchmark has been extended by adding newly supported refactoring types by RefactoringMiner.
-As of **December 31, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **January 1, 2027** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|278  | 12  | 34  | 0.959  | 0.891|
+|**Total**|279  | 12  | 34  | 0.959  | 0.891|
 |Extract Method|41  |  0  |  1  | 1.000  | 0.976|
 |Rename Class| 1  |  0  |  1  | 1.000  | 0.500|
 |Move Attribute| 2  |  0  |  0  | 1.000  | 1.000|
@@ -415,7 +415,7 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 |Move And Rename Class| 1  |  1  |  0  | 0.500  | 1.000|
 |Extract Class| 1  |  0  |  0  | 1.000  | 1.000|
 |Extract And Move Method| 2  |  0  |  2  | 1.000  | 0.500|
-|Extract Variable|29  |  4  |  1  | 0.879  | 0.967|
+|Extract Variable|30  |  4  |  1  | 0.882  | 0.968|
 |Inline Variable|14  |  0  |  1  | 1.000  | 0.933|
 |Rename Variable|37  |  2  |  0  | 0.949  | 1.000|
 |Rename Parameter|16  |  1  |  0  | 0.941  | 1.000|

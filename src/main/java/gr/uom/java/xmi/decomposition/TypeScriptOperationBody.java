@@ -434,13 +434,9 @@ public class TypeScriptOperationBody extends OperationBody {
 			parent.addStatement(child);
 			Optional<ISwc4jAstVarDeclOrExpr> initializer = forStatement.getInit();
 			if(initializer.isPresent()) {
-				if(initializer.get() instanceof Swc4jAstVarDecl varDecl) {
-					processForHead(sourceFolder, filePath, fileContent, child, varDecl.getDecls(), typeDeclarations);
-				}
-				else if(initializer.get() instanceof ISwc4jAstExpr expr) {
-					AbstractExpression abstractExpression = new AbstractExpression(sourceFolder, filePath, expr, CodeElementType.FOR_STATEMENT_INITIALIZER, container, activeVariableDeclarations, fileContent, typeDeclarations);
-					child.addExpression(abstractExpression);
-				}
+				//the initializer is an expression or a variable declaration, i.e., let i = 0
+				AbstractExpression abstractExpression = new AbstractExpression(sourceFolder, filePath, initializer.get(), CodeElementType.FOR_STATEMENT_INITIALIZER, container, activeVariableDeclarations, fileContent, typeDeclarations);
+				child.addExpression(abstractExpression);
 			}
 			Optional<ISwc4jAstExpr> expression = forStatement.getTest();
 			if(expression.isPresent()) {

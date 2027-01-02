@@ -46,7 +46,11 @@ public class TypeScriptFlattener {
 		if(node == null) {
 			return;
 		}
-		if(node instanceof ISwc4jAstStmt || node instanceof ISwc4jAstModuleDecl) {
+		//the initializer of a loop is not a statement, i.e., let i = 0 in for (let i = 0; i < n; i++)
+		if(node instanceof Swc4jAstVarDecl declaration && declaration.getParent() instanceof Swc4jAstForStmt) {
+			varDecl(declaration);
+		}
+		else if(node instanceof ISwc4jAstStmt || node instanceof ISwc4jAstModuleDecl) {
 			statement(node);
 		}
 		else {

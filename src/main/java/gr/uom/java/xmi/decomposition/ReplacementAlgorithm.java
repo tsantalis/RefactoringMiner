@@ -3760,6 +3760,15 @@ public class ReplacementAlgorithm {
 			if(breakGuardMergedIntoLoopCondition(statement1, statement2, true) || breakGuardMergedIntoLoopCondition(statement2, statement1, false)) {
 				return replacementInfo.getReplacements();
 			}
+			if(statement1 instanceof CompositeStatementObject loop1 && statement2 instanceof CompositeStatementObject loop2 && sameLoopTraversal(loop1, loop2, container1, container2, LANG1, LANG2)) {
+				String index1 = loop1.getVariableDeclarations().get(0).getVariableName();
+				String index2 = loop2.getVariableDeclarations().get(0).getVariableName();
+				replacementInfo.removeReplacements(new LinkedHashSet<>(replacementInfo.getReplacements()));
+				if(!index1.equals(index2)) {
+					replacementInfo.addReplacement(new Replacement(index1, index2, ReplacementType.VARIABLE_NAME));
+				}
+				return replacementInfo.getReplacements();
+			}
 			return CONTINUE_MATCHING;
 		}
 
@@ -9816,6 +9825,83 @@ public class ReplacementAlgorithm {
 			pairs.add(appended);
 		}
 		return pairs;
+	}
+
+	//the loops have the same start, step and bound, with a possibly renamed index, a bound extracted to or inlined from a variable, and additional sub-conditions,
+	//i.e., for(var idx = 0; idx < unitDefinition.steps.length; ++idx) -> for(var i = 0; i < numSteps && sizeInUnits > maxTicks; i++)
+	//with var numSteps = unitDefinition.steps.length (Chart.js 35dcfe00 scale.time.js)
+	protected static boolean sameLoopTraversal(CompositeStatementObject loop1, CompositeStatementObject loop2, VariableDeclarationContainer container1, VariableDeclarationContainer container2, Constants LANG1, Constants LANG2) {
+		if(!loop1.getLocationInfo().getCodeElementType().equals(CodeElementType.FOR_STATEMENT) || !loop2.getLocationInfo().getCodeElementType().equals(CodeElementType.FOR_STATEMENT))
+			return false;
+		AbstractExpression initializer1 = onlyExpression(loop1, CodeElementType.FOR_STATEMENT_INITIALIZER);
+		AbstractExpression initializer2 = onlyExpression(loop2, CodeElementType.FOR_STATEMENT_INITIALIZER);
+		AbstractExpression condition1 = onlyExpression(loop1, CodeElementType.FOR_STATEMENT_CONDITION);
+		AbstractExpression condition2 = onlyExpression(loop2, CodeElementType.FOR_STATEMENT_CONDITION);
+		AbstractExpression updater1 = onlyExpression(loop1, CodeElementType.FOR_STATEMENT_UPDATER);
+		AbstractExpression updater2 = onlyExpression(loop2, CodeElementType.FOR_STATEMENT_UPDATER);
+		if(initializer1 == null || initializer2 == null || condition1 == null || condition2 == null || updater1 == null || updater2 == null ||
+				initializer1.getVariableDeclarations().size() != 1 || initializer2.getVariableDeclarations().size() != 1)
+			return false;
+		VariableDeclaration index1 = initializer1.getVariableDeclarations().get(0);
+		VariableDeclaration index2 = initializer2.getVariableDeclarations().get(0);
+		if(index1.getInitializer() == null || index2.getInitializer() == null || !index1.getInitializer().getString().equals(index2.getInitializer().getString()))
+			return false;
+		String name1 = index1.getVariableName();
+		String name2 = index2.getVariableName();
+		if(!sameExceptIndex(postfixUpdater(updater1.getString()), postfixUpdater(updater2.getString()), name1, name2))
+			return false;
+		for(String bound1 : condition1.getString().split(Pattern.quote(LANG1.AND))) {
+			if(!loopConditionTokens(bound1).contains(name1))
+				continue;
+			for(String bound2 : condition2.getString().split(Pattern.quote(LANG2.AND))) {
+				if(sameExceptIndex(bound1, bound2, name1, name2) ||
+						sameExceptIndex(bound1, withVariableInitializers(bound2, loop2, name2, container2), name1, name2) ||
+						sameExceptIndex(withVariableInitializers(bound1, loop1, name1, container1), bound2, name1, name2))
+					return true;
+			}
+		}
+		return false;
+	}
+
+	private static AbstractExpression onlyExpression(CompositeStatementObject loop, CodeElementType type) {
+		AbstractExpression found = null;
+		for(AbstractExpression expression : loop.getExpressions()) {
+			if(expression.getLocationInfo().getCodeElementType().equals(type)) {
+				if(found != null)
+					return null;
+				found = expression;
+			}
+		}
+		return found;
+	}
+
+	//the value of ++i and --i is not used in an updater, i.e., ++i -> i++
+	private static String postfixUpdater(String updater) {
+		return updater.startsWith("++") || updater.startsWith("--") ? updater.substring(2) + updater.substring(0, 2) : updater;
+	}
+
+	private static boolean sameExceptIndex(String s1, String s2, String index1, String index2) {
+		Map<String, String> renames = new LinkedHashMap<>();
+		renames.put(index1, index2);
+		if(!sameTokensWithRenames(s1, s2, renames))
+			return false;
+		renames.remove(index1);
+		return renames.entrySet().stream().allMatch(rename -> rename.getKey().equals(rename.getValue()));
+	}
+
+	//the condition with the variables declared before the loop replaced with their initializers, i.e., i < numSteps -> i < unitDefinition.steps.length
+	private static String withVariableInitializers(String condition, CompositeStatementObject loop, String index, VariableDeclarationContainer container) {
+		List<String> tokens = loopConditionTokens(condition);
+		for(VariableDeclaration declaration : container.getVariableDeclarationsInScope(loop.getLocationInfo())) {
+			if(declaration.getInitializer() != null && !index.equals(declaration.getVariableName())) {
+				for(int i=0; i<tokens.size(); i++) {
+					if(tokens.get(i).equals(declaration.getVariableName()) && (i == 0 || !tokens.get(i-1).equals("."))) {
+						tokens.set(i, declaration.getInitializer().getString());
+					}
+				}
+			}
+		}
+		return String.join(" ", tokens);
 	}
 
 	//the expression of the loop condition, i.e., i < array.length in for(int i=startIndex; i < array.length; i++)

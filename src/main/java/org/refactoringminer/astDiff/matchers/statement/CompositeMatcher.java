@@ -3,6 +3,7 @@ package org.refactoringminer.astDiff.matchers.statement;
 import com.github.gumtreediff.matchers.Mapping;
 import com.github.gumtreediff.tree.Tree;
 import com.github.gumtreediff.utils.Pair;
+import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.decomposition.*;
 import org.refactoringminer.astDiff.utils.Constants;
 import org.refactoringminer.astDiff.utils.Helpers;
@@ -42,6 +43,7 @@ public class CompositeMatcher extends BasicTreeMatcher implements TreeMatcher {
 			mappingStore.addMapping(src.getChild(0),dst.getChild(0));
 		else {
 			process(src,dst,mappingStore);
+			matchAssignedWithDeclaredIndex(src,dst,mappingStore);
 			if (src.getType().name.equals(LANG1.LABELED) && dst.getType().name.equals(LANG2.LABELED)) {
 				//the labels of the labeled statements, i.e., outer@ for (...)
 				Pair<Tree, Tree> labels = Helpers.findPairOfType(src, dst, LANG1.LABEL, LANG2.LABEL);
@@ -50,6 +52,26 @@ public class CompositeMatcher extends BasicTreeMatcher implements TreeMatcher {
 			}
 		}
 	}
+	//the index is assigned in the initializer of one loop, and declared in the initializer of the other,
+	//i.e., for (i = 0, ilen = items.length; i < ilen; ++i) -> for (var i = 0, ilen = items.length; i < ilen; ++i) (Chart.js 979341ec)
+	private void matchAssignedWithDeclaredIndex(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+		if (!src.getType().name.equals(LANG1.FOR_STATEMENT) || !dst.getType().name.equals(LANG2.FOR_STATEMENT)) return;
+		AbstractExpression initializer1 = initializer(fragment1);
+		AbstractExpression initializer2 = initializer(fragment2);
+		if (initializer1 == null || initializer2 == null || initializer1.getVariableDeclarations().isEmpty() == initializer2.getVariableDeclarations().isEmpty()) return;
+		Tree tree1 = TreeUtilFunctions.findByLocationInfo(src, initializer1.getLocationInfo(), LANG1);
+		Tree tree2 = TreeUtilFunctions.findByLocationInfo(dst, initializer2.getLocationInfo(), LANG2);
+		new LeafMatcher(LANG1, LANG2).match(tree1, tree2, mappingStore);
+	}
+
+	private static AbstractExpression initializer(CompositeStatementObject loop) {
+		for (AbstractExpression expression : loop.getExpressions()) {
+			if (expression.getLocationInfo().getCodeElementType().equals(CodeElementType.FOR_STATEMENT_INITIALIZER))
+				return expression;
+		}
+		return null;
+	}
+
 	private void process(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
 		Map<Tree, Tree> cpyToSrc = new HashMap<>();
 		Map<Tree, Tree> cpyToDst = new HashMap<>();

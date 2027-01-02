@@ -743,6 +743,16 @@ public class MappingOptimizer {
 					determineIndicesToBeRemoved(nestedMapper, identical, exactMappingsNestedUnderCompositeExcludingBlocks, replacementTypeCount, replacementCoversEntireStatement, extractInlineOverlappingRefactoring, indicesToBeRemoved, editDistances, compositeChildMatchingScores);
 				}
 			}
+			else if(!identical.contains(true) && mappings.stream().anyMatch(this::returnsDeclaredValue)) {
+				//the method returning the declared value unchanged wins over the methods returning another value,
+				//i.e., boolean dotOrSlash = (ch == '.' || ch == '/'); -> return ch == '.' || ch == '/'; and not return ch == ':' || ch == '@'; (spring-boot 868bba79),
+				//but a composite replacement matches also another statement, i.e., if((identifierStart && dotOrSlash) || ch == ';' || ch == '[') -> return ch == ';' || ch == '[' || ch == '<' || ch == '>';
+				for(int i=0; i<mappings.size(); i++) {
+					if(!returnsDeclaredValue(mappings.get(i)) && mappings.get(i).containsCompositeReplacement() == null) {
+						indicesToBeRemoved.add(i);
+					}
+				}
+			}
 			else if(parentMappingFound.contains(true)) {
 				boolean anonymousClassDeclarationMatch = false;
 				boolean splitConditional = false;
@@ -899,6 +909,19 @@ public class MappingOptimizer {
 			}
 		}
 		return false;
+	}
+
+	private boolean returnsDeclaredValue(AbstractCodeMapping mapping) {
+		return returnsDeclaredValue(mapping.getFragment1(), mapping.getFragment2(), LANG2) || returnsDeclaredValue(mapping.getFragment2(), mapping.getFragment1(), LANG1);
+	}
+
+	private static boolean returnsDeclaredValue(AbstractCodeFragment declaration, AbstractCodeFragment returned, Constants LANG) {
+		if(declaration.getVariableDeclarations().size() != 1 || declaration.getVariableDeclarations().get(0).getInitializer() == null) {
+			return false;
+		}
+		String initializer = declaration.getVariableDeclarations().get(0).getInitializer().getString();
+		String value = returned.isBlockTailExpression() ? returned.getString().strip() : returnedExpression(returned.getString(), LANG);
+		return value != null && (value.equals(initializer) || AbstractCall.isParenthesized(value, initializer) || AbstractCall.isParenthesized(initializer, value));
 	}
 
 	//a block follows its composite statement, i.e., the block of the if statement, whose statements are extracted, has no mapped statement inside it

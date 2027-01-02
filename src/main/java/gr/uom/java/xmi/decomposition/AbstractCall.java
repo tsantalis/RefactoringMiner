@@ -1967,7 +1967,7 @@ public abstract class AbstractCall extends LeafExpression {
 	}
 
 	//the second string is the first one within parentheses
-	private static boolean isParenthesized(String s, String parenthesized) {
+	public static boolean isParenthesized(String s, String parenthesized) {
 		return parenthesized.length() == s.length() + 2 && parenthesized.charAt(0) == '(' && parenthesized.endsWith(")") && parenthesized.startsWith(s, 1);
 	}
 

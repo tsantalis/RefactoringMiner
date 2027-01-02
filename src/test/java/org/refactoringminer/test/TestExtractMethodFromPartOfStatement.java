@@ -706,6 +706,51 @@ public class TestExtractMethodFromPartOfStatement {
 				""", "joined");
 	}
 
+	//only isPartSeparator() returns the value of the declared variable dotOrSlash (spring-boot 868bba79)
+	@Test
+	public void testDeclaredValueReturnedByOneOfTheAddedMethods() {
+		assertExtracted("Names.java", """
+				class Names {
+				    static boolean isValid(String name) {
+				        boolean start = true;
+				        for (int i = 0; i < name.length(); i++) {
+				            char ch = name.charAt(i);
+				            boolean dotOrSlash = (ch == '.' || ch == '/');
+				            if (start && dotOrSlash) {
+				                return false;
+				            }
+				            start = dotOrSlash;
+				        }
+				        return true;
+				    }
+				}
+				""", """
+				class Names {
+				    static boolean isValid(String name) {
+				        boolean valid = true;
+				        for (int i = 0; i < name.length(); i++) {
+				            char ch = name.charAt(i);
+				            if (isPartSeparator(ch)) {
+				                if (!valid || i == 0) {
+				                    return false;
+				                }
+				                valid = true;
+				                continue;
+				            }
+				            valid = valid && !isEscaped(ch);
+				        }
+				        return true;
+				    }
+				    private static boolean isEscaped(char ch) {
+				        return ch == ':' || ch == '@';
+				    }
+				    private static boolean isPartSeparator(char ch) {
+				        return ch == '.' || ch == '/';
+				    }
+				}
+				""", "isPartSeparator");
+	}
+
 	private static void assertExtracted(String file, String before, String after, String methodName) {
 		List<String> extracted = extractedMethods(file, before, after);
 		assertEquals(1, extracted.size(), extracted.toString());

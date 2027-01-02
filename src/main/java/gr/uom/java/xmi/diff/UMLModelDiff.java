@@ -43,6 +43,8 @@ import gr.uom.java.xmi.decomposition.AnonymousClassDeclarationObject;
 import gr.uom.java.xmi.decomposition.BodyVocabulary;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.CompositeStatementObjectMapping;
+import gr.uom.java.xmi.decomposition.JsxElement;
+import gr.uom.java.xmi.decomposition.JsxElementPairs;
 import gr.uom.java.xmi.decomposition.LeafExpression;
 import gr.uom.java.xmi.decomposition.LeafMapping;
 import gr.uom.java.xmi.decomposition.ObjectCreation;
@@ -8577,6 +8579,11 @@ public class UMLModelDiff {
 					return true;
 				}
 			}
+			for(JsxElement element : JsxElementPairs.componentCalls(mapping.getFragment2())) {
+				if(element.matchesOperation(addedOperation, caller, classDiff, this)) {
+					return true;
+				}
+			}
 		}
 		return false;
 	}
@@ -9017,6 +9024,7 @@ public class UMLModelDiff {
 								int refactoringsBefore = refactorings.size();
 								UMLOperationBodyMapper operationBodyMapper = createMapperForExtractAndMove(addedOperation,
 										mapper, className, addedOperationInvocation, Optional.empty(), addedOperations, false);
+								JsxElementPairs.map(operationBodyMapper, mapper, new CallTreeNode(mapper.getContainer1(), addedOperation, addedOperationInvocation));
 								if(operationBodyMapper.getMappings().isEmpty()) {
 									ExtractOperationDetection.mapReturnedExpressionReplacedWithCall(operationBodyMapper, mapper, addedOperation, addedOperationInvocation,
 											addedOperationInvocation.getExpression(), addedOperationInvocation.expressionIsNullOrThis() && isSubclassOf(className, addedOperation.getClassName()));
@@ -9487,7 +9495,8 @@ public class UMLModelDiff {
 					continue;
 				}
 				UMLOperationBodyMapper nestedMapper = createMapperForExtractAndMove(node.getInvokedOperation(), mapper, className, node.getInvocation(), leaves1Sublist, addedOperations, true);
-				if(nestedMapper.getMappings().size() > 1 && extractAndMoveMatchCondition(nestedMapper, mapper, node.getInvocation()) && !containsRefactoringWithIdenticalMappings(nestedMapper)) {
+				JsxElementPairs.map(nestedMapper, mapper, node);
+				if((nestedMapper.getMappings().size() > 1 || (node.getInvocation() instanceof JsxElement && !nestedMapper.getMappings().isEmpty())) && extractAndMoveMatchCondition(nestedMapper, mapper, node.getInvocation()) && !containsRefactoringWithIdenticalMappings(nestedMapper)) {
 					createExtractAndMoveMethodRefactoringBasedOnClassName(node.getInvokedOperation(), mapper,
 							className, List.of(node.getInvocation()), nestedMapper, true);
 					operationBodyMapper.addChildMapper(nestedMapper);
@@ -9550,7 +9559,7 @@ public class UMLModelDiff {
 	}
 
 	private void generateCallTree(UMLOperation operation, CallTreeNode parent, CallTree callTree, UMLClassBaseDiff classDiff, List<UMLOperation> addedOperations) {
-		List<AbstractCall> invocations = operation.getAllOperationInvocations();
+		List<AbstractCall> invocations = ExtractOperationDetection.callsIn(operation);
 		for(UMLOperation addedOperation : addedOperations) {
 			for(AbstractCall invocation : invocations) {
 				if(invocation.matchesOperation(addedOperation, operation, classDiff, this)) {

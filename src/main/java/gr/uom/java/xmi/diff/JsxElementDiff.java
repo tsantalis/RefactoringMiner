@@ -7,6 +7,7 @@ import java.util.Map;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.decomposition.JsxElement;
 import gr.uom.java.xmi.decomposition.JsxElement.JsxAttribute;
 import gr.uom.java.xmi.decomposition.JsxElement.JsxChild;
@@ -19,7 +20,7 @@ import gr.uom.java.xmi.decomposition.JsxElement.JsxChild;
 public class JsxElementDiff {
 	private final JsxElement element1;
 	private final JsxElement element2;
-	private final List<JsxAttribute> commonAttributes = new ArrayList<>();
+	private final List<Pair<JsxAttribute, JsxAttribute>> commonAttributes = new ArrayList<>();
 	private final List<Pair<JsxAttribute, JsxAttribute>> changedAttributes = new ArrayList<>();
 	private final List<JsxAttribute> removedAttributes = new ArrayList<>();
 	private final List<JsxAttribute> addedAttributes = new ArrayList<>();
@@ -46,7 +47,7 @@ public class JsxElementDiff {
 			if(attribute2 == null)
 				removedAttributes.add(attribute1);
 			else if(attribute1.equals(attribute2))
-				commonAttributes.add(attribute1);
+				commonAttributes.add(Pair.of(attribute1, attribute2));
 			else
 				changedAttributes.add(Pair.of(attribute1, attribute2));
 		}
@@ -129,6 +130,94 @@ public class JsxElementDiff {
 		return common > 0 && 2*common >= parts;
 	}
 
+	//the parts of an element are its tag, its attributes, and the parts of its children
+	public int commonParts() {
+		return (isTagChanged() ? 0 : 1) + commonAttributes.size() + parts(commonChildren.stream().map(Pair::getRight).toList()) +
+				childElementDiffs.stream().mapToInt(JsxElementDiff::commonParts).sum();
+	}
+
+	public int addedParts() {
+		return (isTagChanged() ? 1 : 0) + changedAttributes.size() + addedAttributes.size() + changedExpressions() + parts(addedChildren) +
+				childElementDiffs.stream().mapToInt(JsxElementDiff::addedParts).sum();
+	}
+
+	public int removedParts() {
+		return (isTagChanged() ? 1 : 0) + changedAttributes.size() + removedAttributes.size() + changedExpressions() + parts(removedChildren) +
+				childElementDiffs.stream().mapToInt(JsxElementDiff::removedParts).sum();
+	}
+
+	//the nested elements with a counterpart having more in common than added, each of which corresponds to a mapped statement
+	public int matchedNestedElements() {
+		int matched = elements(commonChildren.stream().map(Pair::getRight).toList());
+		for(JsxElementDiff childDiff : childElementDiffs) {
+			matched += childDiff.matchedNestedElements() + (childDiff.hasMoreCommonThanAddedParts() ? 1 : 0);
+		}
+		return matched;
+	}
+
+	private static int elements(List<JsxChild> children) {
+		return children.stream().filter(JsxChild::isElement).mapToInt(child -> 1 + elements(child.element().getChildren())).sum();
+	}
+
+	//the element at the location has no counterpart, as it is in a removed child or in a changed expression
+	public boolean isRemoved(LocationInfo location) {
+		return removedChildren.stream().anyMatch(child -> child.location().subsumes(location)) ||
+				changedChildren.stream().anyMatch(pair -> !pair.getLeft().isElement() && pair.getLeft().location().subsumes(location)) ||
+				childElementDiffs.stream().anyMatch(childDiff -> childDiff.isRemoved(location));
+	}
+
+	//the values in place of other values in the original element, i.e., dotColor for style={{ backgroundColor: '#4CAF50' }} -> style={{ backgroundColor: dotColor }}
+	public List<String> changedValues() {
+		List<String> values = new ArrayList<>();
+		for(Pair<JsxAttribute, JsxAttribute> pair : changedAttributes)
+			if(pair.getRight().value() != null)
+				values.add(pair.getRight().value());
+		for(Pair<JsxChild, JsxChild> pair : changedChildren)
+			if(!pair.getRight().isElement())
+				values.add(pair.getRight().string());
+		for(JsxElementDiff childDiff : childElementDiffs)
+			values.addAll(childDiff.changedValues());
+		return values;
+	}
+
+	private int changedExpressions() {
+		return changedChildren.size() - childElementDiffs.size();
+	}
+
+	private static int parts(List<JsxChild> children) {
+		return children.stream().mapToInt(child -> child.isElement() ? parts(child.element()) : 1).sum();
+	}
+
+	private static int parts(JsxElement element) {
+		return 1 + element.getAttributes().size() + parts(element.getChildren());
+	}
+
+	//the tag alone is no evidence that the elements are related, i.e., <View>{children}</View>
+	public boolean hasMoreCommonThanAddedParts() {
+		int commonParts = commonParts();
+		return commonParts > 1 && commonParts > addedParts();
+	}
+
+	//the locations of the corresponding attributes, and of the children which are not elements
+	public List<Pair<LocationInfo, LocationInfo>> pairedExpressions() {
+		List<Pair<LocationInfo, LocationInfo>> expressions = new ArrayList<>();
+		for(List<Pair<JsxAttribute, JsxAttribute>> attributes : List.of(commonAttributes, changedAttributes))
+			for(Pair<JsxAttribute, JsxAttribute> pair : attributes)
+				expressions.add(Pair.of(pair.getLeft().location(), pair.getRight().location()));
+		for(Pair<JsxChild, JsxChild> pair : commonChildren) {
+			if(pair.getLeft().isElement() && pair.getRight().isElement())
+				expressions.addAll(new JsxElementDiff(pair.getLeft().element(), pair.getRight().element()).pairedExpressions());
+			else
+				expressions.add(Pair.of(pair.getLeft().location(), pair.getRight().location()));
+		}
+		for(Pair<JsxChild, JsxChild> pair : changedChildren)
+			if(!pair.getLeft().isElement())
+				expressions.add(Pair.of(pair.getLeft().location(), pair.getRight().location()));
+		for(JsxElementDiff childDiff : childElementDiffs)
+			expressions.addAll(childDiff.pairedExpressions());
+		return expressions;
+	}
+
 	public boolean isTagChanged() {
 		return !element1.getTag().equals(element2.getTag());
 	}
@@ -146,7 +235,7 @@ public class JsxElementDiff {
 		return element2;
 	}
 
-	public List<JsxAttribute> getCommonAttributes() {
+	public List<Pair<JsxAttribute, JsxAttribute>> getCommonAttributes() {
 		return commonAttributes;
 	}
 

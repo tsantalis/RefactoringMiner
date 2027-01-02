@@ -3,6 +3,10 @@ package gr.uom.java.xmi.decomposition;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.MatchResult;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstIdent;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstJsxElement;
@@ -23,8 +27,11 @@ import com.caoccao.javet.swc4j.ast.miscs.Swc4jAstJsxOpeningElement;
 
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
+import gr.uom.java.xmi.UMLParameter;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.diff.StringDistance;
+import gr.uom.java.xmi.diff.UMLAbstractClassDiff;
+import gr.uom.java.xmi.diff.UMLModelDiff;
 
 /**
  * A JSX element, i.e., {@code <Draggable axis="x" onStop={handleStop}><div className="handle" /></Draggable>},
@@ -48,6 +55,12 @@ public class JsxElement extends AbstractCall {
 		}
 		public int hashCode() {
 			return java.util.Objects.hash(name, value, spread);
+		}
+		//the value without the braces around an expression, i.e., pastExpanded for expanded={pastExpanded}, and true for an attribute without value
+		public String expression() {
+			if(value == null)
+				return "true";
+			return value.startsWith("{") && value.endsWith("}") ? value.substring(1, value.length()-1).strip() : value;
 		}
 		public String toString() {
 			if(spread)
@@ -108,6 +121,89 @@ public class JsxElement extends AbstractCall {
 		super(locationInfo);
 	}
 
+	private JsxElement(String string, LocationInfo locationInfo) {
+		super(string, locationInfo);
+	}
+
+	//the element with the parameters of the component replaced with the arguments passed to it, as it is displayed by the call,
+	//i.e., <Text style={text}>{title}</Text> -> <Text style={text}>Past Classes</Text> for title="Past Classes".
+	//A child {children}, or another parameter without an argument, holds nothing of the component itself
+	JsxElement withArguments(Map<String, String> parameterToArgumentMap, List<String> parameterNames) {
+		List<JsxAttribute> newAttributes = new ArrayList<>();
+		List<JsxChild> newChildren = new ArrayList<>();
+		StringBuilder sb = new StringBuilder();
+		int index = 0;
+		for(JsxAttribute attribute : attributes) {
+			JsxAttribute newAttribute = attribute;
+			if(isExpression(attribute.value())) {
+				String argument = parameterToArgumentMap.get(attribute.expression());
+				String value = isText(argument) ? argument : "{" + replaceNames(attribute.expression(), parameterToArgumentMap) + "}";
+				newAttribute = new JsxAttribute(attribute.name(), value, false, attribute.location());
+			}
+			newAttributes.add(newAttribute);
+			index = replacePart(sb, index, attribute.toString(), newAttribute.toString());
+		}
+		for(JsxChild child : children) {
+			JsxChild newChild = child;
+			if(child.isElement()) {
+				JsxElement element = child.element().withArguments(parameterToArgumentMap, parameterNames);
+				newChild = new JsxChild(element.getString(), element, child.location());
+			}
+			else if(isExpression(child.string())) {
+				String expression = child.string().substring(1, child.string().length()-1).strip();
+				String argument = parameterToArgumentMap.get(expression);
+				if(argument == null && parameterNames.contains(expression)) {
+					newChild = null;
+				}
+				else {
+					String string = isText(argument) ? argument.substring(1, argument.length()-1) :
+						argument != null && argument.startsWith("<") ? argument : "{" + replaceNames(expression, parameterToArgumentMap) + "}";
+					newChild = new JsxChild(string, null, child.location());
+				}
+			}
+			if(newChild != null) {
+				newChildren.add(newChild);
+			}
+			index = replacePart(sb, index, child.string(), newChild != null ? newChild.string() : "");
+		}
+		JsxElement newElement = new JsxElement(sb.append(getString().substring(index)).toString(), getLocationInfo());
+		newElement.tag = tag;
+		newElement.attributes = newAttributes;
+		newElement.children = newChildren;
+		newElement.functionReferences = functionReferences;
+		newElement.initializeArguments();
+		return newElement;
+	}
+
+	//appends the text of the element up to the next part, and the new part
+	private int replacePart(StringBuilder sb, int index, String part, String newPart) {
+		int start = getString().indexOf(part, index);
+		if(start == -1) {
+			return index;
+		}
+		sb.append(getString(), index, start).append(newPart);
+		return start + part.length();
+	}
+
+	private static boolean isExpression(String string) {
+		return string != null && string.startsWith("{") && string.endsWith("}");
+	}
+
+	private static boolean isText(String string) {
+		return string != null && string.length() > 1 && string.startsWith("\"") && string.indexOf('"', 1) == string.length()-1;
+	}
+
+	//a name in an expression, which is not a property, i.e., title in title.length, but not in item.title or { title: name }
+	private static final Pattern NAME_PATTERN = Pattern.compile("(?<![\\w$.])[A-Za-z_$][\\w$]*(?![\\w$:])");
+
+	public static List<String> names(String expression) {
+		return NAME_PATTERN.matcher(expression).results().map(MatchResult::group).toList();
+	}
+
+	static String replaceNames(String expression, Map<String, String> parameterToArgumentMap) {
+		return NAME_PATTERN.matcher(expression).replaceAll(name -> Matcher.quoteReplacement(parameterToArgumentMap.getOrDefault(name.group(), name.group())));
+	}
+
 	private void addChildren(String sourceFolder, String filePath, List<ISwc4jAstJsxElementChild> children, VariableDeclarationContainer container, String fileContent) {
 		for(ISwc4jAstJsxElementChild child : children) {
 			if(child instanceof Swc4jAstJsxText text) {
@@ -165,6 +261,58 @@ public class JsxElement extends AbstractCall {
 	@Override
 	public String getName() {
 		return tag;
+	}
+
+	//an element of a component, i.e., <ClassCard item={item} />, and not of the page, i.e., <div>, whose tag is in lower case
+	public boolean isComponent() {
+		return !isFragment() && (tag.contains(".") || Character.isUpperCase(tag.charAt(0)));
+	}
+
+	//the element calls the function of the component, which has the props as its only parameter, and possibly a forwarded ref
+	@Override
+	public boolean matchesOperation(VariableDeclarationContainer operation, VariableDeclarationContainer callerOperation,
+			UMLAbstractClassDiff classDiff, UMLModelDiff modelDiff) {
+		return calls(operation);
+	}
+
+	boolean calls(VariableDeclarationContainer operation) {
+		return isComponent() && tag.equals(operation.getName()) && positionalParameters(operation.getParametersWithoutReturnType()).size() <= 2;
+	}
+
+	//the props destructured by the function of the component receive the values of the attributes with their name,
+	//i.e., title -> "Past Classes" and expanded -> pastExpanded for <AccordionHeader title="Past Classes" expanded={pastExpanded} /> calling AccordionHeader({ title, expanded }),
+	//or their default value, i.e., backLabel -> "Settings" for SettingsScreenScaffold({ title, backLabel = "Settings" })
+	@Override
+	public List<String> argumentsOfParameters(VariableDeclarationContainer operation) {
+		List<UMLParameter> parameters = operation.getParametersWithoutReturnType();
+		List<String> argumentsOfParameters = new ArrayList<>();
+		for(UMLParameter parameter : parameters) {
+			VariableDeclaration declaration = parameter.getVariableDeclaration();
+			boolean property = declaration != null && declaration.isDestructuredFromObjectPattern() && declaration.getObjectPatternProperty() != null &&
+					(parameter == parameters.get(0) || declaration.sameObjectPattern(parameters.get(0).getVariableDeclaration()));
+			String value = property ? valueOfProperty(declaration.getObjectPatternProperty()) : null;
+			if(value == null && property && declaration.getInitializer() != null) {
+				value = declaration.getInitializer().getString();
+			}
+			argumentsOfParameters.add(value);
+		}
+		return argumentsOfParameters;
+	}
+
+	//the last attribute with the name of the property, or spreading an object, gives its value
+	private String valueOfProperty(String property) {
+		for(int i=attributes.size()-1; i>=0; i--) {
+			JsxAttribute attribute = attributes.get(i);
+			if(attribute.spread()) {
+				if(IDENTIFIER_PATTERN.matcher(attribute.name()).matches()) {
+					return attribute.name() + "." + property;
+				}
+			}
+			else if(attribute.name().equals(property)) {
+				return attribute.expression();
+			}
+		}
+		return null;
 	}
 
 	@Override

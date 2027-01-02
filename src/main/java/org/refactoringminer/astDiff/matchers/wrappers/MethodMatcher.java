@@ -332,6 +332,14 @@ public class MethodMatcher extends BodyMapperMatcher{
                         if(identifiers != null) {
                         mappingStore.addMapping(identifiers.first,identifiers.second);
                         }
+                        //the function of React and its type arguments, i.e., React.useCallback<typeof execute>(...) or forwardRef<InputProps, 'input'>(...)
+                        for(com.github.gumtreediff.utils.Pair<Tree,Tree> pair : Arrays.asList(
+                                Helpers.findPairOfType(callExpressions.first,callExpressions.second,LANG1.MEMBER_EXPRESSION,LANG2.MEMBER_EXPRESSION),
+                                Helpers.findPairOfType(callExpressions.first,callExpressions.second,LANG1.TYPE_ARGUMENTS,LANG2.TYPE_ARGUMENTS))) {
+                            if(pair != null) {
+                                new LeafMatcher(LANG1, LANG2).match(pair.first, pair.second, mappingStore);
+                            }
+                        }
                         com.github.gumtreediff.utils.Pair<Tree,Tree> arguments = Helpers.findPairOfType(callExpressions.first,callExpressions.second,LANG1.METHOD_INVOCATION_ARGUMENTS,LANG2.METHOD_INVOCATION_ARGUMENTS);
                         if(arguments != null) {
                             mappingStore.addMapping(arguments.first,arguments.second);
@@ -342,6 +350,12 @@ public class MethodMatcher extends BodyMapperMatcher{
                             com.github.gumtreediff.utils.Pair<Tree, Tree> closingParen = Helpers.findPairOfType(arguments.first,arguments.second, LANG1.CLOSING_PARENTHESIS, LANG2.CLOSING_PARENTHESIS);
                             if (closingParen != null) {
                                 mappingStore.addMapping(closingParen.first,closingParen.second);
+                            }
+                            //const RoomItem = React.memo(function RoomItem({ item, prefix }) {...});
+                            com.github.gumtreediff.utils.Pair<Tree,Tree> functionExpressions = Helpers.findPairOfType(arguments.first,arguments.second,LANG1.FUNCTION_EXPRESSION,LANG2.FUNCTION_EXPRESSION);
+                            if(functionExpressions != null) {
+                                mappingStore.addMapping(functionExpressions.first, functionExpressions.second);
+                                processMethodSignature(functionExpressions.first, functionExpressions.second, umlOperationBodyMapper, mappingStore);
                             }
                             arrowFunctions = Helpers.findPairOfType(arguments.first,arguments.second,LANG1.ARROW_FUNCTION,LANG2.ARROW_FUNCTION);
                             if(arrowFunctions != null) {

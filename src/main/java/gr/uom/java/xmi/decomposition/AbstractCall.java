@@ -287,7 +287,7 @@ public abstract class AbstractCall extends LeafExpression {
 		return parameterToArgumentMap;
 	}
 
-	private static final Pattern IDENTIFIER_PATTERN = Pattern.compile("[A-Za-z_$][\\w$]*(\\.[A-Za-z_$][\\w$]*)*");
+	protected static final Pattern IDENTIFIER_PATTERN = Pattern.compile("[A-Za-z_$][\\w$]*(\\.[A-Za-z_$][\\w$]*)*");
 
 	//the values of the properties of the object literal, i.e., a -> a and b -> x for { a, b: x }, without spread and computed properties
 	private static Map<String, String> objectLiteralProperties(String objectLiteral) {

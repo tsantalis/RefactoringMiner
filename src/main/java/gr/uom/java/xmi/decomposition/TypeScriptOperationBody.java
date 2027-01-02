@@ -166,6 +166,8 @@ import gr.uom.java.xmi.LocationInfo.CodeElementType;
 
 public class TypeScriptOperationBody extends OperationBody {
 	private static final List<String> jsExtension = List.of("extend", "inherits", "register");
+	private static final String REACT = "React";
+	private static final List<String> REACT_FUNCTION_WRAPPERS = List.of("useCallback", "memo", "forwardRef");
 	//the classes and type aliases of the module, which the statements of its functions refer to, i.e., Foo in Foo.foo or the type of action: IsColumnstoreAction
 	private List<UMLClass> moduleClasses;
 	//the ES5 classes of the module by name, the function declarations whose prototype is assigned methods
@@ -556,7 +558,8 @@ public class TypeScriptOperationBody extends OperationBody {
 		else if(statement instanceof Swc4jAstVarDecl variableDecl) {
 			for(Swc4jAstVarDeclarator declarator : variableDecl.getDecls()) {
 				if(declarator.getInit().isPresent()) {
-					if(declarator.getInit().get() instanceof Swc4jAstArrowExpr arrowExpr) {
+					ISwc4jAstExpr functionInitializer = withoutReactWrapper(functionInitializer(declarator.getInit().get()));
+					if(functionInitializer instanceof Swc4jAstArrowExpr arrowExpr && !(declarator.getInit().get() instanceof Swc4jAstAssignExpr)) {
 						List<Swc4jAstBindingIdent> identifiers = VariableDeclaration.extractVariables(declarator.getName());
 						Swc4jAstTsTypeAnn typeAnnotation = VariableDeclaration.extractTypeAnnotation(declarator.getName());
 						//Arrow function declaration style
@@ -601,7 +604,7 @@ public class TypeScriptOperationBody extends OperationBody {
 						}
 						return;
 					}
-					else if(functionInitializer(declarator.getInit().get()) instanceof Swc4jAstFnExpr functionExpr) {
+					else if(functionInitializer instanceof Swc4jAstFnExpr functionExpr) {
 						List<Swc4jAstBindingIdent> identifiers = VariableDeclaration.extractVariables(declarator.getName());
 						//function expression declaration style
 						LocationInfo location = new LocationInfo(sourceFolder, filePath, variableDecl, CodeElementType.METHOD_DECLARATION, fileContent);
@@ -694,52 +697,6 @@ public class TypeScriptOperationBody extends OperationBody {
 							if(arg.getExpr() instanceof Swc4jAstObjectLit objectLiteral && objectLiteral.getProps().size() > 0) {
 								createAnonymousClass(objectLiteral, sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations);
 							}
-						}
-						return;
-					}
-					else if(declarator.getInit().get() instanceof Swc4jAstCallExpr callExpr && callExpr.getCallee() instanceof Swc4jAstIdent ident && ident.getSym().equals("useCallback") &&
-							callExpr.getArgs().size() > 0 && callExpr.getArgs().get(0).getExpr() instanceof Swc4jAstArrowExpr arrowExpr) {
-						List<Swc4jAstBindingIdent> identifiers = VariableDeclaration.extractVariables(declarator.getName());
-						Swc4jAstTsTypeAnn typeAnnotation = VariableDeclaration.extractTypeAnnotation(declarator.getName());
-						//Arrow function declaration style
-						LocationInfo location = new LocationInfo(sourceFolder, filePath, variableDecl, CodeElementType.METHOD_DECLARATION, fileContent);
-						String append = "";
-						if(container instanceof UMLOperation) {
-							append = "." + ((UMLOperation)container).getName();
-						}
-						else if(container instanceof LambdaExpressionObject lambda) {
-							if(lambda.getOwner() != null && lambda.getOwner() instanceof UMLOperation) {
-								append = "." + ((UMLOperation)lambda.getOwner()).getName();
-							}
-						}
-						UMLOperation operation = new UMLOperation(identifiers.get(0).getId().getSym(), location, container.getClassName() + append);
-						if(variableDecl.getParent() instanceof Swc4jAstExportDecl) {
-							operation.setVisibility(Visibility.PUBLIC);
-						}
-						else {
-							operation.setVisibility(Visibility.PRIVATE);
-						}
-						//a function declared in a statement of an operation does not take the comment in the line before the statement, like in Java
-						processArrowExpression(sourceFolder, filePath, activeVariableDeclarations, fileContent, typeDeclarations, arrowExpr, typeAnnotation, operation, comments, container instanceof ModuleContainer);
-						int startSignatureOffset = variableDecl.getSpan().getStart();
-						int endSignatureOffset = arrowExpr.getBody().getSpan().getStart();
-						String text = fileContent.substring(startSignatureOffset, endSignatureOffset);
-						operation.setActualSignature(text);
-						if(container instanceof UMLOperation) {
-							((UMLOperation)container).addNestedOperation(operation);
-						}
-						else if(container instanceof LambdaExpressionObject lambda) {
-							lambda.addNestedOperation(operation);
-							if(lambda.getOwner() != null && lambda.getOwner() instanceof UMLOperation) {
-								((UMLOperation)lambda.getOwner()).addNestedOperation(operation);
-							}
-							else if(lambda.getOwner() instanceof ModuleContainer module) {
-								//a function declared in a callback of the module, i.e., a helper in describe('...', () => {...}) of a test file
-								module.addNestedOperation(operation);
-							}
-						}
-						else if(container instanceof ModuleContainer) {
-							((ModuleContainer)container).addNestedOperation(operation);
 						}
 						return;
 					}
@@ -2105,6 +2062,20 @@ public class TypeScriptOperationBody extends OperationBody {
 			last = next;
 		}
 		return last.getRight() instanceof Swc4jAstFnExpr && (last == assignment || last.getOp() == Swc4jAstAssignOp.Assign) ? last : null;
+	}
+
+	//the function passed to a function of React, which returns it with other behavior, i.e., const RoomItem = React.memo(function RoomItem({ item, prefix }) {...});
+	private static ISwc4jAstExpr withoutReactWrapper(ISwc4jAstExpr initializer) {
+		if(initializer instanceof Swc4jAstCallExpr call && !call.getArgs().isEmpty()) {
+			ISwc4jAstExpr argument = call.getArgs().get(0).getExpr();
+			String name = call.getCallee() instanceof Swc4jAstIdent ident ? ident.getSym() :
+				call.getCallee() instanceof Swc4jAstMemberExpr member && member.getObj() instanceof Swc4jAstIdent object && object.getSym().equals(REACT) &&
+				member.getProp() instanceof Swc4jAstIdentName property ? property.getSym() : null;
+			if(name != null && REACT_FUNCTION_WRAPPERS.contains(name) && (argument instanceof Swc4jAstArrowExpr || argument instanceof Swc4jAstFnExpr)) {
+				return argument;
+			}
+		}
+		return initializer;
 	}
 
 	//the function initializing a variable, also through chained assignments, i.e., var expandIncludeAll = Model.$expandIncludeAll = function(options) {...} (sequelize d2545644)

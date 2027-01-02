@@ -1,6 +1,7 @@
 package gr.uom.java.xmi.diff;
 
 import java.util.ArrayList;
+import gr.uom.java.xmi.decomposition.JsxElement;
 import gr.uom.java.xmi.decomposition.StatementObject;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -501,6 +502,9 @@ public class MappingOptimizer {
 				continue;
 			}
 			if(splitDeclaration(mappings, mappers)) {
+				continue;
+			}
+			if(splitElement(mappings, mappers)) {
 				continue;
 			}
 			Iterator<AbstractCodeMapping> mappingIterator = mappings.iterator();
@@ -1117,6 +1121,23 @@ public class MappingOptimizer {
 			sublist.add(list.get(index));
 		}
 		return sublist;
+	}
+
+	//an element split between an extracted component and the caller, which passes the children that did not move to the component, so both mappings are kept,
+	//i.e., return (<View style={page}><Title>About</Title><Scroll>{cards}</Scroll></View>); mapped to the element returned by PageScaffold, and to return (<PageScaffold title="About">{cards}</PageScaffold>);
+	private static boolean splitElement(List<AbstractCodeMapping> mappings, List<UMLOperationBodyMapper> mappers) {
+		if(mappings.size() != 2) {
+			return false;
+		}
+		for(int i=0; i<2; i++) {
+			UMLOperationBodyMapper childMapper = mappers.get(i);
+			if(childMapper.getParentMapper() != null && childMapper.getParentMapper().equals(mappers.get(1-i)) &&
+					childMapper.getOperationInvocation() instanceof JsxElement element && !element.getChildren().isEmpty() &&
+					childMapper.containsExtractedOperationInvocation(mappings.get(1-i))) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	//a declaration split into a declaration of the same variable without initializer and a later assignment of the variable, which are both mapped to it,

@@ -58,12 +58,16 @@ public class JsxElementDiffMatcher {
 			matchTag(closing1, closing2);
 			matchTokens(closing1, closing2);
 		}
-		for(JsxAttribute attribute : diff.getCommonAttributes()) {
-			JsxAttribute attribute2 = counterpart(attribute, diff.getElement2().getAttributes());
-			Tree attribute1Tree = find(srcTree, attribute.location(), LANG1);
-			Tree attribute2Tree = attribute2 != null ? find(dstTree, attribute2.location(), LANG2) : null;
-			if(attribute1Tree != null && attribute2Tree != null && attribute1Tree.isIsomorphicTo(attribute2Tree))
-				mappingStore.addMappingRecursively(attribute1Tree, attribute2Tree);
+		for(Pair<JsxAttribute, JsxAttribute> pair : diff.getCommonAttributes()) {
+			Tree attribute1 = find(srcTree, pair.getLeft().location(), LANG1);
+			Tree attribute2 = find(dstTree, pair.getRight().location(), LANG2);
+			if(attribute1 == null || attribute2 == null)
+				continue;
+			if(attribute1.isIsomorphicTo(attribute2))
+				mappingStore.addMappingRecursively(attribute1, attribute2);
+			else
+				//the values are the same after passing the arguments of an extracted component, i.e., style={styles.modeContainer} -> style={containerStyle}
+				matchChangedAttribute(attribute1, attribute2);
 		}
 		for(Pair<JsxAttribute, JsxAttribute> pair : diff.getChangedAttributes()) {
 			Tree attribute1 = find(srcTree, pair.getLeft().location(), LANG1);
@@ -84,8 +88,14 @@ public class JsxElementDiffMatcher {
 		for(Pair<JsxChild, JsxChild> pair : diff.getCommonChildren()) {
 			Tree child1 = find(srcTree, pair.getLeft().location(), LANG1);
 			Tree child2 = find(dstTree, pair.getRight().location(), LANG2);
-			if(child1 != null && child2 != null && child1.isIsomorphicTo(child2))
+			if(child1 == null || child2 == null)
+				continue;
+			if(child1.isIsomorphicTo(child2))
 				mappingStore.addMappingRecursively(child1, child2);
+			else if(pair.getLeft().isElement() && pair.getRight().isElement())
+				match(new JsxElementDiff(pair.getLeft().element(), pair.getRight().element()));
+			else if(child1.getType().name.equals(child2.getType().name))
+				matchChangedValue(child1, child2);
 		}
 		for(Pair<JsxChild, JsxChild> pair : diff.getChangedChildren()) {
 			if(pair.getLeft().isElement() && pair.getRight().isElement()) {
@@ -204,14 +214,6 @@ public class JsxElementDiffMatcher {
 				}
 			}
 		}
-	}
-
-	private static JsxAttribute counterpart(JsxAttribute attribute, List<JsxAttribute> attributes) {
-		for(JsxAttribute other : attributes) {
-			if(other.equals(attribute))
-				return other;
-		}
-		return null;
 	}
 
 	private static Tree child(Tree parent, String type) {

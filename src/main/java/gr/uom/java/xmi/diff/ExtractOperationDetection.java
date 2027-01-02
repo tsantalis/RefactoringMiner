@@ -39,6 +39,7 @@ import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.ComprehensionExpression;
 import gr.uom.java.xmi.decomposition.CompositeStatementObjectMapping;
 import gr.uom.java.xmi.decomposition.JsxElement;
+import gr.uom.java.xmi.decomposition.JsxElementPairs;
 import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.LeafExpression;
 import gr.uom.java.xmi.decomposition.LeafMapping;
@@ -49,6 +50,7 @@ import gr.uom.java.xmi.decomposition.ReplacementUtil;
 import gr.uom.java.xmi.decomposition.StatementObject;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
+import gr.uom.java.xmi.decomposition.replacement.JsxElementReplacement;
 import gr.uom.java.xmi.decomposition.replacement.MethodInvocationReplacement;
 import gr.uom.java.xmi.decomposition.replacement.Replacement;
 import gr.uom.java.xmi.decomposition.replacement.Replacement.ReplacementType;
@@ -393,6 +395,9 @@ public class ExtractOperationDetection {
 					}
 				}
 			}
+		}
+		if(operationBodyMapper != null) {
+			JsxElementPairs.map(operationBodyMapper, mapper, root);
 		}
 		if(operationBodyMapper != null && operationBodyMapper.getMappings().isEmpty()) {
 			mapReturnedExpressionReplacedWithCall(operationBodyMapper, mapper, addedOperation, addedOperationInvocation, null, true);
@@ -928,6 +933,9 @@ public class ExtractOperationDetection {
 			List<ExtractOperationRefactoring> refactorings, List<AbstractCodeMapping> additionalExactMatches,
 			CallTreeNode node, boolean severalCalls) throws RefactoringMinerTimedOutException {
 		UMLOperationBodyMapper nestedMapper = createMapperForExtractedMethod(mapper, node.getOriginalOperation(), node.getInvokedOperation(), node.getInvocation(), true);
+		if(nestedMapper != null) {
+			JsxElementPairs.map(nestedMapper, this.mapper, node);
+		}
 		if(nestedMapper != null && !containsRefactoringWithIdenticalMappings(refactorings, nestedMapper)) {
 			additionalExactMatches.addAll(nestedMapper.getExactMatches());
 			if(extractMatchCondition(nestedMapper, new ArrayList<AbstractCodeMapping>(), true) && (extractMatchCondition(operationBodyMapper, additionalExactMatches, true) || node.getOriginalOperation().delegatesTo(node.getInvokedOperation(), classDiff, modelDiff) != null)) {
@@ -965,7 +973,7 @@ public class ExtractOperationDetection {
 
 	private ExtractOperationRefactoring addNestedRefactoring(UMLOperationBodyMapper nestedMapper, UMLOperationBodyMapper mapper, UMLOperationBodyMapper operationBodyMapper,
 			List<ExtractOperationRefactoring> refactorings, CallTreeNode node) throws RefactoringMinerTimedOutException {
-		List<AbstractCall> nestedMatchingInvocations = matchingInvocations(node.getInvokedOperation(), node.getOriginalOperation().getAllOperationInvocations(), node.getOriginalOperation());
+		List<AbstractCall> nestedMatchingInvocations = matchingInvocations(node.getInvokedOperation(), callsIn(node.getOriginalOperation()), node.getOriginalOperation());
 		ExtractOperationRefactoring nestedRefactoring = new ExtractOperationRefactoring(nestedMapper, mapper.getContainer2(), nestedMatchingInvocations);
 		refactorings.add(nestedRefactoring);
 		operationBodyMapper.addChildMapper(nestedMapper);
@@ -1127,7 +1135,7 @@ public class ExtractOperationDetection {
 			addStatementInvocations(operationInvocations, statement);
 		}
 		removeInvocationsInExactLambdaMappings(operationInvocations, mapper);
-		addFunctionReferencesInJsxElements(operationInvocations, mapper);
+		addCallsInJsxElements(operationInvocations, mapper);
 		addPytestFixtureParameters(operationInvocations, mapper);
 		return operationInvocations;
 	}
@@ -1288,9 +1296,10 @@ public class ExtractOperationDetection {
 		}
 	}
 
-	//the functions passed by their name to JSX elements outside the exactly mapped statements, i.e., handleStop in <Draggable onStop={handleStop} />,
+	//the JSX elements of components outside the exactly mapped statements, i.e., <ClassCard item={item} /> calling the extracted function ClassCard({ item }),
+	//and the functions passed by their name to JSX elements, i.e., handleStop in <Draggable onStop={handleStop} />,
 	//which call the function extracted from the replaced inline function <Draggable onStop={(e) => {...}} />
-	private static void addFunctionReferencesInJsxElements(List<AbstractCall> operationInvocations, UMLOperationBodyMapper mapper) {
+	private static void addCallsInJsxElements(List<AbstractCall> operationInvocations, UMLOperationBodyMapper mapper) {
 		if(mapper.getContainer2().getBody() == null) {
 			return;
 		}
@@ -1300,6 +1309,11 @@ public class ExtractOperationDetection {
 				exactlyMappedStatements.add(mapping.getFragment2());
 			}
 		}
+		//a component used by the original caller too is not extracted from it, i.e., <QueryResultTable ... /> with the class QueryResultTable rewritten as a function (sqlectron 6d20036c)
+		Set<String> usedComponents = new HashSet<String>();
+		for(JsxElement element : JsxElementPairs.componentCalls(mapper.getContainer1())) {
+			usedComponents.add(element.getTag());
+		}
 		CompositeStatementObject body = mapper.getContainer2().getBody().getCompositeStatement();
 		List<AbstractCodeFragment> statements = new ArrayList<AbstractCodeFragment>(body.getLeaves());
 		for(CompositeStatementObject innerNode : body.getInnerNodes()) {
@@ -1307,6 +1321,11 @@ public class ExtractOperationDetection {
 		}
 		for(AbstractCodeFragment statement : statements) {
 			if(!exactlyMappedStatements.contains(statement)) {
+				for(JsxElement element : JsxElementPairs.componentCalls(statement)) {
+					if(!usedComponents.contains(element.getTag()) && !containsInvocation(operationInvocations, element)) {
+						operationInvocations.add(element);
+					}
+				}
 				for(JsxElement element : statement.getJsxElements()) {
 					for(MethodReference reference : element.getFunctionReferences()) {
 						if(!containsInvocation(operationInvocations, reference)) {
@@ -1361,6 +1380,13 @@ public class ExtractOperationDetection {
 		}
 	}
 
+	//the calls in the body of the operation, including the elements calling a component, i.e., <ClassCard item={item} />
+	static List<AbstractCall> callsIn(VariableDeclarationContainer operation) {
+		List<AbstractCall> calls = new ArrayList<AbstractCall>(operation.getAllOperationInvocations());
+		calls.addAll(JsxElementPairs.componentCalls(operation));
+		return calls;
+	}
+
 	public static boolean containsInvocation(List<AbstractCall> operationInvocations, AbstractCall invocation) {
 		for(AbstractCall operationInvocation : operationInvocations) {
 			if(operationInvocation.getLocationInfo().equals(invocation.getLocationInfo())) {
@@ -1388,7 +1414,7 @@ public class ExtractOperationDetection {
 		while(!queue.isEmpty()) {
 			CallTreeNode current = queue.poll();
 			UMLOperation caller = current == parent ? operation : current.getInvokedOperation();
-			List<AbstractCall> invocations = caller.getAllOperationInvocations();
+			List<AbstractCall> invocations = callsIn(caller);
 			for(UMLOperation addedOperation : addedOperations) {
 				for(AbstractCall invocation : invocations) {
 					if(invocation.matchesOperation(addedOperation, caller, classDiff, modelDiff)) {
@@ -1411,17 +1437,7 @@ public class ExtractOperationDetection {
 				return null;
 			}
 		}
-		List<UMLParameter> parameters = addedOperation.getParametersWithoutReturnType();
-		List<String> arguments = addedOperationInvocation.argumentsOfParameters(addedOperation);
-		Map<String, String> parameterToArgumentMap = new LinkedHashMap<String, String>();
-		for(int i=0; i<parameters.size(); i++) {
-			String argumentName = arguments.get(i);
-			if(argumentName == null) {
-				continue;
-			}
-			String parameterName = parameters.get(i).getName();
-			parameterToArgumentMap.put(parameterName, argumentName);
-		}
+		Map<String, String> parameterToArgumentMap = addedOperationInvocation.parameterToArgumentMap(addedOperation);
 		UMLOperation delegateMethod = findDelegateMethod(originalOperation, addedOperation, addedOperationInvocation);
 		return new UMLOperationBodyMapper(mapper,
 				delegateMethod != null ? delegateMethod : addedOperation,
@@ -1545,6 +1561,12 @@ public class ExtractOperationDetection {
 		}
 		boolean mappingOwnedByLambda = false;
 		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+			for(Replacement r : mapping.getReplacements()) {
+				if(r instanceof JsxElementReplacement elementReplacement && elementReplacement.getDiff().hasMoreCommonThanAddedParts()) {
+					mappings += elementReplacement.getDiff().matchedNestedElements();
+					nonMappedElementsT2 -= JsxElementPairs.variablesWithoutAddedCode(operationBodyMapper, elementReplacement.getDiff());
+				}
+			}
 			if(mapping.getFragment1().ownedByLambda()) {
 				mappingOwnedByLambda = true;
 			}

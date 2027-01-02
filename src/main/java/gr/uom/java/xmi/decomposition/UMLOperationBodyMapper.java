@@ -15405,6 +15405,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				if(invocation != null && invocation.equals(operationInvocation)) {
 					return true;
 				}
+				//a component is called with an element, which is not among the method invocations, i.e., return <CollapsedSearchBar onOpen={() => setExpanded(true)} />;
+				else if(operationInvocation instanceof JsxElement element && JsxElementPairs.isOutermostElement(element, fragment)) {
+					return true;
+				}
 				else if(fragment instanceof StatementObject) {
 					if(fragment.getMethodInvocations().contains(operationInvocation)) {
 						return true;

@@ -27,6 +27,9 @@ public class JsxElementDiffMatcher {
 	private final ExtendedMultiMappingStore mappingStore;
 	private final Constants LANG1;
 	private final Constants LANG2;
+	//the elements passed to the matcher, which contain all the matched elements
+	private Tree rootElement1;
+	private Tree rootElement2;
 
 	public JsxElementDiffMatcher(Tree srcTree, Tree dstTree, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
 		this.srcTree = srcTree;
@@ -41,20 +44,24 @@ public class JsxElementDiffMatcher {
 		Tree element2 = TreeUtilFunctions.findByLocationInfo(dstTree, diff.getElement2().getLocationInfo(), LANG2, LANG2.JSX_ELEMENT, LANG2.JSX_SELF_CLOSING_ELEMENT);
 		if(element1 == null || element2 == null)
 			return;
-		mappingStore.addMapping(element1, element2);
+		if(rootElement1 == null) {
+			rootElement1 = element1;
+			rootElement2 = element2;
+		}
+		mapCounterparts(element1, element2);
 		//the opening tag holds the attributes, which are the element itself when it is self closing
 		Tree opening1 = element1.getType().name.equals(LANG1.JSX_ELEMENT) ? child(element1, LANG1.JSX_OPENING_ELEMENT) : element1;
 		Tree opening2 = element2.getType().name.equals(LANG2.JSX_ELEMENT) ? child(element2, LANG2.JSX_OPENING_ELEMENT) : element2;
 		if(opening1 != null && opening2 != null) {
 			if(opening1 != element1 || opening2 != element2)
-				mappingStore.addMapping(opening1, opening2);
+				mapCounterparts(opening1, opening2);
 			matchTag(opening1, opening2);
 			matchTokens(opening1, opening2);
 		}
 		Tree closing1 = child(element1, LANG1.JSX_CLOSING_ELEMENT);
 		Tree closing2 = child(element2, LANG2.JSX_CLOSING_ELEMENT);
 		if(closing1 != null && closing2 != null) {
-			mappingStore.addMapping(closing1, closing2);
+			mapCounterparts(closing1, closing2);
 			matchTag(closing1, closing2);
 			matchTokens(closing1, closing2);
 		}
@@ -113,6 +120,24 @@ public class JsxElementDiffMatcher {
 					matchChangedValue(child1, child2);
 			}
 		}
+	}
+
+	//an element has a single counterpart within the matched elements, as the leaf matcher may pair it with an element in another nesting level, i.e.,
+	//<KeyboardAvoidingView> in <><KeyboardAvoidingView>...</KeyboardAvoidingView></> with the fragment <> around it (Snorting-Code a247fa26)
+	private void mapCounterparts(Tree tree1, Tree tree2) {
+		for(Tree dst : new ArrayList<>(mappingStore.getDsts(tree1) != null ? mappingStore.getDsts(tree1) : List.of())) {
+			if(dst != tree2 && isWithin(dst, rootElement2))
+				mappingStore.removeMapping(tree1, dst);
+		}
+		for(Tree src : new ArrayList<>(mappingStore.getSrcs(tree2) != null ? mappingStore.getSrcs(tree2) : List.of())) {
+			if(src != tree1 && isWithin(src, rootElement1))
+				mappingStore.removeMapping(src, tree2);
+		}
+		mappingStore.addMapping(tree1, tree2);
+	}
+
+	private static boolean isWithin(Tree tree, Tree root) {
+		return tree == root || tree.getParents().contains(root);
 	}
 
 	//the tag of an opening or closing element, i.e., Draggable in <Draggable ...>

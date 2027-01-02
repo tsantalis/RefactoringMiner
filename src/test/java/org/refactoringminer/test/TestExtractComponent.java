@@ -15,9 +15,13 @@ import org.refactoringminer.api.Refactoring;
 import org.refactoringminer.api.RefactoringHandler;
 import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl;
 
+import gr.uom.java.xmi.VariableDeclarationContainer;
+import gr.uom.java.xmi.decomposition.JsxElement;
 import gr.uom.java.xmi.decomposition.LeafMapping;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
+import gr.uom.java.xmi.decomposition.replacement.JsxElementReplacement;
 import gr.uom.java.xmi.diff.ExtractOperationRefactoring;
+import gr.uom.java.xmi.diff.JsxElementDiff;
 import gr.uom.java.xmi.diff.UMLClassDiff;
 import gr.uom.java.xmi.diff.UMLModelDiff;
 
@@ -156,6 +160,82 @@ public class TestExtractComponent {
 		assertEquals(List.of("L2 R2"), callerMappings(Map.of("src/About.tsx", before), Map.of("src/About.tsx", after)));
 	}
 
+	//the component stores the card in a variable, and adds <View style={styles.content}> around its header
+	@Test
+	public void testElementAddedAroundChildren() throws Exception {
+		String before = """
+				export function EventPopup({ title, onClose }: EventPopupProps) {
+				  return (
+				    <Pressable style={styles.backdrop} onPress={onClose}>
+				      <Pressable style={styles.card} onPress={(e) => e.stopPropagation()}>
+				        <View style={styles.header}>
+				          <Text style={styles.title}>{title}</Text>
+				          <Icon name="close" size={20} color="#111" />
+				        </View>
+				        <Text style={styles.body}>Details</Text>
+				      </Pressable>
+				    </Pressable>
+				  );
+				}
+				""";
+		String after = """
+				export function EventPopup({ title, onClose }: EventPopupProps) {
+				  return <PopupTemplate title={title} onClose={onClose} renderBody={() => <Text style={styles.body}>Details</Text>} />;
+				}
+				function PopupTemplate({ title, onClose, renderBody }: PopupTemplateProps) {
+				  const card = (
+				    <Pressable style={styles.card} onPress={(e) => e.stopPropagation()}>
+				      <View style={styles.content}>
+				        <View style={styles.header}>
+				          <Text style={styles.title}>{title}</Text>
+				          <Icon name="close" size={20} color="#111" />
+				        </View>
+				        {renderBody()}
+				      </View>
+				    </Pressable>
+				  );
+				  return (
+				    <Pressable style={styles.backdrop} onPress={onClose}>
+				      {card}
+				    </Pressable>
+				  );
+				}
+				""";
+		List<JsxElementDiff> diffs = elementDiffs(Map.of("src/EventPopup.tsx", before), Map.of("src/EventPopup.tsx", after));
+		assertEquals(List.of("backdrop", "card"), diffs.stream().map(diff -> diff.getElement1().getAttributes().get(0).value().replaceAll("\\{styles\\.|\\}", "")).sorted().toList());
+		JsxElementDiff card = diffs.stream().filter(diff -> diff.getElement1().getString().startsWith("<Pressable style={styles.card}")).findFirst().orElseThrow();
+		assertEquals(List.of("styles.content"), card.getAddedWrappers().stream().map(wrapper -> wrapper.getAttributes().get(0).expression()).toList());
+		assertEquals(List.of("styles.header"), card.getCommonChildren().stream().map(pair -> pair.getLeft().element().getAttributes().get(0).expression()).toList());
+	}
+
+	//the first <Text> was removed, and the second one is paired with the remaining <Text>, although its style changed
+	@Test
+	public void testSiblingsWithSameTag() throws Exception {
+		String before = """
+				export function Settings({ dark }: SettingsProps) {
+				  return (
+				    <Scroll style={styles.page}>
+				      <Text style={dark ? styles.dark : styles.light}>Appearance</Text>
+				      <Text style={dark ? styles.darkTitle : styles.title}>Account</Text>
+				    </Scroll>
+				  );
+				}
+				""";
+		String after = """
+				export function Settings({ dark }: SettingsProps) {
+				  return (
+				    <Scroll style={styles.page}>
+				      <Text style={titleStyle}>Account</Text>
+				    </Scroll>
+				  );
+				}
+				""";
+		UMLOperationBodyMapper mapper = modelDiff(Map.of("src/Settings.tsx", before), Map.of("src/Settings.tsx", after)).getCommonClassDiffList().stream()
+				.flatMap(classDiff -> classDiff.getOperationBodyMapperList().stream()).filter(m -> m.getContainer1().getName().equals("Settings")).findFirst().orElseThrow();
+		JsxElementDiff diff = new JsxElementDiff(returnedElement(mapper.getContainer1()), returnedElement(mapper.getContainer2()));
+		assertEquals(List.of("Account"), diff.getChildElementDiffs().stream().map(child -> child.getElement1().getChildren().get(0).string()).toList());
+	}
+
 	//the component was called before too, and only its implementation is replaced
 	@Test
 	public void testComponentAlreadyUsed() throws Exception {
@@ -180,9 +260,26 @@ public class TestExtractComponent {
 		assertEquals(List.of(), extractions(Map.of("src/Profile.tsx", BEFORE), Map.of("src/Profile.tsx", component + AFTER)));
 	}
 
-	private static List<String> callerMappings(Map<String, String> before, Map<String, String> after) throws Exception {
+	private static UMLModelDiff modelDiff(Map<String, String> before, Map<String, String> after) throws Exception {
 		UMLModelDiff diff = new GitHistoryRefactoringMinerImpl().createModel(before, Set.of("src")).diff(new GitHistoryRefactoringMinerImpl().createModel(after, Set.of("src")));
 		diff.getRefactorings();
+		return diff;
+	}
+
+	//the diffs of the elements mapped to the extracted components
+	private static List<JsxElementDiff> elementDiffs(Map<String, String> before, Map<String, String> after) throws Exception {
+		return modelDiff(before, after).getRefactorings().stream().filter(r -> r instanceof ExtractOperationRefactoring)
+				.flatMap(r -> ((ExtractOperationRefactoring)r).getBodyMapper().getMappings().stream()).flatMap(mapping -> mapping.getReplacements().stream())
+				.filter(replacement -> replacement instanceof JsxElementReplacement).map(replacement -> ((JsxElementReplacement)replacement).getDiff()).toList();
+	}
+
+	private static JsxElement returnedElement(VariableDeclarationContainer container) {
+		return container.getBody().getCompositeStatement().getLeaves().get(0).getJsxElements().stream()
+				.max(Comparator.comparingInt(element -> element.getString().length())).orElseThrow();
+	}
+
+	private static List<String> callerMappings(Map<String, String> before, Map<String, String> after) throws Exception {
+		UMLModelDiff diff = modelDiff(before, after);
 		List<String> mappings = new ArrayList<>();
 		for(UMLClassDiff classDiff : diff.getCommonClassDiffList()) {
 			for(UMLOperationBodyMapper mapper : classDiff.getOperationBodyMapperList()) {

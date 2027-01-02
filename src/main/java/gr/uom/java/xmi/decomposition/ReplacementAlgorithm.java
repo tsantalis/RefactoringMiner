@@ -9667,12 +9667,14 @@ public class ReplacementAlgorithm {
 		return true;
 	}
 
-	//the data objects without initializers nested in other anonymous classes of the statement
+	//the data objects without initializers nested in other anonymous classes of the statement, or in its JSX elements, whose diff pairs the objects of
+	//the corresponding attributes, i.e., the repeated <Text style={[styles.title, { color: colors.text }]}> (SOEN390-Mini-Cap-Project 017d0e72)
 	private static boolean[] nestedDataObjects(AbstractCodeFragment statement, List<AnonymousClassDeclarationObject> anonymousClassDeclarations) {
 		boolean[] nestedDataObjects = new boolean[anonymousClassDeclarations.size()];
 		for(int i=0; i<anonymousClassDeclarations.size(); i++) {
 			AnonymousClassDeclarationObject anonymousClassDeclaration = anonymousClassDeclarations.get(i);
-			nestedDataObjects[i] = dataObject(anonymousClassDeclaration) && nestedInAnotherAnonymousClass(statement, anonymousClassDeclaration);
+			nestedDataObjects[i] = dataObject(anonymousClassDeclaration) && (nestedInAnotherAnonymousClass(statement, anonymousClassDeclaration) ||
+					statement.getJsxElements().stream().anyMatch(element -> element.getLocationInfo().subsumes(anonymousClassDeclaration.getLocationInfo())));
 		}
 		return nestedDataObjects;
 	}

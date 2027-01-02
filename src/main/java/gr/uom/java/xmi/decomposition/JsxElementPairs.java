@@ -66,7 +66,8 @@ public class JsxElementPairs {
 			LocationInfo location1 = original.element.getLocationInfo();
 			LocationInfo location2 = returned.element.getLocationInfo();
 			for(AbstractCodeMapping mapping : new ArrayList<>(operationBodyMapper.getMappings())) {
-				boolean within1 = location1.subsumes(mapping.getFragment1().getLocationInfo());
+				//the nested element without a counterpart in the returned element may be mapped to another element of the component, i.e., the element stored in const card
+				boolean within1 = location1.subsumes(mapping.getFragment1().getLocationInfo()) && !diff.isRemoved(mapping.getFragment1().getLocationInfo());
 				boolean within2 = location2.subsumes(mapping.getFragment2().getLocationInfo());
 				if(mapping.getFragment2() == returned.statement || within1 != within2) {
 					operationBodyMapper.removeMapping(mapping);

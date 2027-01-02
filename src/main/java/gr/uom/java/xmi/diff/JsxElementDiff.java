@@ -15,7 +15,8 @@ import gr.uom.java.xmi.decomposition.JsxElement.JsxChild;
 /**
  * The difference between two JSX elements: the attributes are paired by name (common, changed value, removed, added),
  * and the children in order, i.e., the identical children in their longest common subsequence,
- * and between them the nested elements with the same tag (compared recursively) and the other children by position.
+ * and between them the nested elements with the same tag (compared recursively) and the other children by position,
+ * where the children of an element added or removed around them are compared in place of it.
  */
 public class JsxElementDiff {
 	private final JsxElement element1;
@@ -29,6 +30,9 @@ public class JsxElementDiff {
 	private final List<JsxElementDiff> childElementDiffs = new ArrayList<>();
 	private final List<JsxChild> removedChildren = new ArrayList<>();
 	private final List<JsxChild> addedChildren = new ArrayList<>();
+	//the elements around children of the other element, i.e., <View style={content}> added around the unchanged <View style={header}>
+	private final List<JsxElement> removedWrappers = new ArrayList<>();
+	private final List<JsxElement> addedWrappers = new ArrayList<>();
 
 	public JsxElementDiff(JsxElement element1, JsxElement element2) {
 		this.element1 = element1;
@@ -60,8 +64,8 @@ public class JsxElementDiff {
 	}
 
 	private void diffChildren() {
-		List<JsxChild> children1 = element1.getChildren();
-		List<JsxChild> children2 = element2.getChildren();
+		List<JsxChild> children1 = withoutWrappers(element1.getChildren(), element2.getChildren(), removedWrappers);
+		List<JsxChild> children2 = withoutWrappers(element2.getChildren(), element1.getChildren(), addedWrappers);
 		int[][] lcs = new int[children1.size() + 1][children2.size() + 1];
 		for(int i = children1.size() - 1; i >= 0; i--) {
 			for(int j = children2.size() - 1; j >= 0; j--) {
@@ -88,26 +92,38 @@ public class JsxElementDiff {
 		diffGap(children1.subList(gapStart1, children1.size()), children2.subList(gapStart2, children2.size()));
 	}
 
-	//the changed children between two identical ones: the nested elements with the same tag in order, then the other children by position when equally many
+	//the children, where each element wrapping a child of the other element is replaced with its own children, i.e., the children of PopupTemplate
+	//<Pressable style={card}><View style={content}><View style={header}>...</View>{renderBody()}</View></Pressable> compared with the original
+	//<Pressable style={card}><View style={header}>...</View>...</Pressable>
+	private static List<JsxChild> withoutWrappers(List<JsxChild> children, List<JsxChild> otherChildren, List<JsxElement> wrappers) {
+		List<JsxChild> unwrapped = new ArrayList<>();
+		for(JsxChild child : children) {
+			if(child.isElement() && !containsSameElement(otherChildren, child) && child.element().getChildren().stream()
+					.anyMatch(nested -> containsSameElement(otherChildren, nested) && !containsSameElement(children, nested))) {
+				wrappers.add(child.element());
+				unwrapped.addAll(child.element().getChildren());
+			}
+			else {
+				unwrapped.add(child);
+			}
+		}
+		return unwrapped;
+	}
+
+	//an element with the same tag and attributes, or an identical element when it has no attributes, regardless of the changes in its children
+	private static boolean containsSameElement(List<JsxChild> children, JsxChild child) {
+		return child.isElement() && children.stream().anyMatch(other -> other.isElement() && (other.string().equals(child.string()) ||
+				(!child.element().getAttributes().isEmpty() && other.element().getTag().equals(child.element().getTag()) &&
+				other.element().getAttributes().equals(child.element().getAttributes()))));
+	}
+
+	//the changed children between two identical ones: the nested elements with the same tag, then the other children by position when equally many
 	private void diffGap(List<JsxChild> gap1, List<JsxChild> gap2) {
 		List<JsxChild> remaining1 = new ArrayList<>(gap1);
 		List<JsxChild> remaining2 = new ArrayList<>(gap2);
-		int start2 = 0;
-		for(JsxChild child1 : gap1) {
-			if(!child1.isElement())
-				continue;
-			for(int k = start2; k < remaining2.size(); k++) {
-				JsxChild child2 = remaining2.get(k);
-				if(child2.isElement() && child1.element().getTag().equals(child2.element().getTag())) {
-					changedChildren.add(Pair.of(child1, child2));
-					childElementDiffs.add(new JsxElementDiff(child1.element(), child2.element()));
-					remaining1.removeIf(c -> c == child1);
-					remaining2.remove(k);
-					start2 = k;
-					break;
-				}
-			}
-		}
+		diffElements(gap1.stream().filter(JsxChild::isElement).toList(), gap2.stream().filter(JsxChild::isElement).toList());
+		remaining1.removeIf(c -> changedChildren.stream().anyMatch(pair -> pair.getLeft() == c));
+		remaining2.removeIf(c -> changedChildren.stream().anyMatch(pair -> pair.getRight() == c));
 		List<JsxChild> others1 = remaining1.stream().filter(c -> !c.isElement()).toList();
 		List<JsxChild> others2 = remaining2.stream().filter(c -> !c.isElement()).toList();
 		if(others1.size() == others2.size()) {
@@ -119,6 +135,37 @@ public class JsxElementDiff {
 		}
 		removedChildren.addAll(remaining1);
 		addedChildren.addAll(remaining2);
+	}
+
+	//the nested elements with the same tag, paired in the order having the most parts in common, i.e., the original <Text>Appearance</Text> and <Text>Account</Text>
+	//compared with the remaining <Text>Account</Text> (soen390-commit-and-pray 5f98a8aa)
+	private void diffElements(List<JsxChild> elements1, List<JsxChild> elements2) {
+		JsxElementDiff[][] diffs = new JsxElementDiff[elements1.size()][elements2.size()];
+		int[][] commonParts = new int[elements1.size() + 1][elements2.size() + 1];
+		for(int i = elements1.size() - 1; i >= 0; i--) {
+			for(int j = elements2.size() - 1; j >= 0; j--) {
+				commonParts[i][j] = Math.max(commonParts[i + 1][j], commonParts[i][j + 1]);
+				if(elements1.get(i).element().getTag().equals(elements2.get(j).element().getTag())) {
+					diffs[i][j] = new JsxElementDiff(elements1.get(i).element(), elements2.get(j).element());
+					commonParts[i][j] = Math.max(commonParts[i][j], diffs[i][j].commonParts() + commonParts[i + 1][j + 1]);
+				}
+			}
+		}
+		int i = 0, j = 0;
+		while(i < elements1.size() && j < elements2.size()) {
+			if(diffs[i][j] != null && commonParts[i][j] == diffs[i][j].commonParts() + commonParts[i + 1][j + 1]) {
+				changedChildren.add(Pair.of(elements1.get(i), elements2.get(j)));
+				childElementDiffs.add(diffs[i][j]);
+				i++;
+				j++;
+			}
+			else if(commonParts[i][j] == commonParts[i][j + 1]) {
+				j++;
+			}
+			else {
+				i++;
+			}
+		}
 	}
 
 	//the elements are counterparts when they have the same tag, or a renamed tag with at least half of their attributes and children in common
@@ -137,12 +184,12 @@ public class JsxElementDiff {
 	}
 
 	public int addedParts() {
-		return (isTagChanged() ? 1 : 0) + changedAttributes.size() + addedAttributes.size() + changedExpressions() + parts(addedChildren) +
+		return (isTagChanged() ? 1 : 0) + changedAttributes.size() + addedAttributes.size() + changedExpressions() + parts(addedChildren) + wrapperParts(addedWrappers) +
 				childElementDiffs.stream().mapToInt(JsxElementDiff::addedParts).sum();
 	}
 
 	public int removedParts() {
-		return (isTagChanged() ? 1 : 0) + changedAttributes.size() + removedAttributes.size() + changedExpressions() + parts(removedChildren) +
+		return (isTagChanged() ? 1 : 0) + changedAttributes.size() + removedAttributes.size() + changedExpressions() + parts(removedChildren) + wrapperParts(removedWrappers) +
 				childElementDiffs.stream().mapToInt(JsxElementDiff::removedParts).sum();
 	}
 
@@ -162,6 +209,7 @@ public class JsxElementDiff {
 	//the element at the location has no counterpart, as it is in a removed child or in a changed expression
 	public boolean isRemoved(LocationInfo location) {
 		return removedChildren.stream().anyMatch(child -> child.location().subsumes(location)) ||
+				removedWrappers.stream().anyMatch(wrapper -> wrapper.getLocationInfo().equals(location)) ||
 				changedChildren.stream().anyMatch(pair -> !pair.getLeft().isElement() && pair.getLeft().location().subsumes(location)) ||
 				childElementDiffs.stream().anyMatch(childDiff -> childDiff.isRemoved(location));
 	}
@@ -186,6 +234,10 @@ public class JsxElementDiff {
 
 	private static int parts(List<JsxChild> children) {
 		return children.stream().mapToInt(child -> child.isElement() ? parts(child.element()) : 1).sum();
+	}
+
+	private static int wrapperParts(List<JsxElement> wrappers) {
+		return wrappers.stream().mapToInt(wrapper -> 1 + wrapper.getAttributes().size()).sum();
 	}
 
 	private static int parts(JsxElement element) {
@@ -224,7 +276,7 @@ public class JsxElementDiff {
 
 	public boolean isEmpty() {
 		return !isTagChanged() && changedAttributes.isEmpty() && removedAttributes.isEmpty() && addedAttributes.isEmpty() &&
-				changedChildren.isEmpty() && removedChildren.isEmpty() && addedChildren.isEmpty();
+				changedChildren.isEmpty() && removedChildren.isEmpty() && addedChildren.isEmpty() && removedWrappers.isEmpty() && addedWrappers.isEmpty();
 	}
 
 	public JsxElement getElement1() {
@@ -271,6 +323,10 @@ public class JsxElementDiff {
 		return addedChildren;
 	}
 
+	public List<JsxElement> getAddedWrappers() {
+		return addedWrappers;
+	}
+
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
 		sb.append("<").append(element1.getTag()).append(">");
@@ -288,6 +344,10 @@ public class JsxElementDiff {
 		for(Pair<JsxChild, JsxChild> pair : changedChildren)
 			if(!pair.getLeft().isElement())
 				sb.append("\n  changed child ").append(pair.getLeft()).append(" -> ").append(pair.getRight());
+		for(JsxElement wrapper : removedWrappers)
+			sb.append("\n  removed wrapper <").append(wrapper.getTag()).append(">");
+		for(JsxElement wrapper : addedWrappers)
+			sb.append("\n  added wrapper <").append(wrapper.getTag()).append(">");
 		for(JsxChild child : removedChildren)
 			sb.append("\n  removed child ").append(child);
 		for(JsxChild child : addedChildren)

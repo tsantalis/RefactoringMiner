@@ -10,11 +10,11 @@
 **File**: [data.json](https://github.com/tsantalis/RefactoringMiner/blob/master/src/test/resources/oracle/data.json)
 
 The original benchmark has been extended by adding newly supported refactoring types by RefactoringMiner.
-As of **January 1, 2027** the precision and recall of RefactoringMiner on this benchmark is:
+As of **January 2, 2027** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|12773  | 13  | 191  | 0.999  | 0.985|
+|**Total**|12781  | 13  | 183  | 0.999  | 0.986|
 |Extract Method|1024  |  1  | 15  | 0.999  | 0.986|
 |Rename Class|56  |  0  |  2  | 1.000  | 0.966|
 |Move Attribute|260  |  0  |  8  | 1.000  | 0.970|
@@ -35,7 +35,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 |Extract Superclass|76  |  0  |  0  | 1.000  | 1.000|
 |Extract Subclass| 4  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|109  |  0  |  0  | 1.000  | 1.000|
-|Extract And Move Method|149  |  0  | 46  | 1.000  | 0.764|
+|Extract And Move Method|157  |  0  | 38  | 1.000  | 0.805|
 |Move And Inline Method|13  |  0  |  4  | 1.000  | 0.765|
 |Replace Anonymous With Class| 8  |  0  |  0  | 1.000  | 1.000|
 |Rename Package|16  |  0  |  0  | 1.000  | 1.000|

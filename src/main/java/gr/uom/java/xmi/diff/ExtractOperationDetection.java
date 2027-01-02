@@ -508,6 +508,82 @@ public class ExtractOperationDetection {
 				return;
 			}
 		}
+		if(addedOperation.getBody() != null) {
+			LeafMapping mapping = mapConditionReturningTrueReplacedWithCall(operationBodyMapper, mapper, addedOperation, addedOperationInvocation, sharedFields);
+			if(mapping != null) {
+				addMappingOfReturnedPart(operationBodyMapper, mapping);
+			}
+		}
+	}
+
+	//the call replaces another call, which is the condition of the added operation for returning true, possibly with swapped operands and for the elements of a collection,
+	//i.e., if(!primaryKey.equalsIgnoreCase(colName)) -> if(!isPrimaryKey(colName, pKeys)) with for(String pKey : pKeys) if(colName.equalsIgnoreCase(pKey)) return true; in isPrimaryKey(colName, pKeys) (jfinal 881baed8)
+	private static LeafMapping mapConditionReturningTrueReplacedWithCall(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper mapper, UMLOperation addedOperation, AbstractCall addedOperationInvocation, boolean sharedFields) {
+		for(CompositeStatementObject composite : addedOperation.getBody().getCompositeStatement().getInnerNodes()) {
+			if(!composite.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT) || composite.getExpressions().size() != 1 ||
+					composite.getLeaves().size() != 1 || !composite.getLeaves().get(0).getString().equals(mapper.LANG2.RETURN_TRUE)) {
+				continue;
+			}
+			AbstractCall call2 = composite.getExpressions().get(0).invocationCoveringEntireFragment();
+			//a call without receiver, and a variable which is not a parameter, belong to the other object
+			if(call2 == null || (!sharedFields && (call2.getExpression() == null || !composite.getExpressions().get(0).getVariables().stream().allMatch(variable ->
+					addedOperation.getParameterNameList().contains(variable.getString()) || loopVariable(variable.getString(), composite))))) {
+				continue;
+			}
+			for(AbstractCodeMapping mapping : mapper.getMappings()) {
+				if(containsCall(mapping.getFragment2(), addedOperationInvocation)) {
+					AbstractCodeFragment replaced = expressionReplacedWithCall(mapping, addedOperationInvocation);
+					if(replaced == null) {
+						continue;
+					}
+					for(AbstractCall call1 : mapping.getFragment1().getMethodInvocations()) {
+						if(call1.actualString().equals(replaced.getString()) && replaced.getLocationInfo().subsumes(call1.getLocationInfo()) &&
+								call1.identicalName(call2) && sameOperands(call1, call2, composite, operationBodyMapper)) {
+							LeafMapping conditionMapping = new LeafMapping(call1.asLeafExpression(), call2.asLeafExpression(), mapper.getContainer1(), addedOperation);
+							if(call1.getExpression() != null && call2.arguments().contains(call1.getExpression()) || call2.getExpression() != null && call1.arguments().contains(call2.getExpression())) {
+								conditionMapping.addReplacement(new MethodInvocationReplacement(call1.actualString(), call2.actualString(), call1, call2, ReplacementType.METHOD_INVOCATION_EXPRESSION_ARGUMENT_SWAPPED));
+							}
+							return conditionMapping;
+						}
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	//the receivers and arguments are the same in any order, where a loop variable of the second call stands for one operand of the first call
+	private static boolean sameOperands(AbstractCall call1, AbstractCall call2, CompositeStatementObject condition2, UMLOperationBodyMapper operationBodyMapper) {
+		List<String> operands1 = operands(call1);
+		List<String> operands2 = operands(call2);
+		if(operands1.size() != operands2.size()) {
+			return false;
+		}
+		List<String> remaining2 = new ArrayList<>();
+		for(String operand2 : operands2) {
+			if(!operands1.remove(withArguments(operand2, operationBodyMapper))) {
+				remaining2.add(operand2);
+			}
+		}
+		return remaining2.isEmpty() || (remaining2.size() == 1 && operands2.size() > 1 && loopVariable(remaining2.get(0), condition2));
+	}
+
+	private static List<String> operands(AbstractCall call) {
+		List<String> operands = new ArrayList<>(call.arguments());
+		if(call.getExpression() != null) {
+			operands.add(call.getExpression());
+		}
+		return operands;
+	}
+
+	private static boolean loopVariable(String name, CompositeStatementObject statement) {
+		for(CompositeStatementObject parent = statement.getParent(); parent != null; parent = parent.getParent()) {
+			if(parent.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) &&
+					parent.getVariableDeclarations().stream().anyMatch(declaration -> declaration.getVariableName().equals(name))) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	//the added operation returns everything in the expression replaced with its call, and possibly more, i.e., if((SysCommands)wParam == SC_KEYMENU) -> if(GetSysCommand(wParam) == SC_KEYMENU)

@@ -9881,7 +9881,7 @@ public class ReplacementAlgorithm {
 	}
 
 	//the value of ++i and --i is not used in an updater, i.e., ++i -> i++
-	private static String postfixUpdater(String updater) {
+	protected static String postfixUpdater(String updater) {
 		return updater.startsWith("++") || updater.startsWith("--") ? updater.substring(2) + updater.substring(0, 2) : updater;
 	}
 

@@ -751,6 +751,87 @@ public class TestExtractMethodFromPartOfStatement {
 				""", "isPartSeparator");
 	}
 
+	//the value of an increment statement is not used (neo4j 4712de47)
+	@Test
+	public void testPrefixIncrementStatementToPostfix() {
+		for(String operator : List.of("++", "--")) {
+			assertExtracted("Iterations.java", """
+					class Iterations {
+					    int total = 0;
+					    int run(int max) {
+					        int local = 0;
+					        while (local < max) {
+					            local = step(local);
+					            %stotal;
+					        }
+					        return local;
+					    }
+					}
+					""".formatted(operator), """
+					class Iterations {
+					    int total = 0;
+					    int run(int max) {
+					        int local = 0;
+					        while (local < max) {
+					            local = step(local);
+					            updateTotal();
+					        }
+					        return local;
+					    }
+					    void updateTotal() {
+					        total%s;
+					    }
+					}
+					""".formatted(operator), "updateTotal");
+		}
+	}
+
+	private static final String PREDICATE_BEFORE = """
+			class Dialect {
+			    void update(String primaryKey, Map<String, Object> columns, StringBuilder sql) {
+			        for (Entry<String, Object> e : columns.entrySet()) {
+			            String colName = e.getKey();
+			            if (!primaryKey.equalsIgnoreCase(colName)) {
+			                sql.append(colName).append(" = ? ");
+			            }
+			        }
+			    }
+			}
+			""";
+
+	private static final String PREDICATE_AFTER = """
+			class Dialect {
+			    void update(String[] pKeys, Map<String, Object> columns, StringBuilder sql) {
+			        for (Entry<String, Object> e : columns.entrySet()) {
+			            String colName = e.getKey();
+			            if (!isPrimaryKey(colName, pKeys)) {
+			                sql.append(colName).append(" = ? ");
+			            }
+			        }
+			    }
+			    boolean isPrimaryKey(String colName, String[] pKeys) {
+			        for (String pKey : pKeys)
+			            if (%s)
+			                return true;
+			        return false;
+			    }
+			}
+			""";
+
+	//the condition returning true is the value of the added method, with swapped operands for the elements of an array (jfinal 881baed8)
+	@Test
+	public void testConditionReturningTrue() {
+		assertExtracted("Dialect.java", PREDICATE_BEFORE, PREDICATE_AFTER.formatted("colName.equalsIgnoreCase(pKey)"), "isPrimaryKey");
+		assertExtracted("Dialect.java", PREDICATE_BEFORE, PREDICATE_AFTER.formatted("pKey.equalsIgnoreCase(colName)"), "isPrimaryKey");
+	}
+
+	//the condition returning true is another one
+	@Test
+	public void testAnotherConditionReturningTrue() {
+		assertNothingExtracted("Dialect.java", PREDICATE_BEFORE, PREDICATE_AFTER.formatted("colName.startsWith(pKey)"));
+		assertNothingExtracted("Dialect.java", PREDICATE_BEFORE, PREDICATE_AFTER.formatted("pKey.equalsIgnoreCase(defaultKey)"));
+	}
+
 	private static void assertExtracted(String file, String before, String after, String methodName) {
 		List<String> extracted = extractedMethods(file, before, after);
 		assertEquals(1, extracted.size(), extracted.toString());

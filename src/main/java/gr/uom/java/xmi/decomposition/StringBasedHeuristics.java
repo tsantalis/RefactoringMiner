@@ -1265,6 +1265,16 @@ public class StringBasedHeuristics {
 		return false;
 	}
 
+	//the value of the update is not used in a statement, i.e., ++totalIterations; -> totalIterations++; (neo4j 4712de47)
+	private static boolean sameUpdateStatement(String s1, String s2, AbstractCodeFragment fragment1, AbstractCodeFragment fragment2, Constants LANG1, Constants LANG2) {
+		if(!(fragment1 instanceof StatementObject) || !(fragment2 instanceof StatementObject) || !s1.endsWith(LANG1.STATEMENT_TERMINATION) || !s2.endsWith(LANG2.STATEMENT_TERMINATION)) {
+			return false;
+		}
+		String update1 = s1.substring(0, s1.length() - LANG1.STATEMENT_TERMINATION.length());
+		String update2 = s2.substring(0, s2.length() - LANG2.STATEMENT_TERMINATION.length());
+		return ReplacementAlgorithm.postfixUpdater(update1).equals(ReplacementAlgorithm.postfixUpdater(update2));
+	}
+
 	protected static boolean differOnlyInCastExpressionOrPrefixOperatorOrInfixOperand(String s1, String s2, Map<String, List<AbstractCall>> methodInvocationMap1, Map<String, List<AbstractCall>> methodInvocationMap2,
 			AbstractCodeFragment fragment1, AbstractCodeFragment fragment2, List<VariableDeclaration> variableDeclarations1, List<VariableDeclaration> variableDeclarations2, ReplacementInfo info, UMLOperationBodyMapper mapper) {
 		Constants LANG1 = mapper.LANG1;
@@ -1273,6 +1283,9 @@ public class StringBasedHeuristics {
 		VariableDeclarationContainer container2 = mapper.getContainer2();
 		List<LeafExpression> infixExpressions1 = fragment1.getInfixExpressions();
 		List<LeafExpression> infixExpressions2 = fragment2.getInfixExpressions();
+		if(infixExpressions1.isEmpty() && infixExpressions2.isEmpty() && sameUpdateStatement(s1, s2, fragment1, fragment2, LANG1, LANG2)) {
+			return true;
+		}
 		String commonPrefix = PrefixSuffixUtils.longestCommonPrefix(s1, s2);
 		String commonSuffix = PrefixSuffixUtils.longestCommonSuffix(s1, s2);
 		if(!commonPrefix.isEmpty() && !commonSuffix.isEmpty()) {

@@ -7,7 +7,8 @@ import org.junit.jupiter.api.condition.DisabledIfEnvironmentVariable;
 import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl;
 import org.refactoringminer.test.RefactoringPopulator.Refactorings;
 
-//the Java, Python, C# and Rust commits of the sem-jiff benchmark (https://github.com/plannotator/sem-jiff) labeled for extracted and inlined methods
+//the Java, Python and C# commits of the sem-jiff benchmark (https://github.com/plannotator/sem-jiff) labeled for extracted and inlined methods
+//its Rust commits are tested for all refactoring types in TestRustDatasetRefactorings
 //not run in the GitHub CI, which sets CI=true
 @DisabledIfEnvironmentVariable(named = "CI", matches = "true")
 public class TestSemJiffDatasetRefactorings {
@@ -23,6 +24,6 @@ public class TestSemJiffDatasetRefactorings {
 					.or(Refactorings.MoveAndInlineMethod.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareSemJiffRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(740, 50, 72);
+		test.assertExpectationsWithGitHubAPI(530, 49, 44);
 	}
 }

@@ -9,6 +9,8 @@ import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Hashtable;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.databind.JsonMappingException;
@@ -224,11 +226,15 @@ public class RefactoringPopulator {
 		}
 	}
 
+	//the Rust commits are skipped, as the Rust dataset has the same commits with the same labels
 	public static void prepareSemJiffRefactorings(TestBuilder test, BigInteger flag)
 			throws IOException {
 		List<Root> roots = getSemJiffRefactorings(flag);
+		Set<String> rustCommits = getRustRefactorings(flag).stream().map(root -> root.sha1).collect(Collectors.toSet());
 		
 		for (Root root : roots) {
+			if (rustCommits.contains(root.sha1))
+				continue;
 			test.project(root.repository, "master").atCommit(root.sha1)
 					.containsOnly(extractRefactorings(root.refactorings));
 		}

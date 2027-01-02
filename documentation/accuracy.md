@@ -145,11 +145,11 @@ Moreover, the benchmark has been extended with valid instances for the following
 * `Merge Parameter`
 * `Invert Condition`
 
-As of **January 1, 2027** the precision and recall of RefactoringMiner on this benchmark is:
+As of **January 2, 2027** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3638  | 26  | 48  | 0.993  | 0.987|
+|**Total**|3640  | 26  | 48  | 0.993  | 0.987|
 |Extract Method|380  |  1  |  3  | 0.997  | 0.992|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
 |Move Attribute|80  |  0  |  2  | 1.000  | 0.976|
@@ -168,7 +168,7 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 |Extract Superclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|47  |  1  |  1  | 0.979  | 0.979|
-|Extract And Move Method|150  |  0  |  2  | 1.000  | 0.987|
+|Extract And Move Method|152  |  0  |  2  | 1.000  | 0.987|
 |Move And Inline Method|29  |  1  |  6  | 0.967  | 0.829|
 |Replace Anonymous With Class| 5  |  0  |  0  | 1.000  | 1.000|
 |Extract Variable|295  |  0  |  3  | 1.000  | 0.990|
@@ -313,11 +313,11 @@ Python commits may not always be syntactically valid, leading to parsing errors.
 
 **File**: [kotlin-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/kotlin-dataset/data.json)
 
-As of **December 30, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **January 2, 2027** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2213  |  2  |  0  | 0.999  | 1.000|
+|**Total**|2214  |  2  |  0  | 0.999  | 1.000|
 |Extract Method|13  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|43  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute|55  |  0  |  0  | 1.000  | 1.000|
@@ -325,8 +325,8 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Rename Method|147  |  0  |  0  | 1.000  | 1.000|
 |Inline Method|15  |  0  |  0  | 1.000  | 1.000|
 |Move Method|78  |  0  |  0  | 1.000  | 1.000|
-|Move And Rename Method| 9  |  0  |  0  | 1.000  | 1.000|
-|Pull Up Method|46  |  0  |  0  | 1.000  | 1.000|
+|Move And Rename Method| 8  |  0  |  0  | 1.000  | 1.000|
+|Pull Up Method|48  |  0  |  0  | 1.000  | 1.000|
 |Move Class|179  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Class|18  |  0  |  0  | 1.000  | 1.000|
 |Pull Up Attribute|17  |  0  |  0  | 1.000  | 1.000|
@@ -559,12 +559,12 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 The false negatives are the extracted and inlined methods labelled by sem-jiff that RefactoringMiner does not report (`detectionTools` set to `sem-jiff`), and the refactorings found while validating a false positive (`detectionTools` set to `Manual`).
 The missed refactorings of the other types were not searched for, so the recall is meaningful only for the extracted and inlined methods.
 
-As of **January 1, 2027** the precision and recall of RefactoringMiner on this benchmark is:
+As of **January 2, 2027** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1407  | 80  | 37  | 0.946  | 0.974|
-|Extract Method|119  |  1  | 14  | 0.992  | 0.895|
+|**Total**|1408  | 80  | 36  | 0.946  | 0.975|
+|Extract Method|120  |  1  | 13  | 0.992  | 0.902|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
 |Move And Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
@@ -640,12 +640,12 @@ The refactorings reported by RefactoringMiner in these commits, also between fil
 The false negatives are the labelled methods that RefactoringMiner does not report, one instance per method, so the recall is relative to these labels.
 The TypeScript commits of sem-jiff, and the commits without an extracted or inlined method, are not included.
 
-As of **January 1, 2027** the precision and recall of RefactoringMiner on this benchmark is:
+As of **January 2, 2027** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|740  | 50  | 72  | 0.937  | 0.911|
-|Extract Method|542  | 31  | 41  | 0.946  | 0.930|
+|**Total**|742  | 50  | 70  | 0.937  | 0.914|
+|Extract Method|544  | 31  | 39  | 0.946  | 0.933|
 |Inline Method|55  | 10  | 12  | 0.846  | 0.821|
 |Extract And Move Method|129  |  6  | 13  | 0.956  | 0.908|
 |Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
@@ -674,8 +674,8 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|178  | 16  | 19  | 0.918  | 0.904|
-|Extract Method|149  |  9  | 13  | 0.943  | 0.920|
+|**Total**|179  | 16  | 18  | 0.918  | 0.909|
+|Extract Method|150  |  9  | 12  | 0.943  | 0.926|
 |Extract And Move Method|15  |  1  |  1  | 0.938  | 0.938|
 |Inline Method|10  |  4  |  4  | 0.714  | 0.714|
 |Move And Inline Method| 4  |  2  |  1  | 0.667  | 0.800|
@@ -684,8 +684,8 @@ As of **January 1, 2027** the precision and recall of RefactoringMiner on this b
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|209  |  1  | 28  | 0.995  | 0.882|
-|Extract Method|118  |  1  | 14  | 0.992  | 0.894|
+|**Total**|210  |  1  | 27  | 0.995  | 0.886|
+|Extract Method|119  |  1  | 13  | 0.992  | 0.902|
 |Extract And Move Method|74  |  0  |  8  | 1.000  | 0.902|
 |Inline Method|14  |  0  |  4  | 1.000  | 0.778|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|

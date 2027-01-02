@@ -200,6 +200,16 @@
       ],
       "baseline": [
         {
+          "type": "EXTRACT_AND_MOVE_OPERATION",
+          "description": "Extract And Move Method\tpackage getMaxCount() : long extracted from public get() : BoundedInputStream in class org.apache.commons.io.input.BoundedInputStream.Builder & moved to class org.apache.commons.io.input.BoundedInputStream.AbstractBuilder",
+          "validation": true
+        },
+        {
+          "type": "EXTRACT_AND_MOVE_OPERATION",
+          "description": "Extract And Move Method\tpackage isPropagateClose() : boolean extracted from public get() : BoundedInputStream in class org.apache.commons.io.input.BoundedInputStream.Builder & moved to class org.apache.commons.io.input.BoundedInputStream.AbstractBuilder",
+          "validation": true
+        },
+        {
           "type": "INLINE_OPERATION",
           "description": "Inline Method\tprivate getCountingInputStream() : CountingInputStream inlined to public getCount() : long in class org.apache.commons.io.input.BoundedInputStream",
           "validation": false

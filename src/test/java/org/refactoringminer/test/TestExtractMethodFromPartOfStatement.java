@@ -553,6 +553,106 @@ public class TestExtractMethodFromPartOfStatement {
 				""");
 	}
 
+	private static final String PARSE_WITH_CLOSURE = """
+			fn parse(errors: &[ParseError]) -> bool {
+			    let malformed = errors.first().is_some_and(|e| match e {
+			        ParseError::Unclosed(right) if *right == ")" => true,
+			        ParseError::Unbalanced(left, right) if *left == "(" && *right == ")" => true,
+			        _ => false,
+			    });
+			    malformed
+			}
+			""";
+
+	//the closure is replaced with a function passed by its name (nushell 973c5909)
+	@Test
+	public void testClosureReplacedWithFunctionName() {
+		assertExtracted("parse.rs", PARSE_WITH_CLOSURE, """
+				fn is_unmatched(error: &ParseError) -> bool {
+				    match error {
+				        ParseError::Unclosed(right) => *right == ")",
+				        ParseError::Unbalanced(left, right) => *left == "(" && *right == ")",
+				        _ => false,
+				    }
+				}
+				fn parse(errors: &[ParseError]) -> bool {
+				    let malformed = errors.first().is_some_and(is_unmatched);
+				    malformed
+				}
+				""", "is_unmatched");
+	}
+
+	//the argument is the parameter of a closure, which has the name of the added function
+	@Test
+	public void testClosureParameterWithTheNameOfAFunction() {
+		assertNothingExtracted("parse.rs", PARSE_WITH_CLOSURE, """
+				fn is_unmatched(error: &ParseError) -> bool {
+				    match error {
+				        ParseError::Unclosed(right) => *right == ")",
+				        ParseError::Unbalanced(left, right) => *left == "(" && *right == ")",
+				        _ => false,
+				    }
+				}
+				fn parse(errors: &[ParseError]) -> bool {
+				    let malformed = errors.first().is_some_and(|is_unmatched| check(is_unmatched));
+				    malformed
+				}
+				""");
+	}
+
+	//the exception filter of a catch clause is replaced with a call (jellyfin 9266d45b)
+	@Test
+	public void testExceptionFilter() {
+		assertExtracted("Connection.cs", """
+				class Connection {
+				    void Receive() {
+				        try {
+				            socket.Receive(memory);
+				        }
+				        catch (Exception ex) when (ex is SocketException or ObjectDisposedException) {
+				            logger.LogWarning(ex.Message);
+				        }
+				    }
+				}
+				""", """
+				class Connection {
+				    void Receive() {
+				        try {
+				            socket.Receive(memory);
+				        }
+				        catch (Exception ex) when (IsConnectionGone(ex)) {
+				            logger.LogWarning(ex.Message);
+				        }
+				    }
+				    private static bool IsConnectionGone(Exception ex) => ex is SocketException or ObjectDisposedException;
+				}
+				""", "IsConnectionGone");
+	}
+
+	//the getter is declared in a new class between the class and its superclass (commons-io 812d8a4b)
+	@Test
+	public void testGetterInInsertedSuperclass() {
+		String stream = """
+				class Stream {
+					static class Builder extends %s {
+						%s
+						Stream get() {
+							return new Stream(getInputStream(), %s);
+						}
+					}
+				%s}
+				""";
+		assertExtracted("Stream.java", stream.formatted("StreamBuilder<Stream, Builder>", "private long maxCount = EOF;", "maxCount", ""),
+				stream.formatted("AbstractBuilder<Builder>", "", "getMaxCount()", """
+					static abstract class AbstractBuilder<T extends AbstractBuilder<T>> extends StreamBuilder<Stream, T> {
+						private long maxCount = EOF;
+						long getMaxCount() {
+							return maxCount;
+						}
+					}
+				"""), "getMaxCount");
+	}
+
 	private static void assertExtracted(String file, String before, String after, String methodName) {
 		List<String> extracted = extractedMethods(file, before, after);
 		assertEquals(1, extracted.size(), extracted.toString());

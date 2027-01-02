@@ -44,6 +44,7 @@ public class CompositeMatcher extends BasicTreeMatcher implements TreeMatcher {
 		else {
 			process(src,dst,mappingStore);
 			matchAssignedWithDeclaredIndex(src,dst,mappingStore);
+			matchCatchClauseFilters(src,dst,mappingStore);
 			if (src.getType().name.equals(LANG1.LABELED) && dst.getType().name.equals(LANG2.LABELED)) {
 				//the labels of the labeled statements, i.e., outer@ for (...)
 				Pair<Tree, Tree> labels = Helpers.findPairOfType(src, dst, LANG1.LABEL, LANG2.LABEL);
@@ -56,17 +57,28 @@ public class CompositeMatcher extends BasicTreeMatcher implements TreeMatcher {
 	//i.e., for (i = 0, ilen = items.length; i < ilen; ++i) -> for (var i = 0, ilen = items.length; i < ilen; ++i) (Chart.js 979341ec)
 	private void matchAssignedWithDeclaredIndex(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
 		if (!src.getType().name.equals(LANG1.FOR_STATEMENT) || !dst.getType().name.equals(LANG2.FOR_STATEMENT)) return;
-		AbstractExpression initializer1 = initializer(fragment1);
-		AbstractExpression initializer2 = initializer(fragment2);
+		AbstractExpression initializer1 = expression(fragment1, CodeElementType.FOR_STATEMENT_INITIALIZER);
+		AbstractExpression initializer2 = expression(fragment2, CodeElementType.FOR_STATEMENT_INITIALIZER);
 		if (initializer1 == null || initializer2 == null || initializer1.getVariableDeclarations().isEmpty() == initializer2.getVariableDeclarations().isEmpty()) return;
 		Tree tree1 = TreeUtilFunctions.findByLocationInfo(src, initializer1.getLocationInfo(), LANG1);
 		Tree tree2 = TreeUtilFunctions.findByLocationInfo(dst, initializer2.getLocationInfo(), LANG2);
 		new LeafMatcher(LANG1, LANG2).match(tree1, tree2, mappingStore);
 	}
 
-	private static AbstractExpression initializer(CompositeStatementObject loop) {
-		for (AbstractExpression expression : loop.getExpressions()) {
-			if (expression.getLocationInfo().getCodeElementType().equals(CodeElementType.FOR_STATEMENT_INITIALIZER))
+	//the filters of C# catch clauses are matched only with each other, because they use the variable declared by the catch clause,
+	//i.e., exception in catch (WebSocketException exception) -> catch (Exception exception) when (exception is WebSocketException) (jellyfin 9266d45b)
+	private void matchCatchClauseFilters(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+		AbstractExpression filter1 = expression(fragment1, CodeElementType.CATCH_CLAUSE_FILTER);
+		AbstractExpression filter2 = expression(fragment2, CodeElementType.CATCH_CLAUSE_FILTER);
+		if (filter1 == null || filter2 == null) return;
+		Tree tree1 = TreeUtilFunctions.findByLocationInfo(src, filter1.getLocationInfo(), LANG1);
+		Tree tree2 = TreeUtilFunctions.findByLocationInfo(dst, filter2.getLocationInfo(), LANG2);
+		new LeafMatcher(LANG1, LANG2).match(tree1, tree2, mappingStore);
+	}
+
+	private static AbstractExpression expression(CompositeStatementObject composite, CodeElementType type) {
+		for (AbstractExpression expression : composite.getExpressions()) {
+			if (expression.getLocationInfo().getCodeElementType().equals(type))
 				return expression;
 		}
 		return null;
@@ -144,6 +156,7 @@ public class CompositeMatcher extends BasicTreeMatcher implements TreeMatcher {
 		Tree cpy = TreeUtilFunctions.makeDefaultTree(tree);
 		cpyMap.put(cpy,tree);
 		for (AbstractExpression abstractExpression : fragment.getExpressions()) {
+			if (abstractExpression.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE_FILTER)) continue;
 			Tree expTree = TreeUtilFunctions.findByLocationInfo(tree,abstractExpression.getLocationInfo(),LANG);
 			if (expTree == null) continue;
 			Tree expCopy =  TreeUtilFunctions.deepCopyWithMap(expTree,cpyMap);

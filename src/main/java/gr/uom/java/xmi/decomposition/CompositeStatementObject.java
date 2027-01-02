@@ -358,6 +358,8 @@ public class CompositeStatementObject extends AbstractStatement {
 		if(locationInfo.getCodeElementType().equals(CodeElementType.CATCH_CLAUSE) && LANG.equals(Constants.PYTHON)) {
 			return pythonCatchClauseString();
 		}
+		AbstractExpression filter = catchClauseFilter();
+		List<AbstractExpression> expressionList = filter != null ? this.expressionList.subList(0, this.expressionList.size()-1) : this.expressionList;
 		StringBuilder sb = new StringBuilder();
 		sb.append(getCodeElementName());
 		if(expressionList.size() > 0) {
@@ -400,7 +402,21 @@ public class CompositeStatementObject extends AbstractStatement {
 			}
 			sb.append(")");
 		}
+		if(filter != null) {
+			sb.append(" when (").append(filter).append(")");
+		}
 		return sb.toString();
+	}
+
+	//the last expression of a C# catch clause with an exception filter, i.e., ex is IOException in catch (Exception ex) when (ex is IOException)
+	private AbstractExpression catchClauseFilter() {
+		if(!expressionList.isEmpty()) {
+			AbstractExpression lastExpression = expressionList.get(expressionList.size()-1);
+			if(lastExpression.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE_FILTER)) {
+				return lastExpression;
+			}
+		}
+		return null;
 	}
 
 	//the exception types caught by a catch clause, from the except clause of Python or from the declaration of the exception variable,
@@ -457,6 +473,8 @@ public class CompositeStatementObject extends AbstractStatement {
 		if(locationInfo.getCodeElementType().equals(CodeElementType.CATCH_CLAUSE) && LANG.equals(Constants.PYTHON)) {
 			return pythonCatchClauseString();
 		}
+		AbstractExpression filter = catchClauseFilter();
+		List<AbstractExpression> expressionList = filter != null ? this.expressionList.subList(0, this.expressionList.size()-1) : this.expressionList;
 		StringBuilder sb = new StringBuilder();
 		sb.append(getCodeElementName());
 		if(expressionList.size() > 0) {
@@ -500,6 +518,9 @@ public class CompositeStatementObject extends AbstractStatement {
 				sb.append(lastExpression.toString());
 			}
 			sb.append(")");
+		}
+		if(filter != null) {
+			sb.append(" when (").append(filter).append(")");
 		}
 		return sb.toString();
 	}

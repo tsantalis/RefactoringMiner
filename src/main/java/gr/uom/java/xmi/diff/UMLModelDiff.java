@@ -1092,10 +1092,10 @@ public class UMLModelDiff {
 			}
 			else if(subclassDiff.getOldSuperclass() != null && subclassDiff.getNewSuperclass() != null &&
 					!subclassDiff.getOldSuperclass().equals(subclassDiff.getNewSuperclass()) && looksLikeAddedClass(subclassDiff.getNewSuperclass()) != null) {
+				//the superclass may be inserted between the class and its old superclass, i.e., AbstractBuilder in Builder extends AbstractBuilder<Builder>
+				//and AbstractBuilder<T> extends AbstractStreamBuilder<T> (commons-io 812d8a4b)
 				UMLClass addedClass = looksLikeAddedClass(subclassDiff.getNewSuperclass());
-				if(addedClass.getSuperclass() != null) {
-					return checkInheritanceRelationship(addedClass.getSuperclass(), finalSuperclass, visitedClasses);
-				}
+				return checkInheritanceRelationship(UMLType.syntheticType(addedClass.getName(), addedClass.getLANG()), finalSuperclass, visitedClasses);
 			}
 			else if(subclassDiff.getOldSuperclass() == null && subclassDiff.getNewSuperclass() != null && looksLikeAddedClass(subclassDiff.getNewSuperclass()) != null) {
 				UMLClass addedClass = looksLikeAddedClass(subclassDiff.getNewSuperclass());
@@ -9014,6 +9014,9 @@ public class UMLModelDiff {
 						//the arguments of the calls, for which no statement of the added operation is matched
 						Set<Pair<String, Map<String, String>>> argumentsWithoutMatches = new HashSet<>();
 						for(AbstractCall addedOperationInvocation : addedOperationInvocations) {
+							if(extractedFrom(addedOperation, mapper.getContainer1(), addedOperationInvocation)) {
+								continue;
+							}
 							Pair<String, Map<String, String>> arguments = Pair.of(addedOperationInvocation.getExpression(), addedOperationInvocation.parameterToArgumentMap(addedOperation));
 							if(argumentsWithoutMatches.contains(arguments)) {
 								continue;
@@ -9198,6 +9201,18 @@ public class UMLModelDiff {
 		for(Refactoring r : refactorings) {
 			if(r instanceof ExtractOperationRefactoring extract && extract.getExtractedOperation().equals(extractedOperation) &&
 					extract.getSourceOperationBeforeExtraction().equals(sourceOperation)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//the extraction is already reported for this call, i.e., when an added inner class was checked before all added classes
+	private boolean extractedFrom(UMLOperation extractedOperation, VariableDeclarationContainer sourceOperation, AbstractCall call) {
+		for(Refactoring r : refactorings) {
+			if(r instanceof ExtractOperationRefactoring extract && extract.getExtractedOperation().equals(extractedOperation) &&
+					extract.getSourceOperationBeforeExtraction().equals(sourceOperation) && extract.getBodyMapper().getOperationInvocation() != null &&
+					extract.getBodyMapper().getOperationInvocation().getLocationInfo().equals(call.getLocationInfo())) {
 				return true;
 			}
 		}
@@ -11107,6 +11122,16 @@ public class UMLModelDiff {
 		return matches.size() == 1 ? matches.get(0).getName() : operation.getClassName();
 	}
 
+	//the method is still declared in its class, so it is not a method with another name in the superclass,
+	//i.e., OnDrag(PointerEventData) still in Draggable after its statements moved to OnGrabTransform() of the superclass (ViveInputUtility 6ba68b49)
+	private boolean renamedButStillDeclared(UMLOperation removedOperation, UMLOperation addedOperation) {
+		if(removedOperation.isConstructor() || nonQualifiedName(removedOperation).equals(nonQualifiedName(addedOperation))) {
+			return false;
+		}
+		UMLClassBaseDiff classDiff = getUMLClassDiff(removedOperation.getClassName());
+		return classDiff != null && classDiff.containsOperationWithTheSameSignatureInNextClass(removedOperation);
+	}
+
 	private void createRefactoring(UMLOperation removedOperation, UMLOperation addedOperation,
 			UMLOperationBodyMapper firstMapper, boolean multipleMappers)
 			throws RefactoringMinerTimedOutException {
@@ -11117,6 +11142,7 @@ public class UMLModelDiff {
 		String addedClassName = declaringClassName(addedOperation, childModel);
 		if(removedOperation.isConstructor() == addedOperation.isConstructor() &&
 				isSubclassOf(removedClassName, addedClassName) && addedOperation.compatibleSignature(removedOperation, typeParameterToTypeArgumentMap(removedClassName, addedClassName)) &&
+				!renamedButStillDeclared(removedOperation, addedOperation) &&
 				!refactoringListContainsAnotherMoveRefactoringWithTheSameOperations(removedOperation, addedOperation)) {
 			boolean singleSuperConstructorInvocationMatch = false;
 			if(removedOperation.isConstructor() && addedOperation.isConstructor() && firstMapper.getMappings().size() == 1) {
@@ -12344,7 +12370,11 @@ public class UMLModelDiff {
 							refactoring.getRefactoringType().equals(RefactoringType.PUSH_DOWN_OPERATION)) {
 						//a method keeping its name is moved to the superclass of other classes, from which the method is pulled up,
 						//i.e., ScintillaEditBase::MoveImeCarets is moved to ScintillaBase, while ScintillaWin::MoveImeCarets is pulled up to ScintillaBase (notepad-plus-plus e85c3541)
-						if(!pullUp && !pushDown && !nonQualifiedName(removedOperation).equals(nonQualifiedName(addedOperation))) {
+						//the same holds for a method of the class, from which the method keeping its name is pulled up,
+						//i.e., setNewInstance is not onBindViewHolder, which is pulled up from the same class (BaseRecyclerViewAdapterHelper 1b6c8013)
+						boolean sameSourceClass = removedOperation.getClassName().equals(originalOperation.getClassName()) &&
+								nonQualifiedName((UMLOperation)originalOperation).equals(nonQualifiedName(addedOperation));
+						if(((!pullUp && !pushDown) || sameSourceClass) && !nonQualifiedName(removedOperation).equals(nonQualifiedName(addedOperation))) {
 							return true;
 						}
 					}

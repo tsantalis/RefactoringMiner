@@ -85,6 +85,15 @@ public class MethodReference extends AbstractCall {
 		this.arguments = new ArrayList<String>();
 	}
 
+	//a Rust function passed by its name or path, i.e., is_unmatched_paren in error.is_some_and(is_unmatched_paren)
+	public MethodReference(String text, LocationInfo locationInfo, VariableDeclarationContainer container, String methodName, String expression) {
+		super(text, locationInfo);
+		this.container = container;
+		this.methodName = methodName;
+		this.expression = expression;
+		this.arguments = new ArrayList<String>();
+	}
+
 	//a pytest fixture requested by a parameter with its name, i.e., _migrated_template in def database_url(_migrated_template: str)
 	public MethodReference(VariableDeclaration fixtureParameter) {
 		super(fixtureParameter.getLocationInfo());

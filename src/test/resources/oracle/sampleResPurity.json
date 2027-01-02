@@ -24210,8 +24210,8 @@
       "validationComment" : ""
     }
   }, {
-    "type" : "Move And Rename Method",
-    "description" : "Move And Rename Method\tprotected handleSuccessfulCartChange(cart Cart) : CompletionStage<Result> from class com.commercetools.sunrise.shoppingcart.cart.removelineitem.SunriseRemoveLineItemController to protected redirectToCartDetail() : CompletionStage<Result> from class com.commercetools.sunrise.shoppingcart.cart.SunriseCartManagementController",
+    "type" : "Pull Up Method",
+    "description" : "Pull Up Method\tprotected handleSuccessfulCartChange(cart Cart) : CompletionStage<Result> from class com.commercetools.sunrise.shoppingcart.cart.removelineitem.SunriseRemoveLineItemController to protected redirectToCartDetail() : CompletionStage<Result> from class com.commercetools.sunrise.shoppingcart.cart.SunriseCartManagementController",
     "purity" : {
       "purityValue" : "0",
       "purityValidation" : "-",
@@ -24280,8 +24280,8 @@
       "validationComment" : ""
     }
   }, {
-    "type" : "Move And Rename Method",
-    "description" : "Move And Rename Method\tprotected handleSuccessfulCartChange(cart Cart) : CompletionStage<Result> from class com.commercetools.sunrise.shoppingcart.cart.changelineitemquantity.SunriseChangeLineItemQuantityController to protected redirectToCartDetail() : CompletionStage<Result> from class com.commercetools.sunrise.shoppingcart.cart.SunriseCartManagementController",
+    "type" : "Pull Up Method",
+    "description" : "Pull Up Method\tprotected handleSuccessfulCartChange(cart Cart) : CompletionStage<Result> from class com.commercetools.sunrise.shoppingcart.cart.changelineitemquantity.SunriseChangeLineItemQuantityController to protected redirectToCartDetail() : CompletionStage<Result> from class com.commercetools.sunrise.shoppingcart.cart.SunriseCartManagementController",
     "purity" : {
       "purityValue" : "0",
       "purityValidation" : "-",

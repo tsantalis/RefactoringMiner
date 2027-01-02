@@ -2363,12 +2363,19 @@
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
-        "type": "Move And Rename Method",
-        "description": "Move And Rename Method public setEmptyView(layoutResId Int) from class com.chad.library.adapter.base.BaseQuickAdapter to public setEmptyViewLayout(layoutResId Int) from class com.chad.library.adapter.base.BrvahAdapter",
+        "type": "Pull Up Method",
+        "description": "Pull Up Method public setEmptyView(layoutResId Int) from class com.chad.library.adapter.base.BaseQuickAdapter to public setEmptyViewLayout(layoutResId Int) from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": null
+        "validators": "Nikos"
+    }, {
+        "type": "Pull Up Method",
+        "description": "Pull Up Method public hasEmptyView() : Boolean from class com.chad.library.adapter.base.BaseQuickAdapter to public displayEmptyView() : Boolean from class com.chad.library.adapter.base.BrvahAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
     }, {
         "type": "Add Parameter Annotation",
         "description": "Add Parameter Annotation @LayoutRes in parameter layoutResId : Int in method public setEmptyViewLayout(layoutResId Int) from class com.chad.library.adapter.base.BrvahAdapter",

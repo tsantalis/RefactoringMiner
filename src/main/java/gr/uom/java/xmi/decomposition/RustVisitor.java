@@ -2,6 +2,7 @@ package gr.uom.java.xmi.decomposition;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -55,6 +56,8 @@ public class RustVisitor implements ExpressionElements {
 	private final List<TernaryOperatorExpression> ternaryOperatorExpressions = new ArrayList<>();
 	private final List<LambdaExpressionObject> lambdas = new ArrayList<>();
 	private final List<ComprehensionExpression> comprehensions = new ArrayList<>();
+	//the variables declared within the visited node, i.e., x of |x| f(x), which are not active variables of its statement
+	private final Set<String> declaredNames = new HashSet<>();
 
 	private static final Set<SyntaxKind> ASSIGNMENT_OPERATORS = EnumSet.of(SyntaxKind.EQ, SyntaxKind.PLUSEQ, SyntaxKind.MINUSEQ, SyntaxKind.STAREQ,
 			SyntaxKind.SLASHEQ, SyntaxKind.PERCENTEQ, SyntaxKind.AMPEQ, SyntaxKind.PIPEEQ, SyntaxKind.CARETEQ, SyntaxKind.SHLEQ, SyntaxKind.SHREQ);
@@ -196,6 +199,7 @@ public class RustVisitor implements ExpressionElements {
 	//are names of its statement, as Java's declared names are, i.e., doubled of let doubled = x * 2, so that a renamed declaration is a variable replacement
 	private void pattern(RustSyntaxNode node) {
 		if(RustOperationBody.isBinding(node, fileContent)) {
+			declaredNames.add(RustOperationBody.bindingName(node, fileContent));
 			for(RustSyntaxNode child : node.children()) {
 				if(child.kind() == SyntaxKind.NAME) {
 					variables.add(leaf(child, CodeElementType.SIMPLE_NAME));
@@ -224,7 +228,11 @@ public class RustVisitor implements ExpressionElements {
 	}
 
 	private void closure(RustSyntaxNode node) {
-		lambdas.add(new LambdaExpressionObject(sourceFolder, filePath, node, container, activeVariableDeclarations, fileContent, items));
+		LambdaExpressionObject lambda = new LambdaExpressionObject(sourceFolder, filePath, node, container, activeVariableDeclarations, fileContent, items);
+		lambdas.add(lambda);
+		for(VariableDeclaration parameter : lambda.getParameters()) {
+			declaredNames.add(parameter.getVariableName());
+		}
 		RustAst.ClosureExpr closure = RustAst.cast(node, RustAst.ClosureExpr.class);
 		if(closure.body() != null) {
 			visit(closure.body().syntax());
@@ -393,6 +401,18 @@ public class RustVisitor implements ExpressionElements {
 		else if(!text.equals("Self")) {
 			variables.add(leaf(node, CodeElementType.SIMPLE_NAME));
 		}
+		if(functionPassedAsArgument(node, text)) {
+			RustAst.Path path = RustAst.cast(node, RustAst.PathExpr.class).path();
+			methodInvocations.add(new MethodReference(text, location(node, CodeElementType.METHOD_REFERENCE), container, lastSegment(text),
+					path.qualifier() != null ? RustFlattener.flatten(path.qualifier().syntax(), fileContent) : null));
+		}
+	}
+
+	//a function passed by its name or path to a call, i.e., is_unmatched_paren in error.is_some_and(is_unmatched_paren), which is not a variable in scope;
+	//the names of constants, statics, types and variants start with an upper case letter
+	private boolean functionPassedAsArgument(RustSyntaxNode node, String text) {
+		return node.parent() != null && node.parent().kind() == SyntaxKind.ARG_LIST && !text.equals("self") && !text.startsWith("<") &&
+				!startsUpperCase(lastSegment(text)) && !activeVariableDeclarations.containsKey(text) && !declaredNames.contains(text);
 	}
 
 	//a field of a chain of names, i.e., self.items and a.b.c, is one variable, as a Java field access or qualified name; a field of a call is visited through the call

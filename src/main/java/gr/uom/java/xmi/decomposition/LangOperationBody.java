@@ -296,6 +296,10 @@ public class LangOperationBody extends OperationBody {
 				addStatementInVariableScopes(catchClauseStatementObject);
 				List<VariableDeclaration> catchClauseVariableDeclarations = catchClauseStatementObject.getVariableDeclarations();
 				addAllInActiveVariableDeclarations(catchClauseVariableDeclarations);
+				//the C# exception filter, i.e., ex is IOException in catch (Exception ex) when (ex is IOException)
+				if(catchClause.getFilter() != null) {
+					catchClauseStatementObject.addExpression(new AbstractExpression(cu, sourceFolder, filePath, catchClause.getFilter(), CodeElementType.CATCH_CLAUSE_FILTER, container, activeVariableDeclarations, fileContent));
+				}
 				if(catchClauseBody instanceof LangBlock catchBody) {
 					for(LangASTNode blockStatement : catchBody.getStatements()) {
 						processStatement(cu, sourceFolder, filePath, catchClauseStatementObject, blockStatement, fileContent);

@@ -135,6 +135,7 @@ Steps:
     - 4 print spans or hygiene contexts (`+spans`, `+syntaxctxt`: `token_mapping_smoke_test`, `token_mapping_floats`, `concat_spans`, `test_match_group_pattern_with_multiple_defs`), which show rust-analyzer's AST id hashes and interned contexts;
     - 5 call eager built-in macros (`concat!`, `concat_bytes!`, `format_args!`), which are not `macro_rules!`;
     - 1 (`test_dollar_dollar`) calls macros defined by the expansions of other macros.
+  - 2027-01-02, update to rust-analyzer's commit of 2026-12-29, after Rust 1.101, which has no new syntax: the lexer, the parser and `rust.ungram` are unchanged. The only change of the ported crates is rust-analyzer `a4b67374a`: an optional group `$( … )?` is repeated for every value of its variables, i.e., `$( $( impl Tr for $t {} )+ )?` for `Foo A, Foo B` gives both `impl`s and not only the first. With its new case `regression_20480`, 124 of 139 cases give the expected text.
   - Corpus (§4.2): every call of a `macro_rules!` defined earlier in the same file (textual scope; calls of macros from other files or crates are not resolved): 3,004 calls, all matched without error; 2,999 expansions parse without error at the entry point of their call site, in 1.3 s with the parsing of the files. The 5 others are calls of `pattern_type!` in rust-analyzer's `minicore.rs`, a `#[rustc_builtin_macro]` whose `macro_rules!` body is a placeholder: the empty expansion is not a type, as expected.
 - [ ] 9. Decide the next steps with the user: the Rust model (`UMLModel` from the syntax tree) and the AST diff wiring are outside this spike.
 
@@ -148,7 +149,7 @@ RefactoringMiner has no Rust support. A Rust parser in Java is the first piece: 
 
 ## 2. Source
 
-- [rust-analyzer](https://github.com/rust-lang/rust-analyzer) `crates/parser`, pinned at commit `04c127c1e851ed20238566e3c131d7097a664766` (2026-12-18). About 9,700 lines of Rust: the grammar (`grammar.rs` and `grammar/`, about 6,000 lines), the parser core (about 1,000), `lexed_str.rs` (490), `shortcuts.rs` (290), `frontmatter.rs` (350) and the generated `syntax_kind/generated.rs` (1,365).
+- [rust-analyzer](https://github.com/rust-lang/rust-analyzer) `crates/parser`, pinned at commit `fbe7817207cf3e3163db4a1255bd5fad30cf91bd` (2026-12-29; the port was written from `04c127c1e8` of 2026-12-18). About 9,700 lines of Rust: the grammar (`grammar.rs` and `grammar/`, about 6,000 lines), the parser core (about 1,000), `lexed_str.rs` (490), `shortcuts.rs` (290), `frontmatter.rs` (350) and the generated `syntax_kind/generated.rs` (1,365).
 - The lexer is `ra-ap-rustc_lexer` 0.180.0 (the version in rust-analyzer's `Cargo.lock`), which is rustc's `rustc_lexer` published from rust-lang/rust commit `f01f1dda4a792e18fe1a2ae6a5f205cc2b9d3c97`: `src/lib.rs`, 1,295 lines.
 - `rustc-literal-escaper`, which `LexedStr` uses to report invalid escapes in literals; only the error messages depend on it.
 - Licenses: rust-analyzer and `rustc_lexer` are dual-licensed MIT / Apache-2.0. The Java files say what they are ported from; no rust-analyzer test data is copied into the repository.
@@ -197,7 +198,7 @@ The dump formats are those of `crates/parser/src/tests.rs`: one line `KIND "text
 Decision (2026-12-19, user): the test data stays out of the repository. The tests read it from a clone of rust-analyzer at the pinned commit, named by the environment variable `RUST_ANALYZER`, and are skipped without it (so CI skips them):
 
 ```
-git clone https://github.com/rust-lang/rust-analyzer && git -C rust-analyzer checkout 04c127c1e851ed20238566e3c131d7097a664766
+git clone https://github.com/rust-lang/rust-analyzer && git -C rust-analyzer checkout fbe7817207cf3e3163db4a1255bd5fad30cf91bd
 RUST_ANALYZER=$PWD/rust-analyzer ./gradlew test --tests 'extension.base.lang.rust.*'
 ```
 

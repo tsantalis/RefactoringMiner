@@ -417,9 +417,6 @@ final class Transcriber {
 				builder.push(lifetime.quote());
 				builder.push(lifetime.ident());
 			}
-			if(kind == RepeatKind.ZERO_OR_ONE) {
-				break;
-			}
 		}
 		//without the last separator and the round after the end
 		builder.restore(restorePoint);

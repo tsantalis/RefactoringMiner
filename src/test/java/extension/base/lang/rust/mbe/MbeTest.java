@@ -155,6 +155,13 @@ public class MbeTest {
 		assertEquals("fn foo() -> usize {\n    3+0\n}\nfn bar() -> usize {\n    1+1\n}", expand(nested, "foo 1, 2, 3; bar 4"));
 	}
 
+	//an optional group repeated for a variable with several values (rust-analyzer issue 20480)
+	@Test
+	public void optionalGroupWithSeveralValues() {
+		String decl = "($( Foo $($t:ty)? ),+) => { $( $( impl Tr for $t {} )+ )? };";
+		assertEquals("impl Tr for A {}\nimpl Tr for B {}", expand(decl, "Foo A, Foo B"));
+	}
+
 	@Test
 	public void rulesAndFragments() {
 		String decl = "(struct $name:ident { $($f:ident : $t:ty),* }) => { struct $name { $($f: $t),* } };"

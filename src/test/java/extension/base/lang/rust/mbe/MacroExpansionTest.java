@@ -74,7 +74,7 @@ public class MacroExpansionTest {
 				tests.add(DynamicTest.dynamicTest(testName, () -> assertEquals(expected, check(fixture))));
 			}
 		}
-		assertEquals(138, tests.size());
+		assertEquals(139, tests.size());
 		return tests.stream();
 	}
 

@@ -16,7 +16,7 @@
 |<img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="24" height="24" align="middle">&nbsp;JavaScript | ✅ | ✅ | ES2026 (+ ESNext proposals) |
 |<img src="https://skillicons.dev/icons?i=c" alt="C" width="24" height="24" align="middle">&nbsp;C / <img src="https://skillicons.dev/icons?i=cpp" alt="C++" width="24" height="24" align="middle">&nbsp;C++ | ✅ | ✅ | C99 / C++17 (C++20 partially) |
 |<img src="https://skillicons.dev/icons?i=cs" alt="C#" width="24" height="24" align="middle">&nbsp;C# | ✅ | ✅ | C# 15 |
-|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=rust&amp;theme=dark"><img src="https://skillicons.dev/icons?i=rust&amp;theme=light" alt="Rust" width="24" height="24" align="middle"></picture>&nbsp;Rust | ✅ | ✅ | Rust 1.100 (edition 2024) |
+|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=rust&amp;theme=dark"><img src="https://skillicons.dev/icons?i=rust&amp;theme=light" alt="Rust" width="24" height="24" align="middle"></picture>&nbsp;Rust | ✅ | ✅ | Rust 1.101 (edition 2024) |
 
 ### Cross-language diff scenarios supported by RefactoringMiner:
 <table>

@@ -60,6 +60,7 @@ public abstract class SourceAnnotation {
         literal = literal.startsWith("\"") ? literal.substring(1) : literal;
         literal = literal.endsWith("\"") ? literal.substring(0, literal.length() - 1) : literal;
         literal = literal.endsWith(".class") ? literal.substring(0, literal.length() - 6) : literal;
+        literal = literal.endsWith("::class") ? literal.substring(0, literal.length() - 7) : literal;
         return literal;
     }
 

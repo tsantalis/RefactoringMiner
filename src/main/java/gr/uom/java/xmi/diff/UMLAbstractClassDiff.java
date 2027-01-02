@@ -21,6 +21,7 @@ import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import gr.uom.java.xmi.annotation.source.ArgumentsSourceAnnotation;
 import gr.uom.java.xmi.annotation.source.MethodSourceAnnotation;
 import com.github.difflib.DiffUtils;
 import com.github.difflib.patch.AbstractDelta;
@@ -5262,7 +5263,7 @@ public abstract class UMLAbstractClassDiff {
 			}
 		}
 		if(annotation.getTypeName().equals("ArgumentsSource") && modelDiff != null) {
-			AbstractExpression value = annotation.isSingleMemberAnnotation() ? annotation.getValue() : null;
+			AbstractExpression value = ArgumentsSourceAnnotation.valueExpression(annotation);
 			if(value != null) {
 				List<LeafExpression> typeLiterals = value.getTypeLiterals();
 				if(typeLiterals.size() > 0) {

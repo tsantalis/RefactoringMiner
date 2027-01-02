@@ -262,6 +262,13 @@ public class KotlinVisitor extends KtVisitor<Object, Object> {
 		return super.visitSuperTypeEntry(entry, data);
 	}
 
+	@Override
+	public Object visitArgument(KtValueArgument argument, Object data) {
+		if (argument.getArgumentExpression() != null)
+			this.visitExpression(argument.getArgumentExpression(), data);
+		return super.visitArgument(argument, data);
+	}
+
 	private void processVariableDeclaration(KtVariableDeclaration decl, Object data) {
 		processDeclaredName(decl);
 		KtExpression initializer = decl.getInitializer();

@@ -4,9 +4,11 @@ import gr.uom.java.xmi.UMLAbstractClass;
 import gr.uom.java.xmi.UMLAnnotation;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.SourceAnnotation;
+import gr.uom.java.xmi.annotation.NormalAnnotation;
 import gr.uom.java.xmi.annotation.SingleMemberAnnotation;
 import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
+import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.LeafExpression;
 import gr.uom.java.xmi.decomposition.StatementObject;
 
@@ -15,7 +17,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-public class ArgumentsSourceAnnotation extends SourceAnnotation implements SingleMemberAnnotation {
+public class ArgumentsSourceAnnotation extends SourceAnnotation implements SingleMemberAnnotation, NormalAnnotation {
     public static final String ANNOTATION_TYPENAME = "ArgumentsSource";
     private UMLAbstractClass resolvedProviderClass;
 
@@ -124,10 +126,28 @@ public class ArgumentsSourceAnnotation extends SourceAnnotation implements Singl
         }
     }
 
+    public static AbstractExpression valueExpression(UMLAnnotation annotation) {
+        if(annotation.isSingleMemberAnnotation()) {
+            return annotation.getValue();
+        }
+        AbstractExpression namedValue = annotation.getMemberValuePairs().get("value");
+        if(namedValue != null) {
+            return namedValue;
+        }
+        if(!annotation.getArguments().isEmpty()) {
+            return annotation.getArguments().get(0);
+        }
+        return null;
+    }
+
     @Override
     public List<String> getValue() {
         assert !annotation.isMarkerAnnotation() : "getValue() is not supported by marker ArgumentsSource annotation";
-        List<LeafExpression> typeLiterals = annotation.getValue().getTypeLiterals();
+        AbstractExpression value = valueExpression(annotation);
+        if(value == null) {
+            return Collections.emptyList();
+        }
+        List<LeafExpression> typeLiterals = value.getTypeLiterals();
         if(typeLiterals.isEmpty()) {
             return Collections.emptyList();
         }

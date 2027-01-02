@@ -9340,6 +9340,9 @@ public class ReplacementAlgorithm {
 			operationBodyMapper.getNonMappedLeavesT2().addAll(mapper.getNonMappedLeavesT2());
 			replacementInfo.addLambdaMapper(mapper);
 		}
+		if(replacementInfo.getLambdaMappers().stream().noneMatch(lambdaMapper -> lambdaMapper == mapper)) {
+			operationBodyMapper.removeAnonymousClassDiffs(mapper);
+		}
 		if(mappings == 0 && lambda1.hasEmptyBody() && lambda2.hasEmptyBody()) {
 			if(mapper.getOperationSignatureDiff().isPresent()) {
 				operationBodyMapper.getRefactoringsAfterPostProcessing().addAll(mapper.getOperationSignatureDiff().get().getRefactorings());

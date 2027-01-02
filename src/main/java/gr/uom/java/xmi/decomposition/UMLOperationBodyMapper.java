@@ -13068,6 +13068,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		removeAllMappings(mappingsToBeRemoved);
 		restoreHashcodesOfRemainingMappings(mappingsToBeRemoved);
 		for(UMLOperationBodyMapper lambdaMapper : replacementInfo.getLambdaMappers()) {
+			removeAnonymousClassDiffs(lambdaMapper);
 			for(AbstractCodeFragment leaf1 : lambdaMapper.getNonMappedLeavesT1()) {
 				nonMappedLeavesT1.remove(leaf1);
 			}
@@ -13105,7 +13106,13 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 	}
 
-	//the lambda mappers of a loser mapping added their non-mapped elements and refactorings to this mapper, when the lambdas were matched to compute the replacements of the loser mapping
+	//the anonymous class diffs, which a lambda mapper that is not kept passed to this mapper, i.e., the object literal of const server = start("name", {...});
+	//in the callback of a test compared with the callbacks of all other tests
+	void removeAnonymousClassDiffs(UMLOperationBodyMapper lambdaMapper) {
+		anonymousClassDiffs.removeAll(lambdaMapper.anonymousClassDiffs);
+	}
+
+	//the lambda mappers of a loser mapping added their non-mapped elements, anonymous class diffs and refactorings to this mapper, when the lambdas were matched to compute the replacements of the loser mapping
 	private void removeLoserLambdaMappers(LeafMapping loserMapping, LeafMapping winnerMapping) {
 		if(loserMapping.getLambdaMappers().isEmpty())
 			return;
@@ -13120,6 +13127,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			if(winnerMapping.getLambdaMappers().stream().anyMatch(winnerLambdaMapper -> winnerLambdaMapper == lambdaMapper)) {
 				continue;
 			}
+			removeAnonymousClassDiffs(lambdaMapper);
 			for(AbstractCodeFragment leaf1 : lambdaMapper.getNonMappedLeavesT1()) {
 				nonMappedLeavesT1.remove(leaf1);
 			}

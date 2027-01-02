@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
@@ -301,12 +302,10 @@ public interface VariableDeclarationContainer extends CommentProvider, Annotatio
 		//the default expression of a Rust function is the tail expression of its body, which is part of the hash code of the body
 		if(operationBody != null)
 			return operationBody.getBodyHashCode();
-		/*AbstractExpression expression = getDefaultExpression();
-		if(expression != null) {
-			if(expression.getLambdas().size() > 0 && expression.getLambdas().get(0).getBody() != null) {
-				return expression.getLambdas().get(0).getBody().getBodyHashCode();
-			}
-		}*/
+		//the expression is the body of the function, i.e., fun isEmpty() = size == 0, and not the default value of an annotation member
+		AbstractExpression expression = getDefaultExpression();
+		if(expression != null && expression.getLocationInfo().getCodeElementType().equals(CodeElementType.FUNCTION_INITIALIZER_EXPRESSION))
+			return expression.getString().hashCode();
 		return 0;
 	}
 

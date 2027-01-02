@@ -4010,6 +4010,22 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal lex_list_items(working_set &StateWorkingSet, span Span) : (Vec<Token>, Option<ParseError>) extracted from private lex_list_inner(working_set &StateWorkingSet, inner_span Span) : (Vec<Token>, Option<ParseError>) in class nu_parser.parse_expressions.__module__ & moved to class nu_parser.lex_once.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter inner_span : Span to span : Span in method internal lex_list_items(working_set &StateWorkingSet, span Span) : (Vec<Token>, Option<ParseError>) from class nu_parser.lex_once.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -6886,6 +6902,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private into_value(span Span) : Value extracted from internal legacy_spans(context &Context) : Value in class nu_cli.completions.custom_completions.input.__module__ & moved to class nu_cli.completions.custom_completions.input.PlaceCommand",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },

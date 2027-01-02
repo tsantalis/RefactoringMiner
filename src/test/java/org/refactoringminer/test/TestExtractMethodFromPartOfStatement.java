@@ -653,6 +653,59 @@ public class TestExtractMethodFromPartOfStatement {
 				"""), "getMaxCount");
 	}
 
+	//the bodies of both functions are a single expression, which does not make them identical (pydantic 06092def)
+	@Test
+	public void testFunctionsWithExpressionAsBody() {
+		assertExtracted("extra.rs", """
+				struct State {
+				    guard: Guard,
+				}
+				impl State {
+				    pub fn recursion_guard(&mut self, id: usize) -> PyResult<Guard> {
+				        Guard::new(self, id).map_err(|e| match e {
+				            RecursionError::Depth => PyValueError::new_err("Maximum depth exceeded"),
+				            RecursionError::Cyclic => PyValueError::new_err("Circular reference detected"),
+				        })
+				    }
+				}
+				""", """
+				struct State {
+				    guard: Guard,
+				}
+				fn depth_exceeded_error() -> PyErr {
+				    PyValueError::new_err("Maximum depth exceeded")
+				}
+				impl State {
+				    pub fn recursion_guard(&mut self, id: usize) -> PyResult<Guard> {
+				        Guard::new(self, id).map_err(|e| match e {
+				            RecursionError::Depth => depth_exceeded_error(),
+				            RecursionError::Cyclic => PyValueError::new_err("Circular reference detected"),
+				        })
+				    }
+				}
+				""", "depth_exceeded_error");
+	}
+
+	@Test
+	public void testKotlinFunctionsWithExpressionAsBody() {
+		assertExtracted("Report.kt", """
+				class Report(val names: List<String>) {
+				    fun render(): String = "Report: " + names.filter { it.isNotBlank() }.joinToString(", ")
+				}
+				object Names {
+				    val empty = ""
+				}
+				""", """
+				class Report(val names: List<String>) {
+				    fun render(): String = "Report: " + Names.joined(names)
+				}
+				object Names {
+				    val empty = ""
+				    fun joined(names: List<String>): String = names.filter { it.isNotBlank() }.joinToString(", ")
+				}
+				""", "joined");
+	}
+
 	private static void assertExtracted(String file, String before, String after, String methodName) {
 		List<String> extracted = extractedMethods(file, before, after);
 		assertEquals(1, extracted.size(), extracted.toString());
